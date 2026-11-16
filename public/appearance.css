@@ -1,4 +1,6 @@
 /* Appearance adapted from weekly-ebd: theme and identity are independent. */
+.module-search-results .directory-retry{background:var(--identity-soft);color:var(--identity-text);border:1px solid var(--identity-border);border-radius:8px;padding:10px 16px;margin:12px 0;cursor:pointer;font:inherit}
+.module-search-results .directory-retry:hover{border-color:var(--identity-solid)}
 .theme-control>#identity-restore[hidden]{display:none}
 .theme-control>#identity-restore{width:30px;justify-content:center;padding:7px;color:var(--identity-text);border-right:1px solid var(--line);border-radius:7px 0 0 7px}
 .theme-control>#identity-restore span{font-size:20px}
