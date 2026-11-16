@@ -1,1 +1,35 @@
-# workos
+# WorkOS
+
+Portal interno de operações com identidade própria. O conteúdo é editado no Notion e copiado para o Supabase. O painel consulta essa cópia com autenticação e autorização por usuário.
+
+Endereço principal: https://workos-system.netlify.app/
+
+## Estrutura
+
+- `public/`: site estático, login, módulos, busca e temas claro/azul escuro.
+- `supabase/`: migrações SQL, permissões e sincronização do diretório de Pessoas.
+- `sync/src/edge-batches.mjs`: sincronizador de Navegação em lotes, usado pela Edge Function workos-sync.
+- `sync/`: alternativa de sincronização em Node e testes do importador.
+- `test/`: testes do painel.
+
+## Netlify
+
+Vincule o projeto Netlify existente a este repositório. Branch de produção: `main`. Diretório de publicação: `public`. Não há etapa de compilação; `netlify.toml` já define a pasta correta. Não é necessário criar outro projeto Netlify ou alterar o domínio.
+
+`develop` fica disponível para desenvolvimento. A conexão GitHub–Netlify ainda precisa ser realizada no painel Netlify; enviar os arquivos ao GitHub, sozinho, não habilita publicação contínua.
+
+## Verificação local
+
+Com Node.js 22 ou superior, execute `npm test`. Os testes não exigem dependências externas. Para visualizar o site, sirva `public/` por HTTP; abrir o HTML por file:// não carrega os módulos corretamente.
+
+## Configuração e acesso
+
+Consulte `ATIVAR.md` para as permissões do portal, `ATIVAR_BUSCA_PESSOAS.md` para o diretório de pessoas e `sync/ATIVAR_LOTES.md` para o importador. O SQL de sincronização de páginas fica em `supabase/001_workos.sql` e `supabase/002_batches.sql`.
+
+Mantenha NOTION_TOKEN, WORKOS_SYNC_TOKEN e a chave service_role apenas no servidor. A chave publishable do projeto, usada pelo navegador, não concede leitura sem as políticas de acesso do Supabase. Nenhum segredo deve ser adicionado a este repositório.
+
+## Estado e limites
+
+A navegação já foi importada em uma rodada real de 64 páginas. A importação de colaboradores, setores e departamentos foi preparada, mas sua ativação e execução no Supabase ainda não foram confirmadas. A sincronização automática ainda não está configurada. Links de imagens do Notion podem expirar.
+
+O filtro de Pessoas usa botões em um menu flutuante. A versão simplificada passou nos testes locais, mas a resolução do travamento relatado no Vivaldi ainda precisa ser confirmada no navegador. Não foram executadas migrações ou alterados secrets ao enviar este código ao GitHub.

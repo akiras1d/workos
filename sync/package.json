@@ -1,0 +1,1 @@
+{"name":"workos-sync","private":true,"type":"module","scripts":{"test":"node --test","sync":"node --env-file=.env src/sync.mjs"},"engines":{"node":">=22"}}

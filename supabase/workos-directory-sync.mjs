@@ -1,0 +1,47 @@
+// Cole TODO o arquivo em uma NOVA Edge Function: workos-directory-sync.
+// Usa os mesmos secrets NOTION_TOKEN e WORKOS_SYNC_TOKEN. Mantenha Verify JWT.
+const text=parts=>(parts??[]).map(x=>x.plain_text??x.text?.content??'').join('');
+const TYPES=Object.freeze({
+ colaborador:{source:'3b5bc668-4d85-8072-8be9-000b4b4f0e0e',title:'Colaborador'},
+ setor:{source:'3b5bc668-4d85-806b-a837-000b41ba3743',title:'Nome'},
+ departamento:{source:'3b5bc668-4d85-808b-aec5-000b0db99f75',title:'Nome'}
+});
+export function normalizeRecord(page,type){
+ const conf=TYPES[type];if(!conf)throw Error('Unknown directory type');
+ if(page.archived||page.in_trash)throw Error('Archived page returned; batch not published');
+ const p=page.properties??{};if(p[conf.title]?.type!=='title')throw Error('Title property not found: '+conf.title);
+ // Only fields needed by this search. No phone, birthday, address or full properties.
+ return {notion_id:page.id,name:text(p[conf.title].title),
+  subtitle:type==='colaborador'?(p.Cargo?.multi_select??[]).map(x=>x.name).join(' · '):type==='departamento'?text(p['Descrição']?.rich_text):'',
+  code:text(p['Código']?.rich_text)||null,status:p.Status?.status?.name??null,
+  notion_url:page.url,notion_edited_at:page.last_edited_time};
+}
+export async function syncDirectory(type,env,fetcher=fetch,pause=ms=>new Promise(r=>setTimeout(r,ms))){
+ const conf=TYPES[type];if(!conf)throw Error('Unknown directory type');
+ const token=env.NOTION_TOKEN,base=env.SUPABASE_URL,key=env.SUPABASE_SERVICE_ROLE_KEY;
+ if(!token||!base||!key)throw Error('Missing server configuration');
+ async function rpc(name,body){const r=await fetcher(base+'/rest/v1/rpc/'+name,{method:'POST',signal:AbortSignal.timeout(20000),headers:{apikey:key,Authorization:'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw Error('Directory database '+r.status);return r.json();}
+ const state=await rpc('workos_directory_begin',{p_kind:type});
+ if(state.source_id!==conf.source)throw Error('Directory source mismatch');
+ let data;
+ for(let attempt=0;attempt<4;attempt++){
+  const r=await fetcher('https://api.notion.com/v1/data_sources/'+conf.source+'/query',{method:'POST',signal:AbortSignal.timeout(12000),headers:{Authorization:'Bearer '+token,'Notion-Version':'2025-09-03','Content-Type':'application/json'},body:JSON.stringify({page_size:100,...(state.cursor?{start_cursor:state.cursor}:{})})});
+  if((r.status===429||r.status>=500)&&attempt<3){await pause(Math.min(5000,Math.max(500,Number(r.headers.get('retry-after')||2)*1000)));continue;}
+  if(!r.ok){const detail=await r.json().catch(()=>({}));throw Error('Notion '+r.status+' | '+(detail.code??'')+' | '+(detail.message??''));}
+  data=await r.json();break;
+ }
+ if(!data||!Array.isArray(data.results)||typeof data.has_more!=='boolean'||(data.has_more&&(!data.next_cursor||data.next_cursor===state.cursor)))throw Error('Invalid directory page or cursor');
+ return rpc('workos_directory_commit',{p_kind:type,p_run_id:state.run_id,p_offset:state.processed,p_records:data.results.map(page=>normalizeRecord(page,type)),p_next_cursor:data.has_more?data.next_cursor:null});
+}
+export async function directoryHandler(req,env,fetcher=fetch){
+ if(req.method!=='POST')return Response.json({error:'Method not allowed'},{status:405});
+ if(!env.WORKOS_SYNC_TOKEN)return Response.json({error:'WORKOS_SYNC_TOKEN não configurado'},{status:503});
+ if(req.headers.get('x-workos-key')!==env.WORKOS_SYNC_TOKEN)return Response.json({error:'Falha na autenticação'},{status:401});
+ let body;try{body=await req.json();}catch{return Response.json({error:'Envie um JSON com type: colaborador, setor ou departamento'},{status:400});}
+ if(!body||!Object.hasOwn(TYPES,body.type))return Response.json({error:'Tipo inválido. Use colaborador, setor ou departamento.'},{status:400});
+ try{return Response.json(await syncDirectory(body.type,env,fetcher));}catch(error){console.error('Directory sync:',error instanceof Error?error.message:'Unknown error');return Response.json({status:'failed',error:error instanceof Error?error.message:'Unknown error',previous_data_preserved:true},{status:502});}
+}
+if(typeof Deno!=='undefined')Deno.serve(req=>directoryHandler(req,{
+ NOTION_TOKEN:Deno.env.get('NOTION_TOKEN'),WORKOS_SYNC_TOKEN:Deno.env.get('WORKOS_SYNC_TOKEN'),
+ SUPABASE_URL:Deno.env.get('SUPABASE_URL'),SUPABASE_SERVICE_ROLE_KEY:Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')
+}));

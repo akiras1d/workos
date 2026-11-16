@@ -1,0 +1,11 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {paginate,sync,normalize,notionClient} from '../src/sync.mjs';
+const env={NOTION_TOKEN:'test',SUPABASE_URL:'https://example.supabase.co',SUPABASE_SERVICE_ROLE_KEY:'test',NOTION_DATA_SOURCE_ID:'3b5bc668-4d85-80ec-8fd0-000baad4f5f8'};
+const page={id:'a',url:'https://notion.so/a',last_edited_time:'2026-11-13T00:00:00Z',properties:{Nome:{title:[{plain_text:'Operações'}]},Status:{status:{name:'Publicada'}}}};
+test('all pagination pages are retained',async()=>assert.deepEqual(await paginate(async c=>c?{results:[2],has_more:false}:{results:[1],has_more:true,next_cursor:'next'}),[1,2]));
+test('repeated cursors abort',async()=>assert.rejects(paginate(async()=>({results:[],has_more:true,next_cursor:'same'}))));
+test('a failed block read never writes to Supabase',async()=>{let writes=0;await assert.rejects(sync(env,{api:async path=>{if(path.includes('/query'))return {results:[page],has_more:false};throw Error('offline');},fetcher:async()=>{writes++;}}));assert.equal(writes,0);});
+test('nested content and stable ID reach one atomic RPC',async()=>{let sent;const result=await sync(env,{api:async path=>path.includes('/query')?{results:[page],has_more:false}:{results:path.includes('/a/')?[{id:'b',type:'toggle',has_children:true}]:[{id:'c',type:'paragraph',has_children:false}],has_more:false},fetcher:async(u,o)=>{sent=JSON.parse(o.body);return Response.json(1);}});assert.equal(result.pages,1);assert.equal(sent.p_pages[0].notion_id,'a');assert.equal(sent.p_pages[0].blocks[0].children[0].id,'c');});
+test('truncated parent relation is rejected',()=>assert.throws(()=>normalize({...page,properties:{...page.properties,'Página pai':{has_more:true}}},[])));
+test('429 respects retry and succeeds',async()=>{let n=0;let waits=[];const api=notionClient('secret',async()=>++n===1?new Response('',{status:429,headers:{'retry-after':'2'}}):Response.json({ok:true}),async x=>waits.push(x));assert.deepEqual(await api('test'),{ok:true});assert.ok(waits.includes(2000));});
