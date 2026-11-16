@@ -47,3 +47,16 @@ html[data-theme="dark"] #sidebar{background:#14181f;color:#d0d3d9;border-right-c
 html[data-theme="dark"] #sidebar .sidebar-bottom{border-top-color:#303640}
 .intro{background:#20242b}.intro-copy p{color:#c1c5cc}.intro-tags span{color:#d0d3d9}.intro-foot{color:#a5acb8}
 html[data-theme="dark"] .intro{background:#14181f;border-color:#303640}
+
+/* Accent-responsive sidebar, deliberately limited to light mode. */
+html[data-theme="light"] #sidebar{background:var(--identity-soft);border-right:1px solid var(--identity-border);color:#45505b;transition:background-color .18s ease,border-color .18s ease}
+html[data-theme="light"] #sidebar .brand{color:#243039}
+html[data-theme="light"] #sidebar .sidebar-label{color:var(--identity-text)}
+html[data-theme="light"] #sidebar .sidebar-bottom{color:#45505b;border-top-color:var(--identity-border)}
+html[data-theme="light"] #sidebar .sidebar-bottom p{color:#59636b}
+html[data-theme="light"] #sidebar .status-dot{background:var(--identity-solid)}
+html[data-theme="light"] #sidebar nav button:not(.active)>span:first-child{color:var(--identity-text)}
+html[data-theme="light"] #sidebar :is(.nav-home:not(.active),nav button:not(.active)):hover{background:var(--identity-border);color:var(--identity-text)}
+html[data-theme="light"] #sidebar :is(.nav-home.active,nav button.active){background:var(--identity-solid);color:var(--identity-on);box-shadow:0 3px 12px var(--identity-glow)}
+html[data-theme="light"] #sidebar :is(.nav-home.active,nav button.active):hover{background:var(--identity-hover)}
+html[data-theme="light"] #sidebar :is(.nav-home,nav button){transition:background-color .15s ease,color .15s ease,box-shadow .15s ease}
