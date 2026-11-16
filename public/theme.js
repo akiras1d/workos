@@ -5,7 +5,7 @@
  try{const saved=localStorage.getItem(accentKey);if(Object.hasOwn(palettes,saved))accent=saved}catch{}
  let selected='light';
  try{selected=['dark','navy'].includes(localStorage.getItem(key))?'dark':'light'}catch{}
- const apply=value=>{selected=value;document.documentElement.dataset.theme=value;document.documentElement.style.colorScheme=value==='dark'?'dark':'light';document.querySelector('meta[name="theme-color"]')?.setAttribute('content',value==='dark'?'#070e1a':'#e5d7b8');try{localStorage.setItem(key,value)}catch{}document.querySelectorAll('[data-theme-choice]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themeChoice===value)))};
+ const apply=value=>{selected=value;document.documentElement.dataset.theme=value;document.documentElement.style.colorScheme=value==='dark'?'dark':'light';document.querySelector('meta[name="theme-color"]')?.setAttribute('content',value==='dark'?'#070e1a':'#454238');try{localStorage.setItem(key,value)}catch{}document.querySelectorAll('[data-theme-choice]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themeChoice===value)))};
  const applyAccent=value=>{
   if(!Object.hasOwn(palettes,value))return;
   accent=value;const palette=palettes[value],root=document.documentElement;
