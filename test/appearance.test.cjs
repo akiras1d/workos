@@ -1,0 +1,31 @@
+const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict');const source=fs.readFileSync('public/theme.js','utf8');
+function boot(saved={},unavailable=false){
+ let ready,click;const extraListeners={},store={...saved};
+ const root={dataset:{},style:{setProperty(k,v){this[k]=v}}};
+ const themes=['light','dark'].map(themeChoice=>({dataset:{themeChoice},setAttribute(k,v){this[k]=v}}));
+ const colors=['red','blue','green','yellow','purple','orange','pink'].map(accentChoice=>({dataset:{accentChoice},setAttribute(k,v){this[k]=v}}));
+ const elements={'identity-panel':{hidden:true},'identity-toggle':{setAttribute(k,v){this[k]=v},focus(){}},'identity-status':{textContent:''}};
+ const document={querySelector(){return null},documentElement:root,body:{append(){}},getElementById(id){return elements[id]},querySelectorAll(selector){return selector==='[data-theme-choice]'?themes:colors},addEventListener(e,fn){if(e==='DOMContentLoaded')ready=fn;else extraListeners[e]=fn},createElement(){return {setAttribute(){},addEventListener(e,fn){click=fn},contains(){return true}}}};
+ const localStorage={getItem(key){if(unavailable)throw Error();return store[key]},setItem(key,value){if(unavailable)throw Error();store[key]=value}};
+ vm.runInNewContext(source,{document,localStorage,window:{addEventListener(){}}});ready();
+ const select=(type,i)=>{const button=type==='theme'?themes[i]:colors[i];click({target:{closest(selector){return selector===(type==='theme'?'[data-theme-choice]':'[data-accent-choice]')?button:null}}})};
+ return {root,store,themes,colors,elements,select};
+}
+let page=boot({'workos-theme':'dark'});assert.equal(page.root.dataset.theme,'dark');assert.equal(page.root.dataset.accent,'blue');
+page.select('color',2);assert.equal(page.root.dataset.accent,'green');assert.equal(page.root.dataset.theme,'dark');assert.equal(page.colors[2]['aria-pressed'],'true');assert.equal(page.colors[1]['aria-pressed'],'false');
+page.select('theme',0);assert.equal(page.root.dataset.theme,'light');assert.equal(page.root.dataset.accent,'green');assert.equal(page.themes[0]['aria-pressed'],'true');
+page=boot(page.store);assert.equal(page.root.dataset.accent,'green');assert.equal(page.root.dataset.theme,'light');assert.equal(boot({'workos-interface-accent':'unknown'}).root.dataset.accent,'blue');assert.equal(boot({},true).root.dataset.theme,'light');
+function rgb(h,s,l){h/=360;s/=100;l/=100;const a=s*Math.min(l,1-l),f=n=>{const k=(n+h*12)%12;return l-a*Math.max(-1,Math.min(k-3,9-k,1))};return [f(0),f(8),f(4)]}
+const luminance=rgb=>rgb.reduce((v,c,i)=>v+[.2126,.7152,.0722][i]*(c<=.04045?c/12.92:((c+.055)/1.055)**2.4),0);
+function contrast(a,b){const x=luminance(a),y=luminance(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)}
+for(let i=0;i<7;i++){
+ page.select('color',i);const style=page.root.style,h=Number(style['--identity-hue']),l=parseFloat(style['--identity-level']);
+ const fg=style['--identity-on']==='#ffffff'?[1,1,1]:[17/255,27/255,50/255];
+ assert.ok(contrast(rgb(h,72,l),fg)>=4.5,page.root.dataset.accent+' primary contrast');assert.ok(contrast(rgb(h,72,l-5),fg)>=4.5,page.root.dataset.accent+' hover contrast');
+ assert.ok(contrast(rgb(h,70,25),[1,1,1])>=4.5,page.root.dataset.accent+' light text contrast');assert.ok(contrast(rgb(h,75,79),[23/255,36/255,59/255])>=4.5,page.root.dataset.accent+' dark text contrast');
+}
+assert.ok(source.includes('> Claro</button>'));assert.ok(source.includes('> Escuro</button>'));
+console.log('Verificados: sete cores, Claro/Escuro independentes, restauração das preferências, seleção acessível e contraste dos botões/textos em todos os tons.');
+
+assert.equal(boot({'workos-theme':'navy'}).root.dataset.theme,'dark');
+assert.ok(!source.includes('profile-notifications'));

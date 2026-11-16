@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test test/*.test.mjs sync/test/*.test.mjs"
+    "test": "node --test test/*.test.mjs test/*.test.cjs sync/test/*.test.mjs"
   },
   "engines": {
     "node": ">=22"
