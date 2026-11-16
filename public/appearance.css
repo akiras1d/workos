@@ -64,10 +64,10 @@ html[data-theme="light"] #sidebar :is(.nav-home,nav button){transition:backgroun
 /* Light surfaces vary only in hue; each surface keeps fixed HSL saturation/lightness. */
 html[data-theme="light"]{
  --surface-canvas:hsl(var(--identity-hue) 20% 95%);
- --surface-sidebar:hsl(var(--identity-hue) 65% 96%);
+ --surface-sidebar:hsl(var(--identity-hue) 16% 15%);
  --surface-header:hsl(var(--identity-hue) 17% 98%);
  --surface-line:hsl(var(--identity-hue) 8% 86%);
- --surface-sidebar-line:hsl(var(--identity-hue) 50% 85%);
+ --surface-sidebar-line:hsl(var(--identity-hue) 16% 28%);
  --line:var(--surface-line);
  background:var(--surface-canvas);
 }
@@ -76,3 +76,15 @@ html[data-theme="light"] header{background:var(--surface-header);border-color:va
 html[data-theme="light"] :is(.card,.page-row,.module-overview,.module-destination,.module-resources,.module-recent-item,.module-search-item,.directory-result,.article details){border-color:var(--surface-line)}
 html[data-theme="light"] #sidebar{background:var(--surface-sidebar);border-right-color:var(--surface-sidebar-line)}
 html[data-theme="light"] #sidebar .sidebar-bottom{border-top-color:var(--surface-sidebar-line)}
+
+/* Keep the dark sidebar's saturation/lightness stable; only its hue follows the accent. */
+html[data-theme="light"] #sidebar{color:#d0d3d9}
+html[data-theme="light"] #sidebar .brand{color:#fff}
+html[data-theme="light"] #sidebar .sidebar-label{color:hsl(var(--identity-hue) 30% 78%)}
+html[data-theme="light"] #sidebar .sidebar-bottom{color:#d0d3d9}
+html[data-theme="light"] #sidebar .sidebar-bottom p{color:#afb6c2}
+html[data-theme="light"] #sidebar nav button:not(.active)>span:first-child{color:var(--identity-pale)}
+html[data-theme="light"] #sidebar :is(.nav-home:not(.active),nav button:not(.active)):hover{background:hsl(var(--identity-hue) 16% 24%);color:var(--identity-pale)}
+.brand-wordmark{display:inline-flex;gap:0;white-space:nowrap}
+.brand .brand-work{color:#fff}
+.brand .brand-os{color:var(--identity-pale);transition:color .15s ease}
