@@ -30,3 +30,8 @@ html[data-accent="cream"]{--identity-solid:#f2e8cf;--identity-hover:#e6d8b6;--id
 html[data-theme="dark"][data-accent="cream"]{--identity-text:#f2e8cf;--identity-soft:#454238;--identity-border:#81765a}
 .theme-control [data-accent-choice="cream"] .identity-swatch{background:#f2e8cf;box-shadow:inset 0 0 0 1px #b9aa88}
 html[data-theme="dark"] :is(.intro,.module-guide){background:#090f1b;border-color:#293a50}html[data-theme="dark"] :is(.intro-copy p,.module-guide p){color:#b9c5d4}
+
+/* Warm cream light canvas, deeper than the independent cream accent (#f2e8cf). */
+html[data-theme="light"]{background:#e5d7b8}
+html[data-theme="light"] :is(body,.workspace,.login-panel,header){background:#e5d7b8}
+html[data-theme="light"] :is(.header-label,.quiet,.breadcrumbs,.page-heading p,.date-badge,.section-title>span,.module-overview span,.module-updated strong,.module-section-title>span,.login-help,.secure-note,footer,footer span){color:#455667}
