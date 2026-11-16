@@ -3,7 +3,7 @@ function boot(saved={},unavailable=false){
  let ready,click;const extraListeners={},store={...saved};
  const root={dataset:{},style:{setProperty(k,v){this[k]=v}}};
  const themes=['light','dark'].map(themeChoice=>({dataset:{themeChoice},setAttribute(k,v){this[k]=v}}));
- const colors=['red','blue','green','yellow','purple','orange','pink'].map(accentChoice=>({dataset:{accentChoice},setAttribute(k,v){this[k]=v}}));
+ const colors=['red','blue','green','yellow','purple','orange','pink','cream'].map(accentChoice=>({dataset:{accentChoice},setAttribute(k,v){this[k]=v}}));
  const elements={'identity-panel':{hidden:true},'identity-toggle':{setAttribute(k,v){this[k]=v},focus(){}},'identity-status':{textContent:''}};
  const document={querySelector(){return null},documentElement:root,body:{append(){}},getElementById(id){return elements[id]},querySelectorAll(selector){return selector==='[data-theme-choice]'?themes:colors},addEventListener(e,fn){if(e==='DOMContentLoaded')ready=fn;else extraListeners[e]=fn},createElement(){return {setAttribute(){},addEventListener(e,fn){click=fn},contains(){return true}}}};
  const localStorage={getItem(key){if(unavailable)throw Error();return store[key]},setItem(key,value){if(unavailable)throw Error();store[key]=value}};
@@ -25,7 +25,11 @@ for(let i=0;i<7;i++){
  assert.ok(contrast(rgb(h,70,25),[1,1,1])>=4.5,page.root.dataset.accent+' light text contrast');assert.ok(contrast(rgb(h,75,79),[23/255,36/255,59/255])>=4.5,page.root.dataset.accent+' dark text contrast');
 }
 assert.ok(source.includes('> Claro</button>'));assert.ok(source.includes('> Escuro</button>'));
-console.log('Verificados: sete cores, Claro/Escuro independentes, restauração das preferências, seleção acessível e contraste dos botões/textos em todos os tons.');
+console.log('Verificados: oito cores, Claro/Escuro independentes, restauração das preferências, seleção acessível e contraste dos botões/textos em todos os tons.');
 
 assert.equal(boot({'workos-theme':'navy'}).root.dataset.theme,'dark');
 assert.ok(!source.includes('profile-notifications'));
+
+page.select('color',7);assert.equal(page.root.dataset.accent,'cream');assert.equal(page.root.style['--identity-on'],'#111b32');page.select('theme',1);assert.equal(page.root.dataset.accent,'cream');assert.equal(page.root.dataset.theme,'dark');page=boot(page.store);assert.equal(page.root.dataset.accent,'cream');
+const creamCss=fs.readFileSync('public/appearance.css','utf8');assert.ok(creamCss.includes('--identity-solid:#f2e8cf'));
+const hex=h=>h.match(/../g).map(v=>parseInt(v,16)/255);assert.ok(contrast(hex('f2e8cf'),hex('111b32'))>=4.5);assert.ok(contrast(hex('e6d8b6'),hex('111b32'))>=4.5);assert.ok(contrast(hex('66552f'),hex('faf6eb'))>=4.5);assert.ok(contrast(hex('f2e8cf'),hex('454238'))>=4.5);

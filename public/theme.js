@@ -1,15 +1,15 @@
 (()=>{
  const key='workos-theme',accentKey='workos-interface-accent';
- const palettes={red:{name:'Vermelho',hue:0,lightness:44},blue:{name:'Azul',hue:235,lightness:55},green:{name:'Verde',hue:145,lightness:28},yellow:{name:'Amarelo',hue:45,lightness:48},purple:{name:'Roxo',hue:270,lightness:45},orange:{name:'Laranja',hue:25,lightness:39},pink:{name:'Rosa',hue:330,lightness:43}};
+ const palettes={red:{name:'Vermelho',hue:0,lightness:44},blue:{name:'Azul',hue:235,lightness:55},green:{name:'Verde',hue:145,lightness:28},yellow:{name:'Amarelo',hue:45,lightness:48},purple:{name:'Roxo',hue:270,lightness:45},orange:{name:'Laranja',hue:25,lightness:39},pink:{name:'Rosa',hue:330,lightness:43},cream:{name:'Creme',hue:42,lightness:90}};
  let accent='blue';
  try{const saved=localStorage.getItem(accentKey);if(Object.hasOwn(palettes,saved))accent=saved}catch{}
  let selected='light';
  try{selected=['dark','navy'].includes(localStorage.getItem(key))?'dark':'light'}catch{}
- const apply=value=>{selected=value;document.documentElement.dataset.theme=value;document.documentElement.style.colorScheme=value==='dark'?'dark':'light';document.querySelector('meta[name="theme-color"]')?.setAttribute('content',value==='dark'?'#081b30':'#f5f9fd');try{localStorage.setItem(key,value)}catch{}document.querySelectorAll('[data-theme-choice]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themeChoice===value)))};
+ const apply=value=>{selected=value;document.documentElement.dataset.theme=value;document.documentElement.style.colorScheme=value==='dark'?'dark':'light';document.querySelector('meta[name="theme-color"]')?.setAttribute('content',value==='dark'?'#242a33':'#f5f9fd');try{localStorage.setItem(key,value)}catch{}document.querySelectorAll('[data-theme-choice]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themeChoice===value)))};
  const applyAccent=value=>{
   if(!Object.hasOwn(palettes,value))return;
   accent=value;const palette=palettes[value],root=document.documentElement;
-  root.dataset.accent=value;root.style.setProperty('--identity-hue',String(palette.hue));root.style.setProperty('--identity-level',palette.lightness+'%');root.style.setProperty('--identity-hover-level',(palette.lightness-5)+'%');root.style.setProperty('--identity-on',value==='yellow'?'#111b32':'#ffffff');
+  root.dataset.accent=value;root.style.setProperty('--identity-hue',String(palette.hue));root.style.setProperty('--identity-level',palette.lightness+'%');root.style.setProperty('--identity-hover-level',(palette.lightness-5)+'%');root.style.setProperty('--identity-on',['yellow','cream'].includes(value)?'#111b32':'#ffffff');
   try{localStorage.setItem(accentKey,value)}catch{}
   document.querySelectorAll('[data-accent-choice]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.accentChoice===value)));
   const toggle=document.getElementById('identity-toggle');if(toggle)toggle.setAttribute('aria-label','Cor da identidade visual: '+palette.name+'. Escolher outra cor');
