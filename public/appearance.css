@@ -60,3 +60,19 @@ html[data-theme="light"] #sidebar :is(.nav-home:not(.active),nav button:not(.act
 html[data-theme="light"] #sidebar :is(.nav-home.active,nav button.active){background:var(--identity-solid);color:var(--identity-on);box-shadow:0 3px 12px var(--identity-glow)}
 html[data-theme="light"] #sidebar :is(.nav-home.active,nav button.active):hover{background:var(--identity-hover)}
 html[data-theme="light"] #sidebar :is(.nav-home,nav button){transition:background-color .15s ease,color .15s ease,box-shadow .15s ease}
+
+/* Light surfaces vary only in hue; each surface keeps fixed HSL saturation/lightness. */
+html[data-theme="light"]{
+ --surface-canvas:hsl(var(--identity-hue) 20% 95%);
+ --surface-sidebar:hsl(var(--identity-hue) 65% 96%);
+ --surface-header:hsl(var(--identity-hue) 17% 98%);
+ --surface-line:hsl(var(--identity-hue) 8% 86%);
+ --surface-sidebar-line:hsl(var(--identity-hue) 50% 85%);
+ --line:var(--surface-line);
+ background:var(--surface-canvas);
+}
+html[data-theme="light"] :is(body,.workspace,.login-panel){background:var(--surface-canvas)}
+html[data-theme="light"] header{background:var(--surface-header);border-color:var(--surface-line)}
+html[data-theme="light"] :is(.card,.page-row,.module-overview,.module-destination,.module-resources,.module-recent-item,.module-search-item,.directory-result,.article details){border-color:var(--surface-line)}
+html[data-theme="light"] #sidebar{background:var(--surface-sidebar);border-right-color:var(--surface-sidebar-line)}
+html[data-theme="light"] #sidebar .sidebar-bottom{border-top-color:var(--surface-sidebar-line)}
