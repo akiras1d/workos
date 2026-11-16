@@ -2,7 +2,9 @@
 
 Portal interno de operações com identidade própria. O conteúdo é editado no Notion e copiado para o Supabase. O painel consulta essa cópia com autenticação e autorização por usuário.
 
-Endereço principal: https://workos-system.netlify.app/
+Endereço anterior: https://workos-system.netlify.app/ (Netlify pausada por créditos).
+
+Hospedagem de destino: Cloudflare Pages. A criação e a primeira publicação na conta Cloudflare ainda precisam ser concluídas; o endereço .pages.dev será registrado após a validação.
 
 ## Estrutura
 
@@ -12,7 +14,23 @@ Endereço principal: https://workos-system.netlify.app/
 - `sync/`: alternativa de sincronização em Node e testes do importador.
 - `test/`: testes do painel.
 
-## Netlify
+## Cloudflare Pages
+
+Crie um projeto Pages com integração GitHub e selecione `akiras1d/workos`.
+
+| Campo | Valor |
+|---|---|
+| Branch de produção | `main` |
+| Framework preset | None / Nenhum |
+| Build command | Vazio (sem compilação) |
+| Build output directory | `public` |
+| Root directory | Raiz do repositório |
+
+O painel é estático. Não adicione NOTION_TOKEN, WORKOS_SYNC_TOKEN ou service_role à Cloudflare: a sincronização e os secrets permanecem no Supabase. O login atual usa e-mail/senha diretamente no Supabase, sem callback de hospedagem. Ao adicionar futuramente links de confirmação, recuperação de senha ou OAuth, configure os URLs de redirecionamento no Supabase para o domínio novo.
+
+Após publicar, valide login, áreas, páginas, temas e filtro. Mudanças na main serão publicadas pela integração Git. Não exclua o projeto anterior antes de verificar o novo endereço. O domínio netlify.app não pode ser levado à Cloudflare; use o domínio pages.dev fornecido ou um domínio próprio.
+
+## Netlify (configuração anterior)
 
 Vincule o projeto Netlify existente a este repositório. Branch de produção: `main`. Diretório de publicação: `public`. Não há etapa de compilação; `netlify.toml` já define a pasta correta. Não é necessário criar outro projeto Netlify ou alterar o domínio.
 
