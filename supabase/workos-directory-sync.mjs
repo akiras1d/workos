@@ -10,11 +10,30 @@ export function normalizeRecord(page,type){
  const conf=TYPES[type];if(!conf)throw Error('Unknown directory type');
  if(page.archived||page.in_trash)throw Error('Archived page returned; batch not published');
  const p=page.properties??{};if(p[conf.title]?.type!=='title')throw Error('Title property not found: '+conf.title);
- // Only fields needed by this search. No phone, birthday, address or full properties.
+ // Import only the approved card fields. Residence is a city, birthday omits birth year.
+ const profile=type==='colaborador'?collaboratorProfile(p):{};
  return {notion_id:page.id,name:text(p[conf.title].title),
   subtitle:type==='colaborador'?(p.Cargo?.multi_select??[]).map(x=>x.name).join(' · '):type==='departamento'?text(p['Descrição']?.rich_text):'',
   code:text(p['Código']?.rich_text)||null,status:p.Status?.status?.name??null,
-  notion_url:page.url,notion_edited_at:page.last_edited_time};
+  notion_url:page.url,notion_edited_at:page.last_edited_time,profile};
+}
+function collaboratorProfile(properties){
+ const relations=name=>{
+  const property=properties[name];
+  if(property?.has_more)throw Error('Incomplete relation '+name+'; snapshot not published');
+  return (property?.relation??[]).map(row=>row.id);
+ };
+ const birthDate=properties['Aniversário']?.date?.start;
+ return {
+  version:1,
+  registration:properties['Matrícula']?.number??null,
+  birthday:birthDate?'2000-'+birthDate.slice(5,10):null,
+  phone:text(properties.Telefone?.rich_text)||null,
+  workplace:properties['Local de trabalho']?.select?.name??null,
+  residence:properties['Residência']?.select?.name??null,
+  sector_ids:relations('Setores'),
+  managed_sector_ids:relations('📂 Setor que gerencia')
+ };
 }
 export async function syncDirectory(type,env,fetcher=fetch,pause=ms=>new Promise(r=>setTimeout(r,ms))){
  const conf=TYPES[type];if(!conf)throw Error('Unknown directory type');

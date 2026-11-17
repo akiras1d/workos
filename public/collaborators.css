@@ -1,0 +1,43 @@
+.collaborators-page{--collaborator-panel:var(--surface-panel,#fff);color:inherit}
+.collaborators-heading,.collaborators-section-title,.collaborator-card-heading{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.collaborators-heading{margin-bottom:32px;flex-wrap:wrap}
+.collaborators-heading h1{margin:8px 0;font-size:32px;letter-spacing:-1px}
+.collaborators-period{display:flex;gap:10px}
+.collaborators-period label{display:grid;gap:6px;font-size:12px}
+.collaborators-period input{width:90px}
+.collaborators-page :is(input,select,button){font:inherit}
+.collaborators-page :is(input,select){color:inherit;background:var(--collaborator-panel);border:1px solid var(--surface-line,#ddd);border-radius:8px;padding:10px;min-height:44px}
+.collaborators-page :focus-visible{outline:2px solid var(--identity-solid);outline-offset:3px}
+.collaborators-section-title{margin:24px 0 16px;flex-wrap:wrap}
+.collaborators-section-title h2{font-size:19px;margin:0}
+.collaborators-section-title>span,.collaborators-note{font-size:12px;line-height:1.6;color:var(--muted,#64748b)}
+.collaborators-note:empty{display:none}
+.collaborators-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.collaborators-metric{padding:18px;text-align:left;display:flex;flex-direction:column;gap:14px;border:1px solid var(--surface-line,#ddd);border-radius:12px;background:var(--collaborator-panel);color:var(--identity-text);cursor:pointer}
+.collaborators-metric>span{font-size:12px;min-height:30px;line-height:1.5}
+.collaborators-metric strong{font-size:28px;font-weight:650;font-variant-numeric:tabular-nums}
+.collaborators-metric[aria-pressed=true]{background:var(--identity-soft);border-color:var(--identity-solid)}
+.collaborators-metric:disabled{cursor:default;opacity:.65}
+.collaborators-search{display:flex;gap:10px;flex-wrap:wrap}
+.collaborators-search input{flex:1;min-width:180px}
+.collaborators-search button{min-height:44px;padding:10px 18px;border:1px solid var(--identity-border);border-radius:8px;background:var(--identity-solid);color:var(--identity-on);cursor:pointer}
+.collaborators-search button[type=button]{background:var(--identity-soft);color:var(--identity-text)}
+.collaborators-criteria{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 20px}
+.collaborators-criteria button{border:1px solid var(--identity-border);background:var(--identity-soft);color:var(--identity-text);border-radius:30px;padding:9px 14px;cursor:pointer;font-size:12px;min-height:44px}
+.collaborators-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.collaborator-card{padding:22px;border:1px solid var(--surface-line,#ddd);border-radius:12px;background:var(--collaborator-panel);display:flex;flex-direction:column;align-items:flex-start;overflow-wrap:anywhere}
+.collaborator-card-heading{width:100%;align-items:flex-start;flex-wrap:wrap;gap:8px}
+.collaborator-card h3{font-size:16px;font-weight:600;margin:0}
+.collaborator-id{font-size:11px;color:var(--muted,#64748b);white-space:nowrap}
+.collaborator-card dl{font-size:12px;line-height:1.6;margin:18px 0;width:100%;flex:1}
+.collaborator-card dl>div{display:grid;grid-template-columns:108px 1fr;gap:8px;margin:7px 0}
+.collaborator-card dt{color:var(--muted,#64748b)}
+.collaborator-card dd{margin:0}
+.collaborator-status{font-size:11px;padding:5px 10px;border-radius:20px;background:var(--identity-soft);color:var(--identity-text)}
+.collaborator-status:before{content:'●';margin-right:6px}
+.collaborator-status[data-status=Ativo]:before{color:#399767}
+.collaborator-status[data-status=Afastado]:before{color:#db6868}
+.collaborator-status[data-status=Férias]:before{color:#bf9834}
+.collaborators-page [hidden]{display:none!important}
+@media(max-width:1100px){.collaborators-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.collaborators-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.collaborators-gallery{grid-template-columns:1fr}.collaborators-search input{flex-basis:100%}.collaborator-card{padding:18px}.collaborators-heading h1{font-size:28px}}
