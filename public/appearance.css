@@ -1,4 +1,16 @@
 /* Appearance adapted from weekly-ebd: theme and identity are independent. */
+.people-metrics{margin:18px 0 28px}
+.people-metrics-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.people-metric{display:flex;flex-direction:column;gap:8px;padding:22px 24px;border:1px solid var(--surface-line);border-radius:10px;background:#fff}
+.people-metric>span{font-size:12px;font-weight:600;color:var(--identity-text)}
+.people-metric>strong{font:700 30px Manrope,system-ui;color:var(--identity-text);line-height:1.2;font-variant-numeric:tabular-nums}
+.people-metric>small,.people-metrics-note{font-size:11px;line-height:1.6;color:#59636b}
+.people-metrics-note{margin:10px 0 0}
+.people-metrics-retry{margin-top:10px;padding:8px 12px;font:inherit;font-size:12px;border:1px solid var(--identity-border);border-radius:7px;color:var(--identity-text);background:var(--identity-soft);cursor:pointer}
+.people-metrics-retry[hidden]{display:none}
+html[data-theme="dark"] .people-metric{background:var(--surface-panel);border-color:var(--surface-line)}
+html[data-theme="dark"] :is(.people-metric>small,.people-metrics-note){color:#b2becd}
+@media(max-width:600px){.people-metrics-grid{grid-template-columns:1fr;gap:10px}.people-metric{padding:17px 20px}}
 .module-search-results .directory-retry{background:var(--identity-soft);color:var(--identity-text);border:1px solid var(--identity-border);border-radius:8px;padding:10px 16px;margin:12px 0;cursor:pointer;font:inherit}
 .module-search-results .directory-retry:hover{border-color:var(--identity-solid)}
 .theme-control>#identity-restore[hidden]{display:none}
