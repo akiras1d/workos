@@ -68,6 +68,7 @@ export function renderCollaborators({loadDirectory, now = new Date()}) {
   const value = element('strong', '—');
   button.type = 'button'; button.disabled = true;
   button.setAttribute('aria-pressed', 'false');
+  if (key !== 'all' && key !== 'birthday') button.setAttribute('data-status', key);
   button.append(element('span', label), value);
   button.onclick = () => {
    selectedIndicator = key;

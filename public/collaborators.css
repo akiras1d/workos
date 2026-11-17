@@ -18,6 +18,23 @@
 .collaborators-metric strong{font-size:28px;font-weight:650;font-variant-numeric:tabular-nums}
 .collaborators-metric[aria-pressed=true]{background:var(--identity-soft);border-color:var(--identity-solid)}
 .collaborators-metric:disabled{cursor:default;opacity:.65}
+/* Status colors configured in the Notion Colaboradores database. */
+.collaborators-metric[data-status="Ativo"]{--status-ink:#216440;--status-bg:#edf6ef;--status-border:#b6d9c0}
+.collaborators-metric[data-status="Férias"]{--status-ink:#7c570c;--status-bg:#fcf5df;--status-border:#e5ce8c}
+.collaborators-metric[data-status="Licença"]{--status-ink:#97480f;--status-bg:#fdf0e5;--status-border:#ebc5a4}
+.collaborators-metric[data-status="Afastado"]{--status-ink:#a12e34;--status-bg:#fceced;--status-border:#edb9bd}
+.collaborators-metric[data-status="Em treinamento"]{--status-ink:#7042a0;--status-bg:#f4eefa;--status-border:#d4bde8}
+.collaborators-metric[data-status="Desligado"]{--status-ink:#55534e;--status-bg:#f1f1ef;--status-border:#d1d0cb}
+html[data-theme="dark"] .collaborators-metric[data-status="Ativo"]{--status-ink:#9bd8af;--status-bg:#1c3027;--status-border:#3c6550}
+html[data-theme="dark"] .collaborators-metric[data-status="Férias"]{--status-ink:#eed28a;--status-bg:#342e1e;--status-border:#786538}
+html[data-theme="dark"] .collaborators-metric[data-status="Licença"]{--status-ink:#f0b484;--status-bg:#38291f;--status-border:#845b3c}
+html[data-theme="dark"] .collaborators-metric[data-status="Afastado"]{--status-ink:#efa3a9;--status-bg:#382326;--status-border:#84494f}
+html[data-theme="dark"] .collaborators-metric[data-status="Em treinamento"]{--status-ink:#d2b1ef;--status-bg:#2f253d;--status-border:#6d508b}
+html[data-theme="dark"] .collaborators-metric[data-status="Desligado"]{--status-ink:#cfcdc6;--status-bg:#2c2c2a;--status-border:#61615b}
+.collaborators-metric[data-status]{color:var(--status-ink,var(--identity-text));background:var(--status-bg,var(--collaborator-panel));border-color:var(--status-border,var(--surface-line,#ddd))}
+.collaborators-metric[data-status]:is(:hover,:focus-visible):not(:disabled){border-color:var(--status-ink,var(--identity-solid))}
+.collaborators-metric[data-status]:focus-visible{outline-color:var(--status-ink,var(--identity-solid))}
+.collaborators-metric[data-status][aria-pressed="true"]{background:var(--status-bg,var(--identity-soft));border-color:var(--status-ink,var(--identity-solid));box-shadow:inset 0 0 0 1px var(--status-ink,var(--identity-solid))}
 .collaborators-search{display:flex;gap:10px;flex-wrap:wrap}
 .collaborators-search input{flex:1;min-width:180px}
 .collaborators-search button{min-height:44px;padding:10px 18px;border:1px solid var(--identity-border);border-radius:8px;background:var(--identity-solid);color:var(--identity-on);cursor:pointer}
