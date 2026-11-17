@@ -17,6 +17,8 @@ Registros importados anteriormente continuam consultáveis. Os campos adicionais
 
 A interpretação local reconhece gestão, locais de trabalho, status, cargos, setores e cidades presentes no cadastro. Os termos restantes aparecem como critério textual. Por exemplo, “gerentes que trabalham em campo” produz Gestão e Local de trabalho em Campo. A remoção de um critério preserva os demais e limpa o texto já interpretado. Consultas com negação ou alternativas exibem uma orientação para reformular a frase. A interpretação semântica ampla com modelo de linguagem continua pendente de integração.
 
+A busca de aniversariantes aceita os 12 meses por número ou nome, como “aniversariantes do mês 09”, “aniversariantes do mês 9” e “aniversariantes de setembro”. O critério usa apenas aniversários preenchidos e válidos do mês informado e pode ser combinado com os demais critérios.
+
 Os indicadores contam toda a base sincronizada. O clique seleciona o indicador e informa sua quantidade, preservando a busca da galeria. A posição e as propriedades das listas dos indicadores permanecem pendentes da revisão visual, conforme o escopo desta etapa. A ficha individual em center-peek também pertence à próxima etapa.
 
 ## Verificação

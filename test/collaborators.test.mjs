@@ -35,6 +35,32 @@ test('dynamic fields, accents and unsupported operators are explicit',()=>{
  assert.throws(()=>interpretQuery('não trabalham em campo',people),/afirmativa/);
  assert.equal(filterCollaborators(people,interpretQuery('ninguém',people)).length,0);
 });
+test('birthday queries accept month numbers and Portuguese names and exclude missing dates',()=>{
+ const birthdayPeople = [
+  {...people[0], name:'Aniversário em setembro', birthday:'2000-09-01'},
+  {...people[1], name:'Outro aniversariante', birthday:'1987-09-30'},
+  {...people[2], name:'Setembro', birthday:''},
+  {...people[3], birthday:'2000-08-31'},
+  {...people[0], birthday:'2000-09-31'}
+ ];
+ for (const query of ['aniversariantes do mês 09','aniversariantes do mês 9','aniversariantes de setembro',
+  'ANIVERSARIANTES DE SETEMBRO', 'aniversários em setembro', 'colaboradores que fazem aniversário no mês de setembro']) {
+  const criteria = interpretQuery(query,birthdayPeople);
+  assert.deepEqual(criteria.map(item=>item.label),['Aniversário · Setembro']);
+  assert.deepEqual(filterCollaborators(birthdayPeople,criteria),birthdayPeople.slice(0,2));
+ }
+ for (const [index,name] of ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'].entries()) {
+  const person = {...people[0], birthday:'2000-' + String(index+1).padStart(2,'0') + '-01'};
+  assert.equal(filterCollaborators([person],interpretQuery('aniversariantes de '+name,[person])).length,1);
+  assert.equal(filterCollaborators([person],interpretQuery('aniversariantes do mês '+(index+1),[person])).length,1);
+ }
+ for (const query of ['aniversariantes do mês 0','aniversariantes do mês 13','aniversariantes do mês 099',
+  'aniversariantes do mês 9.5','aniversariantes do mês','aniversariantes de setembr','aniversariantes de 09/2026']) {
+  assert.throws(()=>interpretQuery(query,birthdayPeople),/Informe o mês/);
+ }
+ // A month number without birthday intent retains the existing name/code search.
+ assert.equal(interpretQuery('9',birthdayPeople)[0].key,'text');
+});
 test('legacy code never becomes registration and unrelated pages retain original routes',()=>{
  const legacy = collaboratorsFromDirectory({rows:[{kind:'colaborador',name:'A',notion_id:'a',code:'99'}],readyTypes:['colaborador']});
  assert.equal(legacy[0].registration,undefined);assert.equal(legacy[0].profileReady,false);
@@ -88,6 +114,22 @@ test('UI clicks keep gallery and counters independent; empty card fields stay hi
  find(root,node=>node.className==='collaborators-criteria').children[0].onclick();
  assert.equal(gallery.children.length,2);
  assert.equal(metrics.children[2].attrs['aria-pressed'],'true');
+});
+test('birthday criterion combines with status and can be removed without changing indicators',async()=>{
+ const root=render(async()=>data);await settle();
+ const input=find(root,node=>node.type==='search'),form=find(root,node=>node.tag==='form');
+ const gallery=find(root,node=>node.className==='collaborators-gallery');
+ const metrics=find(root,node=>node.className==='collaborators-metrics');
+ input.value='aniversariantes de junho ativos';form.onsubmit({preventDefault(){}});
+ assert.equal(gallery.children.length,1);assert.ok(gallery.textContent.includes('Ágata'));
+ metrics.children[2].onclick();assert.equal(gallery.children.length,1);
+ const birthdayChip=find(root,node=>node.attrs['aria-label']==='Remover critério Aniversário · Junho');
+ birthdayChip.onclick();
+ assert.equal(find(root,node=>node.className==='collaborators-criteria').children.length,1);
+ assert.equal(metrics.children[0].children[1].textContent,'4');
+ assert.equal(metrics.children[2].attrs['aria-pressed'],'true');
+ input.value='aniversariantes de setembro';form.onsubmit({preventDefault(){}});
+ assert.ok(gallery.textContent.includes('Nenhum colaborador corresponde'));
 });
 test('loading, failure, unpublished, legacy and published empty states remain distinct',async()=>{
  let calls=0;
