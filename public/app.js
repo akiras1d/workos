@@ -58,6 +58,7 @@ async function showPage(node){
   document.querySelectorAll('nav button').forEach(button=>{
    button.classList.toggle('active',button.dataset.id===path[0].id);
   });
+  if(isEquipmentPage(node)) directoryCache=null;
   $('#view').replaceChildren(isEquipmentPage(node)?renderEquipment({loadDirectory:readDirectory}):kind?renderOrganization({kind,loadDirectory:readDirectory}):renderCollaborators({loadDirectory:readDirectory}));
   return;
  }
