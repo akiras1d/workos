@@ -19,11 +19,11 @@ export function normalizeRecord(page,type){
   notion_url:page.url,notion_edited_at:page.last_edited_time,profile};
 }
 function equipmentProfile(properties){
- const textValue=name=>text(properties[name]?.rich_text)||null;
+ const textValue=name=>{const p=properties[name];if(!p)return null;if(p.rich_text)return text(p.rich_text)||null;if(p.title)return text(p.title)||null;if(p.url)return p.url;if(p.number!=null)return String(p.number);if(p.rollup?.array)return p.rollup.array.map(x=>x.rich_text?text(x.rich_text):x.title?text(x.title):x.plain_text??'').filter(Boolean).join(' · ')||null;return null;};
  const selectValue=name=>properties[name]?.select?.name||null;
  const relationIds=name=>(properties[name]?.relation??[]).map(row=>row.id);
  if(properties.Setor?.has_more||properties.Departamentos?.has_more||properties.Responsável?.has_more)throw Error('Incomplete equipment relation; snapshot not published');
- return {version:1,asset:textValue('Patrimônio'),serial:textValue('Número de série'),type:selectValue('Tipo'),manufacturer:selectValue('Fabricante'),model:selectValue('Modelo'),ip:textValue('IP'),mac:textValue('MAC Address'),status:properties.Status?.status?.name??null,sector_ids:relationIds('Setor'),department_ids:relationIds('Departamentos'),responsible_ids:relationIds('Responsável'),installed:properties['Data de instalação']?.date?.start??null,warranty:properties['Garantia até']?.date?.start??null};
+ return {version:1,asset:textValue('Patrimônio'),serial:textValue('Número de série'),type:selectValue('Tipo'),manufacturer:selectValue('Fabricante'),model:selectValue('Modelo'),ip:textValue('IP'),mac:textValue('MAC Address'),accessPort:textValue('Access Port'),clients:textValue('Clientes conectados'),location:textValue('Localização'),link:textValue('Link'),status:properties.Status?.status?.name??null,sector_ids:relationIds('Setor'),department_ids:relationIds('Departamentos'),responsible_ids:relationIds('Responsável'),installed:properties['Data de instalação']?.date?.start??null,warranty:properties['Garantia até']?.date?.start??null};
 }
 function organizationProfile(properties,type){
  const relations=name=>{
