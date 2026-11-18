@@ -5,17 +5,25 @@ const TYPES=Object.freeze({
  colaborador:{source:'3b5bc668-4d85-8072-8be9-000b4b4f0e0e',title:'Colaborador'},
  setor:{source:'3b5bc668-4d85-806b-a837-000b41ba3743',title:'Nome'},
  departamento:{source:'3b5bc668-4d85-808b-aec5-000b0db99f75',title:'Nome'}
+ ,equipamento:{source:'3b5bc668-4d85-80de-8125-000b85db2828',title:'Nome'}
 });
 export function normalizeRecord(page,type){
  const conf=TYPES[type];if(!conf)throw Error('Unknown directory type');
  if(page.archived||page.in_trash)throw Error('Archived page returned; batch not published');
  const p=page.properties??{};if(p[conf.title]?.type!=='title')throw Error('Title property not found: '+conf.title);
  // Import only the approved card fields. Residence is a city, birthday omits birth year.
- const profile=type==='colaborador'?collaboratorProfile(p):organizationProfile(p,type);
+ const profile=type==='colaborador'?collaboratorProfile(p):type==='equipamento'?equipmentProfile(p):organizationProfile(p,type);
  return {notion_id:page.id,name:text(p[conf.title].title),
   subtitle:type==='colaborador'?(p.Cargo?.multi_select??[]).map(x=>x.name).join(' · '):type==='departamento'?text(p['Descrição']?.rich_text):'',
   code:text(p['Código']?.rich_text)||null,status:p.Status?.status?.name??null,
   notion_url:page.url,notion_edited_at:page.last_edited_time,profile};
+}
+function equipmentProfile(properties){
+ const textValue=name=>text(properties[name]?.rich_text)||null;
+ const selectValue=name=>properties[name]?.select?.name||null;
+ const relationIds=name=>(properties[name]?.relation??[]).map(row=>row.id);
+ if(properties.Setor?.has_more||properties.Departamentos?.has_more||properties.Responsável?.has_more)throw Error('Incomplete equipment relation; snapshot not published');
+ return {version:1,asset:textValue('Patrimônio'),serial:textValue('Número de série'),type:selectValue('Tipo'),manufacturer:selectValue('Fabricante'),model:selectValue('Modelo'),ip:textValue('IP'),mac:textValue('MAC Address'),status:properties.Status?.status?.name??null,sector_ids:relationIds('Setor'),department_ids:relationIds('Departamentos'),responsible_ids:relationIds('Responsável'),installed:properties['Data de instalação']?.date?.start??null,warranty:properties['Garantia até']?.date?.start??null};
 }
 function organizationProfile(properties,type){
  const relations=name=>{
