@@ -64,9 +64,9 @@ html[data-theme="dark"] .collaborators-metric:is([data-status="Desligado"],[data
 .collaborator-status:before{content:'●';margin-right:6px}
 .collaborator-status[data-status=Ativo]:before{color:#399767}
 .collaborator-status[data-status=Inativo]:before{color:#92908a}
-.equipment-card{padding:12px 14px;border:1px solid var(--surface-line,#ddd);border-radius:10px;background:#2d2d2d;color:#f1f1f1;display:flex;flex-direction:column;align-items:flex-start;overflow-wrap:anywhere;min-height:190px;box-shadow:0 2px 8px #0002}
+.equipment-card{padding:12px 14px;border:1px solid var(--surface-line,#ddd);border-radius:10px;background:var(--collaborator-panel);color:inherit;display:flex;flex-direction:column;align-items:flex-start;overflow-wrap:anywhere;min-height:190px;box-shadow:0 2px 8px #0002}
 .equipment-card-heading{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px}.equipment-card h3{font-size:16px;font-weight:650;margin:0}.equipment-actions{border:1px solid #666;border-radius:6px;padding:3px 7px;color:#bbb;font-size:15px}.equipment-subtitle{font-size:11px;color:#a8a8a8;margin:8px 0 2px}.equipment-line{font-size:12px;line-height:1.35;margin:1px 0;display:flex;gap:4px}.equipment-icon{width:15px;text-align:center}.equipment-card h4{font-size:11px;margin:16px 0 2px;color:#eee;letter-spacing:.02em}
-.equipment-card .equipment-line:has(.equipment-icon:first-child){color:#eee}.equipment-card .equipment-line:nth-of-type(2){color:#ffd34e}.equipment-card .equipment-line:nth-of-type(7){color:#57c878}.equipment-card .equipment-line:nth-of-type(8){color:#ff6d75}
+.equipment-card .equipment-line:has(.equipment-icon:first-child){color:inherit}.equipment-card .equipment-line:nth-of-type(2){color:var(--identity-text)}.equipment-card .equipment-line:nth-of-type(7){color:var(--identity-text)}.equipment-card .equipment-line:nth-of-type(8){color:var(--identity-text)}
 .organization-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
 .collaborator-status[data-status=Afastado]:before{color:#db6868}
 .collaborator-status[data-status=Férias]:before{color:#bf9834}
