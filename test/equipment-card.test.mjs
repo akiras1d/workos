@@ -1,6 +1,27 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {equipmentCard} from '../public/equipment.js';
+import {equipmentCard,equipmentRows,popLabel} from '../public/equipment.js';
+import {normalizeRecord} from '../supabase/workos-directory-sync.mjs';
+
+test('POP names are resolved from the Notion relation and shortened for card subtitles',()=>{
+  assert.equal(popLabel('8646 - F NET - RUBIACEA (PEDRO ID 7750) - POP FIBRA'),'POP - RUBIÁCEA');
+  assert.equal(popLabel('9370 - F NET - HS - JOÃO FRANCISCO'),'POP - JOÃO FRANCISCO');
+  assert.equal(popLabel('8650 - F NET - AGB SAN MARINO (AGB ID 1613) - TORRE'),'POP - SAN MARINO');
+  assert.equal(popLabel('POP-MXB'),'POP - MXB');
+  const rows=equipmentRows({rows:[
+    {kind:'pop',notion_id:'pop-1',name:'8646 - F NET - RUBIACEA (PEDRO ID 7750) - POP FIBRA'},
+    {kind:'equipamento',notion_id:'eq-1',name:'OLT Rubiácea',profile:{version:1,pop_ids:['pop-1']}}
+  ]});
+  assert.equal(rows[0].pop,'POP - RUBIÁCEA');
+});
+
+test('equipment import keeps its POP relation and POP records use the correct title',()=>{
+  const equipment=normalizeRecord({id:'eq',properties:{Nome:{type:'title',title:[{plain_text:'OLT Rubiácea'}]},'🏠 Pops / Pontos':{relation:[{id:'pop'}]}}},'equipamento');
+  assert.deepEqual(equipment.profile.pop_ids,['pop']);
+  const pop=normalizeRecord({id:'pop',properties:{'Cadastro do ponto':{type:'title',title:[{plain_text:'8646 - F NET - RUBIACEA'}]},Tipo:{select:{name:'POP'}},Cidade:{select:{name:'Valparaíso'}}}},'pop');
+  assert.equal(pop.name,'8646 - F NET - RUBIACEA');
+  assert.deepEqual(pop.profile,{version:1,type:'POP',city:'Valparaíso'});
+});
 
 test('equipment card renders populated details and hides empty ones',()=>{
   const previous=globalThis.document;

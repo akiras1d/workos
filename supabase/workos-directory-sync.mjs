@@ -5,14 +5,15 @@ const TYPES=Object.freeze({
  colaborador:{source:'3b5bc668-4d85-8072-8be9-000b4b4f0e0e',title:'Colaborador'},
  setor:{source:'3b5bc668-4d85-806b-a837-000b41ba3743',title:'Nome'},
  departamento:{source:'3b5bc668-4d85-808b-aec5-000b0db99f75',title:'Nome'}
- ,equipamento:{source:'3b5bc668-4d85-80de-8125-000b85db2828',title:'Nome'}
+ ,equipamento:{source:'3b5bc668-4d85-80de-8125-000b85db2828',title:'Nome'},
+ pop:{source:'3bfbc668-4d85-800e-8854-000b2752919f',title:'Cadastro do ponto'}
 });
 export function normalizeRecord(page,type){
  const conf=TYPES[type];if(!conf)throw Error('Unknown directory type');
  if(page.archived||page.in_trash)throw Error('Archived page returned; batch not published');
  const p=page.properties??{};if(p[conf.title]?.type!=='title')throw Error('Title property not found: '+conf.title);
  // Import only the approved card fields. Residence is a city, birthday omits birth year.
- const profile=type==='colaborador'?collaboratorProfile(p):type==='equipamento'?equipmentProfile(p):organizationProfile(p,type);
+ const profile=type==='colaborador'?collaboratorProfile(p):type==='equipamento'?equipmentProfile(p):type==='pop'?popProfile(p):organizationProfile(p,type);
  return {notion_id:page.id,name:text(p[conf.title].title),
   subtitle:type==='colaborador'?(p.Cargo?.multi_select??[]).map(x=>x.name).join(' · '):type==='departamento'?text(p['Descrição']?.rich_text):'',
   code:text(p['Código']?.rich_text)||null,status:p.Status?.status?.name??null,
@@ -22,9 +23,10 @@ function equipmentProfile(properties){
  const textValue=name=>{const p=properties[name];if(!p)return null;if(p.rich_text)return text(p.rich_text)||null;if(p.title)return text(p.title)||null;if(p.url)return p.url;if(p.number!=null)return String(p.number);if(p.rollup?.array)return p.rollup.array.map(x=>x.rich_text?text(x.rich_text):x.title?text(x.title):x.plain_text??'').filter(Boolean).join(' · ')||null;return null;};
  const selectValue=name=>properties[name]?.select?.name||null;
  const relationIds=name=>(properties[name]?.relation??[]).map(row=>row.id);
- if(properties.Setor?.has_more||properties.Departamentos?.has_more||properties.Responsável?.has_more)throw Error('Incomplete equipment relation; snapshot not published');
- return {version:1,asset:textValue('Patrimônio'),serial:textValue('Número de série'),type:selectValue('Tipo'),manufacturer:selectValue('Fabricante'),model:selectValue('Modelo'),ip:textValue('IP'),mac:textValue('MAC Address'),login:textValue('Login'),password:textValue('Senha'),ssh:textValue('SSH'),accessPort:textValue('Access Port'),clients:textValue('Clientes conectados'),location:textValue('Localização'),link:textValue('Link'),status:properties.Status?.status?.name??null,sector_ids:relationIds('Setor'),department_ids:relationIds('Departamentos'),responsible_ids:relationIds('Responsável'),installed:properties['Data de instalação']?.date?.start??null,warranty:properties['Garantia até']?.date?.start??null};
+ if(properties.Setor?.has_more||properties.Departamentos?.has_more||properties.Responsável?.has_more||properties['🏠 Pops / Pontos']?.has_more)throw Error('Incomplete equipment relation; snapshot not published');
+ return {version:1,asset:textValue('Patrimônio'),serial:textValue('Número de série'),type:selectValue('Tipo'),manufacturer:selectValue('Fabricante'),model:selectValue('Modelo'),ip:textValue('IP'),mac:textValue('MAC Address'),login:textValue('Login'),password:textValue('Senha'),ssh:textValue('SSH'),accessPort:textValue('Access Port'),clients:textValue('Clientes conectados'),location:textValue('Localização'),link:textValue('Link'),status:properties.Status?.status?.name??null,pop_ids:relationIds('🏠 Pops / Pontos'),sector_ids:relationIds('Setor'),department_ids:relationIds('Departamentos'),responsible_ids:relationIds('Responsável'),installed:properties['Data de instalação']?.date?.start??null,warranty:properties['Garantia até']?.date?.start??null};
 }
+function popProfile(properties){return {version:1,type:properties.Tipo?.select?.name??null,city:properties.Cidade?.select?.name??null};}
 function organizationProfile(properties,type){
  const relations=name=>{
   const property=properties[name];
@@ -77,7 +79,7 @@ export async function directoryHandler(req,env,fetcher=fetch){
  if(!env.WORKOS_SYNC_TOKEN)return Response.json({error:'WORKOS_SYNC_TOKEN não configurado'},{status:503});
  if(req.headers.get('x-workos-key')!==env.WORKOS_SYNC_TOKEN)return Response.json({error:'Falha na autenticação'},{status:401});
  let body;try{body=await req.json();}catch{return Response.json({error:'Envie um JSON com type: colaborador, setor ou departamento'},{status:400});}
- if(!body||!Object.hasOwn(TYPES,body.type))return Response.json({error:'Tipo inválido. Use colaborador, setor ou departamento.'},{status:400});
+ if(!body||!Object.hasOwn(TYPES,body.type))return Response.json({error:'Tipo inválido. Use colaborador, setor, departamento, equipamento ou pop.'},{status:400});
  try{return Response.json(await syncDirectory(body.type,env,fetcher));}catch(error){console.error('Directory sync:',error instanceof Error?error.message:'Unknown error');return Response.json({status:'failed',error:error instanceof Error?error.message:'Unknown error',previous_data_preserved:true},{status:502});}
 }
 if(typeof Deno!=='undefined')Deno.serve(req=>directoryHandler(req,{
