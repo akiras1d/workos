@@ -15,6 +15,8 @@ const BIRTHDAY_QUERY = new RegExp(
  '(' + MONTH_NAMES.map(fold).join('|') + '|\\d{1,2})\\b(?![\\d/]|[.,]\\d)'
 );
 
+const MONTH_QUERY = new RegExp('\\b(?:mes(?:\\s+de)?\\s+)?(' + MONTH_NAMES.map(fold).join('|') + ')\\b|\\bmes\\s+(\\d{1,2})\\b(?![\\d/]|[.,]\\d)');
+
 export function isCollaboratorsPage(node) {
  return fold(node?.title ?? '').trim() === 'colaboradores' && ancestors(node).some(
   parent => idKey(parent.notion_id ?? parent.id) === '3b5bc6684d85801d96a2cb1d4355ad8a'
@@ -68,13 +70,14 @@ export function interpretQuery(query, people) {
   remaining = remaining.replace(pattern, ' ');
   criteria.push({key, label, matches});
  }
- if (BIRTHDAY_INTENT.test(remaining)) {
-  const birthdayQuery = BIRTHDAY_QUERY.exec(remaining);
-  const month = birthdayQuery && (MONTH_NAMES.map(fold).indexOf(birthdayQuery[1]) + 1 || Number(birthdayQuery[1]));
+ const birthdayPattern = BIRTHDAY_INTENT.test(remaining) ? BIRTHDAY_QUERY : MONTH_QUERY;
+ const birthdayQuery = birthdayPattern.exec(remaining);
+ if (birthdayQuery || BIRTHDAY_INTENT.test(remaining) || /\bmes\b/.test(remaining)) {
+  const month = birthdayQuery && (MONTH_NAMES.map(fold).indexOf(birthdayQuery[1]) + 1 || Number(birthdayQuery[1] || birthdayQuery[2]));
   if (!month || month < 1 || month > 12) {
    throw Error('Informe o mês do aniversário de 1 a 12 ou pelo nome, como “aniversariantes de setembro”.');
   }
-  take(BIRTHDAY_QUERY, 'birthday-month-' + month, 'Aniversário · ' + MONTH_NAMES[month - 1],
+  take(birthdayPattern, 'birthday-month-' + month, 'Aniversário · ' + MONTH_NAMES[month - 1],
    person => birthdayMonth(person.birthday) === month);
  }
  take(/\b(?:gerentes?|gestor(?:a|es|as)?|gestao|gerencia(?:m|r)?)\b/g, 'management', 'Gestão',

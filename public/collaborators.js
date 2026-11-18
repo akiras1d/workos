@@ -159,16 +159,20 @@ export function renderCollaborators({loadDirectory, now = new Date()}) {
   }
   clear.hidden = !criteria.length && !input.value;
  }
- form.onsubmit = event => {
-  event.preventDefault();
+ function updateSearch() {
   try {
    criteria = interpretQuery(input.value,people); shown = 40;
    searchMessage.textContent = '';
    renderGallery();
-  } catch (error) {searchMessage.textContent = error.message;}
- };
+  } catch (error) {
+   criteria = []; chips.replaceChildren(); gallery.replaceChildren(); more.hidden = true;
+   resultCount.textContent = ''; searchMessage.textContent = error.message;
+  }
+  clear.hidden = !input.value && !criteria.length;
+ }
+ form.onsubmit = event => {event.preventDefault(); updateSearch();};
  clear.onclick = () => {input.value = ''; criteria = []; shown = 40; searchMessage.textContent = ''; renderGallery(); input.focus();};
- input.oninput = () => {if (!input.value) clear.onclick(); else clear.hidden = false;};
+ input.oninput = updateSearch;
  more.onclick = () => {shown += 40; renderGallery();};
  month.onchange = updatePeriod; year.onchange = updatePeriod;
  async function load() {

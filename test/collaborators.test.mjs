@@ -43,7 +43,7 @@ test('birthday queries accept month numbers and Portuguese names and exclude mis
   {...people[3], birthday:'2000-08-31'},
   {...people[0], birthday:'2000-09-31'}
  ];
- for (const query of ['aniversariantes do mês 09','aniversariantes do mês 9','aniversariantes de setembro',
+ for (const query of ['setembro','mês 9','mês 09','mês de setembro','aniversariantes do mês 09','aniversariantes do mês 9','aniversariantes de setembro',
   'ANIVERSARIANTES DE SETEMBRO', 'aniversários em setembro', 'colaboradores que fazem aniversário no mês de setembro']) {
   const criteria = interpretQuery(query,birthdayPeople);
   assert.deepEqual(criteria.map(item=>item.label),['Aniversário · Setembro']);
@@ -120,7 +120,7 @@ test('birthday criterion combines with status and can be removed without changin
  const input=find(root,node=>node.type==='search'),form=find(root,node=>node.tag==='form');
  const gallery=find(root,node=>node.className==='collaborators-gallery');
  const metrics=find(root,node=>node.className==='collaborators-metrics');
- input.value='aniversariantes de junho ativos';form.onsubmit({preventDefault(){}});
+ input.value='junho ativos';input.oninput();
  assert.equal(gallery.children.length,1);assert.ok(gallery.textContent.includes('Ágata'));
  metrics.children[2].onclick();assert.equal(gallery.children.length,1);
  const birthdayChip=find(root,node=>node.attrs['aria-label']==='Remover critério Aniversário · Junho');
@@ -128,8 +128,11 @@ test('birthday criterion combines with status and can be removed without changin
  assert.equal(find(root,node=>node.className==='collaborators-criteria').children.length,1);
  assert.equal(metrics.children[0].children[1].textContent,'4');
  assert.equal(metrics.children[2].attrs['aria-pressed'],'true');
- input.value='aniversariantes de setembro';form.onsubmit({preventDefault(){}});
+ input.value='setembro';input.oninput();
  assert.ok(gallery.textContent.includes('Nenhum colaborador corresponde'));
+ input.value='mês';input.oninput();assert.equal(gallery.children.length,0);
+ input.value='mês 7';input.oninput();assert.ok(gallery.textContent.includes('Bruno'));
+ input.value='';input.oninput();assert.equal(gallery.children.length,4);
 });
 test('loading, failure, unpublished, legacy and published empty states remain distinct',async()=>{
  let calls=0;
