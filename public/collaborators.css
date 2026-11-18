@@ -24,7 +24,7 @@
 .collaborators-metric[data-status="Licença"]{--status-solid:hsl(25 72% 39%);--status-ink:#97480f;--status-bg:#fdf0e5;--status-border:#ebc5a4}
 .collaborators-metric[data-status="Afastado"]{--status-solid:hsl(0 72% 44%);--status-ink:#a12e34;--status-bg:#fceced;--status-border:#edb9bd}
 .collaborators-metric[data-status="Em treinamento"]{--status-solid:hsl(270 72% 45%);--status-ink:#7042a0;--status-bg:#f4eefa;--status-border:#d4bde8}
-.collaborators-metric[data-status="Desligado"]{--status-solid:hsl(220 72% 35%);--status-ink:#55534e;--status-bg:#f1f1ef;--status-border:#d1d0cb}
+.collaborators-metric[data-status="Desligado"]{--status-solid:#55534e;--status-ink:#55534e;--status-bg:#f1f1ef;--status-border:#d1d0cb}
 html[data-theme="dark"] .collaborators-metric[data-status="Ativo"]{--status-ink:#9bd8af;--status-bg:#1c3027;--status-border:#3c6550}
 html[data-theme="dark"] .collaborators-metric[data-status="Férias"]{--status-ink:#eed28a;--status-bg:#342e1e;--status-border:#786538}
 html[data-theme="dark"] .collaborators-metric[data-status="Licença"]{--status-ink:#f0b484;--status-bg:#38291f;--status-border:#845b3c}
