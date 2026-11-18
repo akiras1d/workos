@@ -62,6 +62,8 @@ export function renderCollaborators({loadDirectory, now = new Date()}) {
  const indicatorNotice = element('p', '', 'collaborators-note');
  indicatorNotice.setAttribute('role', 'status');
  const values = new Map(), buttons = new Map();
+ const birthdayNote = element('small', 'Aguardando sincronização', 'collaborators-birthday-note');
+ const birthdayFill = element('span');
  let people = [], criteria = [], selectedIndicator = null, ready = false, generation = 0, shown = 40;
  for (const [key,label] of INDICATORS) {
   const button = element('button', null, 'collaborators-metric');
@@ -69,7 +71,18 @@ export function renderCollaborators({loadDirectory, now = new Date()}) {
   button.type = 'button'; button.disabled = true;
   button.setAttribute('aria-pressed', 'false');
   if (key !== 'all' && key !== 'birthday') button.setAttribute('data-status', key);
-  button.append(element('span', label), value);
+  const labelNode = element('span', label);
+  button.append(labelNode, value);
+  if (key === 'birthday') {
+   button.className += ' collaborators-metric-birthday';
+   const arrow = element('span', '↗', 'collaborators-birthday-arrow');
+   arrow.setAttribute('aria-hidden', 'true');
+   labelNode.append(arrow);
+   const track = element('div', null, 'collaborators-birthday-bar');
+   track.setAttribute('aria-hidden', 'true');
+   track.append(birthdayFill);
+   button.append(birthdayNote, track);
+  }
   button.onclick = () => {
    selectedIndicator = key;
    for (const [id,item] of buttons) item.setAttribute('aria-pressed', String(id === key));
@@ -119,6 +132,11 @@ export function renderCollaborators({loadDirectory, now = new Date()}) {
    const available = ready && (key !== 'birthday' || people.every(person => person.profileReady));
    value.textContent = available ? String(indicatorRows(people,key,referenceMonth).length) : '—';
    buttons.get(key).disabled = !available;
+   if (key === 'birthday') {
+    const count = available ? indicatorRows(people,key,referenceMonth).length : 0;
+    birthdayNote.textContent = available ? count + ' de ' + people.length + ' colaboradores' : 'Aguardando sincronização';
+    birthdayFill.setAttribute('style', 'width:' + (people.length ? count / people.length * 100 : 0) + '%');
+   }
   }
   indicatorNotice.textContent = '';
   updateIndicatorNotice();
