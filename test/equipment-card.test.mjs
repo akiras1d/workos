@@ -16,6 +16,11 @@ test('equipment card renders populated details and hides empty ones',()=>{
     assert.equal(ipLink.rel,'noopener noreferrer');
     const fallback=equipmentCard({name:'OLT Indaiá',ip:'192.168.1.10'}).children.flatMap(node=>node.children).find(node=>node.className==='equipment-ip-link');
     assert.equal(fallback.href,'http://192.168.1.10');
+    for(const name of ['OLT Aliança 1','OLT ALIANCA 2','OLT Aliança 3','OLT Amandaba','OLT Tabajara']){
+      const excluded=equipmentCard({name,ip:'192.168.1.20',link:'https://equipment.test'});
+      assert.equal(excluded.children.flatMap(node=>node.children).some(node=>node.className==='equipment-ip-link'),false);
+      assert.ok(excluded.children.some(node=>node.className==='equipment-line'&&node.children[1].textContent==='192.168.1.20'));
+    }
     assert.ok(lines.includes('🔐 Login: ubnt'));
     assert.ok(lines.includes('🔒 Senha: example'));
     assert.ok(lines.includes('🔐 SSH: 22'));
