@@ -11,11 +11,23 @@ export function normalizeRecord(page,type){
  if(page.archived||page.in_trash)throw Error('Archived page returned; batch not published');
  const p=page.properties??{};if(p[conf.title]?.type!=='title')throw Error('Title property not found: '+conf.title);
  // Import only the approved card fields. Residence is a city, birthday omits birth year.
- const profile=type==='colaborador'?collaboratorProfile(p):{};
+ const profile=type==='colaborador'?collaboratorProfile(p):organizationProfile(p,type);
  return {notion_id:page.id,name:text(p[conf.title].title),
   subtitle:type==='colaborador'?(p.Cargo?.multi_select??[]).map(x=>x.name).join(' · '):type==='departamento'?text(p['Descrição']?.rich_text):'',
   code:text(p['Código']?.rich_text)||null,status:p.Status?.status?.name??null,
   notion_url:page.url,notion_edited_at:page.last_edited_time,profile};
+}
+function organizationProfile(properties,type){
+ const relations=name=>{
+  const property=properties[name];
+  if(property?.has_more)throw Error('Incomplete relation '+name+'; snapshot not published');
+  return (property?.relation??[]).map(row=>row.id);
+ };
+ return {version:1,
+  manager_ids:relations(type==='departamento'?'Gestor':'Responsável'),
+  collaborator_ids:relations('👥 Colaboradores'),
+  ...(type==='departamento'?{sector_ids:relations('📂 Setores')}:{department_ids:relations('Departamento')})
+ };
 }
 function collaboratorProfile(properties){
  const relations=name=>{
