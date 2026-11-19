@@ -14,7 +14,8 @@ const definitions={
  '3c0bc6684d8580239c84f64dd1383775':{name:'Comercial',icon:'chart',headline:'Informação para cada conversa comercial.',section:'Consulta comercial',description:'Informações, recursos e processos relacionados às atividades comerciais da organização.',guide:'Comercial'},
  '3c0bc6684d858095811ed33163b6c38d':{name:'Financeiro',icon:'wallet',headline:'As referências financeiras, organizadas.',section:'Gestão financeira',description:'Informações, processos e recursos relacionados à gestão financeira, cobranças e condições de pagamento.',guide:'Financeiro'},
  '3b5bc6684d85801f977dd14d2be5eb63':{name:'Configurações',icon:'settings',headline:'Organize os recursos do WorkOS.',section:'Recursos do sistema',description:'Acesse as páginas de desenvolvimento e administração do seu espaço.'},
- '3b5bc6684d858028b8e3c48ff0f0f076':{name:'Documentação',icon:'book',headline:'O conhecimento da operação, ao seu alcance.',section:'Biblioteca por área',description:'Procedimentos, manuais, tutoriais, checklists e demais materiais de referência.'}
+ '3b5bc6684d858028b8e3c48ff0f0f076':{name:'Documentação',icon:'book',headline:'O conhecimento da operação, ao seu alcance.',section:'Biblioteca por área',description:'Procedimentos, manuais, tutoriais, checklists e demais materiais de referência.'},
+ '3d0bc6684d858079ab4ad58e13856068':{name:'Suporte',icon:'support',headline:'Orientação para cada atendimento.',section:'Rotinas e referências do suporte',description:'Análises, diagnósticos, orientações e encaminhamentos relacionados aos serviços e equipamentos de conectividade.'}
 };
 const descriptions={
  'Colaboradores':'Consulte a página da equipe e suas informações.',
@@ -61,6 +62,7 @@ const paths={
  wallet:['M3 5h17v15H3z','M3 5V3h14v2','M14 11h6v5h-6z'],
  settings:['M4 7h16M4 17h16','M8 4v6M16 14v6'],
  book:['M3 3h7a2 2 0 0 1 2 2v16a3 3 0 0 0-3-3H3z','M21 3h-7a2 2 0 0 0-2 2v16a3 3 0 0 1 3-3h6z'],
+ support:['M4 13a8 8 0 0 1 16 0','M4 13v5a2 2 0 0 0 2 2h2v-7H4z','M20 13v5a2 2 0 0 1-2 2h-2v-7h4z','M16 20c0 1.1-.9 2-2 2h-2'],
  page:['M5 2h9l5 5v15H5z','M14 2v6h5','M8 12h8M8 16h8'],
  arrow:['M7 17 17 7M7 7h10v10'],search:['M21 21l-5-5','M18 10a8 8 0 1 0-16 0 8 8 0 0 0 16 0']
 };
