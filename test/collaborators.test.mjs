@@ -98,7 +98,7 @@ const find=(root,predicate)=>predicate(root)?root:root.children.map(child=>find(
 const settle=()=>new Promise(resolve=>setImmediate(resolve));
 function render(loader){globalThis.document={createElement:tag=>new Element(tag)};return renderCollaborators({loadDirectory:loader,now:new Date('2026-11-17T15:00:00Z')});}
 
-test('UI clicks keep gallery and counters independent; empty card fields stay hidden',async()=>{
+test('indicator clicks filter the main gallery while preserving global counters',async()=>{
  const root=render(async()=>data);await settle();
  const gallery=find(root,node=>node.className==='collaborators-gallery');
  assert.equal(gallery.children.length,4);
@@ -112,10 +112,10 @@ test('UI clicks keep gallery and counters independent; empty card fields stay hi
  metrics.children[2].onclick();assert.equal(gallery.children.length,1);
  assert.equal(metrics.children[0].children[1].textContent,'4');
  find(root,node=>node.className==='collaborators-criteria').children[0].onclick();
- assert.equal(gallery.children.length,2);
+ assert.equal(gallery.children.length,1);
  assert.equal(metrics.children[2].attrs['aria-pressed'],'true');
 });
-test('birthday criterion combines with status and can be removed without changing indicators',async()=>{
+test('birthday search combines with the selected indicator filter',async()=>{
  const root=render(async()=>data);await settle();
  const input=find(root,node=>node.type==='search'),form=find(root,node=>node.tag==='form');
  const gallery=find(root,node=>node.className==='collaborators-gallery');
@@ -132,7 +132,7 @@ test('birthday criterion combines with status and can be removed without changin
  assert.ok(gallery.textContent.includes('Nenhum colaborador corresponde'));
  input.value='mês';input.oninput();assert.equal(gallery.children.length,0);
  input.value='mês 7';input.oninput();assert.ok(gallery.textContent.includes('Bruno'));
- input.value='';input.oninput();assert.equal(gallery.children.length,4);
+ input.value='';input.oninput();assert.equal(gallery.children.length,1);
 });
 test('loading, failure, unpublished, legacy and published empty states remain distinct',async()=>{
  let calls=0;

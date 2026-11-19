@@ -64,12 +64,12 @@ export function renderCollaborators({loadDirectory, now = new Date()}) {
  const values = new Map(), buttons = new Map();
  const birthdayNote = element('small', 'Aguardando sincronização', 'collaborators-birthday-note');
  const birthdayFill = element('span');
- let people = [], criteria = [], selectedIndicator = null, ready = false, generation = 0, shown = 40;
+ let people = [], criteria = [], selectedIndicator = 'all', ready = false, generation = 0, shown = 40;
  for (const [key,label] of INDICATORS) {
   const button = element('button', null, 'collaborators-metric');
   const value = element('strong', '—');
   button.type = 'button'; button.disabled = true;
-  button.setAttribute('aria-pressed', 'false');
+  button.setAttribute('aria-pressed', String(key === 'all'));
   if (key !== 'all' && key !== 'birthday') button.setAttribute('data-status', key);
   const labelNode = element('span', label);
   button.append(labelNode, value);
@@ -85,8 +85,10 @@ export function renderCollaborators({loadDirectory, now = new Date()}) {
   }
   button.onclick = () => {
    selectedIndicator = key;
+   shown = 40;
    for (const [id,item] of buttons) item.setAttribute('aria-pressed', String(id === key));
    updateIndicatorNotice();
+   renderGallery();
   };
   values.set(key, value); buttons.set(key, button); metrics.append(button);
  }
@@ -142,7 +144,8 @@ export function renderCollaborators({loadDirectory, now = new Date()}) {
   updateIndicatorNotice();
  }
  function renderGallery() {
-  const matches = filterCollaborators(people,criteria);
+  const base = selectedIndicator === 'all' ? people : indicatorRows(people,selectedIndicator,referenceMonth);
+  const matches = filterCollaborators(base,criteria);
   gallery.replaceChildren(...matches.slice(0,shown).map(personCard));
   if (ready && !matches.length) gallery.append(element('p',people.length ? 'Nenhum colaborador corresponde aos critérios.' : 'Ainda não há colaboradores cadastrados.','empty'));
   resultCount.textContent = ready ? matches.length + ' de ' + people.length + ' colaboradores' : '';

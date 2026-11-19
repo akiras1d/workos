@@ -23,16 +23,16 @@ export function renderOrganization({kind,loadDirectory}) {
  overviewTitle.append(E('h2','Visão geral'),E('span','Todos os registros cadastrados'));
  const metrics=E('div',null,'collaborators-metrics organization-metrics'),notice=E('p','','collaborators-note');notice.setAttribute('role','status');
  const indicators=[['all','Total de '+plural],['Ativo','Ativos'],['Inativo','Inativos']],buttons=new Map(),values=new Map();
- let rows=[],criteria=[],selected=null,ready=false,shown=40,generation=0;
+ let rows=[],criteria=[],selected='all',ready=false,shown=40,generation=0;
  function updateNotice(){
   if(!selected){notice.textContent='';return;}
   const count=selected==='all'?rows.length:rows.filter(row=>row.status===selected).length;
   notice.textContent=indicators.find(([key])=>key===selected)[1]+' · '+count+' '+(count===1?kind:plural)+'. A posição e os campos desta lista serão definidos na próxima revisão.';
  }
  for(const [key,label] of indicators){
-  const button=E('button',null,'collaborators-metric'),value=E('strong','—');button.type='button';button.disabled=true;button.setAttribute('aria-pressed','false');
+  const button=E('button',null,'collaborators-metric'),value=E('strong','—');button.type='button';button.disabled=true;button.setAttribute('aria-pressed',String(key==='all'));
   if(key!=='all')button.setAttribute('data-status',key);
-  button.append(E('span',label),value);button.onclick=()=>{selected=key;for(const [id,item] of buttons)item.setAttribute('aria-pressed',String(id===key));updateNotice();};
+  button.append(E('span',label),value);button.onclick=()=>{selected=key;shown=40;for(const [id,item] of buttons)item.setAttribute('aria-pressed',String(id===key));updateNotice();renderGallery();};
   buttons.set(key,button);values.set(key,value);metrics.append(button);
  }
  overview.append(overviewTitle,metrics,notice);
@@ -47,7 +47,7 @@ export function renderOrganization({kind,loadDirectory}) {
  const loadMessage=E('p','','collaborators-note'),retry=E('button','Tentar novamente','people-metrics-retry');loadMessage.setAttribute('role','status');retry.type='button';retry.hidden=true;
  directory.append(directoryTitle,form,chips,message,gallery,more);root.append(heading,overview,loadMessage,retry,directory);
  function renderGallery(){
-  const matches=filterOrganizations(rows,criteria);gallery.replaceChildren(...matches.slice(0,shown).map(row=>card(row,conf)));
+  const base=selected==='all'?rows:rows.filter(row=>row.status===selected),matches=filterOrganizations(base,criteria);gallery.replaceChildren(...matches.slice(0,shown).map(row=>card(row,conf)));
   if(ready&&!matches.length)gallery.append(E('p',rows.length?'Nenhum registro corresponde aos critérios.':'Ainda não há '+plural+' cadastrados.','empty'));
   count.textContent=ready?matches.length+' de '+rows.length+' '+plural:'';more.hidden=matches.length<=shown;
   chips.replaceChildren();

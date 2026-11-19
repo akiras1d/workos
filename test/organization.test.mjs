@@ -51,15 +51,15 @@ class Element {
 const find=(root,p)=>p(root)?root:root.children.map(child=>find(child,p)).find(Boolean);
 const settle=()=>new Promise(resolve=>setImmediate(resolve));
 function render(kind,loader=async()=>data){globalThis.document={createElement:tag=>new Element(tag)};return renderOrganization({kind,loadDirectory:loader});}
-for(const kind of ['departamento','setor'])test(kind+' updates on input and preserves global metrics when removing chips',async()=>{
+for(const kind of ['departamento','setor'])test(kind+' combines indicator and search filters while preserving global metrics',async()=>{
  const root=render(kind);await settle();
  const gallery=find(root,n=>n.className==='collaborators-gallery'),input=find(root,n=>n.type==='search'),metrics=find(root,n=>n.className.includes('organization-metrics'));
  assert.equal(gallery.children.length,2);
  input.value='ativos';input.oninput();assert.equal(gallery.children.length,1);
  metrics.children[2].onclick();assert.equal(gallery.children.length,1);assert.equal(metrics.children[0].children[1].textContent,'2');
- find(root,n=>n.className==='collaborators-criteria').children[0].onclick();assert.equal(gallery.children.length,2);assert.equal(metrics.children[2].attrs['aria-pressed'],'true');
+ find(root,n=>n.className==='collaborators-criteria').children[0].onclick();assert.equal(gallery.children.length,1);assert.equal(metrics.children[2].attrs['aria-pressed'],'true');
  input.value='zzzz';input.oninput();assert.match(gallery.textContent,/Nenhum registro/);
- input.value='';input.oninput();assert.equal(gallery.children.length,2);
+ input.value='';input.oninput();assert.equal(gallery.children.length,1);
 });
 test('loading, pending, retry, empty, legacy and pagination remain distinct',async()=>{
  let calls=0;const root=render('setor',async()=>{if(++calls===1)throw Error('Offline');return {rows:[],readyTypes:['setor']};});await settle();
