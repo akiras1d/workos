@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {equipmentCard,equipmentRows,popLabel} from '../public/equipment.js';
+import {equipmentCard,equipmentClientsLabel,equipmentModelRule,equipmentRows,popLabel} from '../public/equipment.js';
 import {normalizeRecord} from '../supabase/workos-directory-sync.mjs';
 
 test('POP names are resolved from the Notion relation and shortened for card subtitles',()=>{
@@ -46,5 +46,28 @@ test('equipment card renders populated details and hides empty ones',()=>{
     assert.ok(lines.includes('🔒 Senha: example'));
     assert.ok(lines.includes('🔐 SSH: 22'));
     assert.equal(lines.some(line=>line.includes('clientes')||line.includes('HTTP:')),false);
+  }finally{globalThis.document=previous;}
+});
+
+test('AP models show their color and connected-client capacity',()=>{
+  const rules=[
+    ['NanoStation Loco M5','🟡',5],['LiteBeam M5','🟤',5],['Airgrid M5 HP','⚫',5],
+    ['AirOS AcLite','🟣',50],['Rocket M5','🔴',25],['SXT','🟢',10],['Netmetal','⚪',50]
+  ];
+  for(const [model,icon,capacity] of rules){
+    assert.deepEqual(equipmentModelRule(model),{icon,capacity});
+    assert.equal(equipmentClientsLabel('3',model),`3/${capacity} clientes`);
+  }
+  assert.equal(equipmentClientsLabel('0','Loco M5'),'0/5 clientes');
+  assert.equal(equipmentClientsLabel('3/5 clientes','NanoStation Loco M5'),'3/5 clientes');
+  assert.equal(equipmentClientsLabel('2','modelo desconhecido'),'2 clientes');
+
+  const previous=globalThis.document;
+  globalThis.document={createElement:tag=>({tag,textContent:'',className:'',children:[],append(...nodes){this.children.push(...nodes);}})};
+  try{
+    const card=equipmentCard({name:'FIT-JC2',manufacturer:'Ubiquiti',model:'NanoStation Loco M5',clients:'0'});
+    const lines=card.children.filter(node=>node.className==='equipment-line').map(node=>node.children.map(child=>child.textContent).join(' '));
+    assert.ok(lines.includes('🟡 Ubiquiti NanoStation Loco M5'));
+    assert.ok(lines.includes('👤 0/5 clientes'));
   }finally{globalThis.document=previous;}
 });
