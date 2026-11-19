@@ -1,4 +1,5 @@
 export const SOURCE='3b5bc668-4d85-80ec-8fd0-000baad4f5f8';
+const TECHNICAL_DOCUMENTATION_ID='3b8bc6684d858026b691fd4d29250ba5';
 export const idKey=id=>String(id??'').replaceAll('-','').toLowerCase();
 export const fold=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 export function hierarchy(pages){
@@ -6,11 +7,12 @@ export function hierarchy(pages){
  const map=new Map(nodes.map(p=>[p.id,p]));
  for(const p of nodes){
   const parents=(p.parent_ids??[]).map(idKey).filter(id=>id!==p.id&&map.has(id));
-  // Documentation areas are sibling entries of the Documentation module. This
-  // prevents stale Notion relations from nesting sector modules under the
-  // technical-documentation page.
-  const documentationRoot=p.area==='Documentação'?nodes.find(n=>n.id!==p.id&&n.title==='Documentação'&&n.area==='COP'):null;
-  if(documentationRoot)p.parent=documentationRoot;
+  // Technical documentation is the only direct child of Documentation. Sector
+  // modules live below it, regardless of stale or missing Notion relations.
+  const documentationRoot=nodes.find(n=>n.id!==p.id&&n.title==='Documentação'&&n.area==='COP');
+  const technicalDocumentation=map.get(TECHNICAL_DOCUMENTATION_ID);
+  if(p.id===TECHNICAL_DOCUMENTATION_ID&&documentationRoot)p.parent=documentationRoot;
+  else if(p.area==='Documentação'&&technicalDocumentation&&p.id!==technicalDocumentation.id)p.parent=technicalDocumentation;
   else if(parents.length)p.parent=map.get(parents[0]);
   else if(p.area&&p.area!=='COP'){
    const candidates=nodes.filter(n=>n.id!==p.id&&n.title===p.area);
