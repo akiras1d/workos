@@ -6,7 +6,12 @@ export function hierarchy(pages){
  const map=new Map(nodes.map(p=>[p.id,p]));
  for(const p of nodes){
   const parents=(p.parent_ids??[]).map(idKey).filter(id=>id!==p.id&&map.has(id));
-  if(parents.length)p.parent=map.get(parents[0]);
+  // Documentation areas are sibling entries of the Documentation module. This
+  // prevents stale Notion relations from nesting sector modules under the
+  // technical-documentation page.
+  const documentationRoot=p.area==='Documentação'?nodes.find(n=>n.id!==p.id&&n.title==='Documentação'&&n.area==='COP'):null;
+  if(documentationRoot)p.parent=documentationRoot;
+  else if(parents.length)p.parent=map.get(parents[0]);
   else if(p.area&&p.area!=='COP'){
    const candidates=nodes.filter(n=>n.id!==p.id&&n.title===p.area);
    const roots=candidates.filter(n=>n.area==='COP');
