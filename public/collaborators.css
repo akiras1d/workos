@@ -69,6 +69,15 @@ html[data-theme="dark"] .collaborators-metric:is([data-status="Desligado"],[data
 .equipment-card .equipment-line:has(.equipment-icon:first-child){color:inherit}.equipment-card .equipment-line:nth-of-type(2){color:var(--identity-text)}.equipment-card .equipment-line:nth-of-type(7){color:var(--identity-text)}.equipment-card .equipment-line:nth-of-type(8){color:var(--identity-text)}
 .equipment-ip-link,.equipment-ip-link:visited{color:var(--identity-text);text-decoration:none}.equipment-ip-link:hover,.equipment-ip-link:focus-visible{color:var(--identity-solid);text-decoration:none}
 .organization-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+.operations-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+/* Operation status colors mirror the Notion status configuration. */
+.collaborators-metric:is([data-status="Aberta"],[data-status="Não iniciada"]){--status-solid:#3976c5;--status-ink:#285d9f;--status-bg:#edf4fc;--status-border:#b9d0eb}
+.collaborators-metric[data-status="Em andamento"]{--status-solid:#c49a27;--status-on:#111b32;--status-ink:#7d6112;--status-bg:#fbf5df;--status-border:#e4cf8c}
+.collaborators-metric[data-status="Aguardando"]{--status-solid:#c56a2e;--status-ink:#914817;--status-bg:#fdf0e7;--status-border:#e9c3a9}
+.collaborators-metric:is([data-status="Resolvida"],[data-status="Concluído"]){--status-solid:#37915d;--status-ink:#286a47;--status-bg:#edf7f1;--status-border:#b6dcc5}
+.collaborators-metric:is([data-status="Cancelada"],[data-status="Cancelado"]){--status-solid:#55534e;--status-ink:#55534e;--status-bg:#f1f1ef;--status-border:#d1d0cb}
+.collaborator-status:is([data-status="Aberta"],[data-status="Não iniciada"]):before{color:#3976c5}.collaborator-status[data-status="Em andamento"]:before{color:#c49a27}.collaborator-status[data-status="Aguardando"]:before{color:#c56a2e}.collaborator-status:is([data-status="Resolvida"],[data-status="Concluído"]):before{color:#37915d}.collaborator-status:is([data-status="Cancelada"],[data-status="Cancelado"]):before{color:#77736d}
+html[data-theme="dark"] .collaborators-metric:is([data-status="Aberta"],[data-status="Não iniciada"]){--status-ink:#9ec6f2;--status-bg:#1d2d42;--status-border:#456b96}html[data-theme="dark"] .collaborators-metric[data-status="Em andamento"]{--status-ink:#efd587;--status-bg:#352f1e;--status-border:#756536}html[data-theme="dark"] .collaborators-metric[data-status="Aguardando"]{--status-ink:#efb187;--status-bg:#38291f;--status-border:#835a3d}html[data-theme="dark"] .collaborators-metric:is([data-status="Resolvida"],[data-status="Concluído"]){--status-ink:#9dd9b4;--status-bg:#1d3026;--status-border:#3f684f}html[data-theme="dark"] .collaborators-metric:is([data-status="Cancelada"],[data-status="Cancelado"]){--status-ink:#cfcdc6;--status-bg:#2c2c2a;--status-border:#65625d}
 .collaborator-status[data-status=Afastado]:before{color:#db6868}
 .collaborator-status[data-status=Férias]:before{color:#bf9834}
 .collaborators-page [hidden]{display:none!important}

@@ -6,18 +6,39 @@ const TYPES=Object.freeze({
  setor:{source:'3b5bc668-4d85-806b-a837-000b41ba3743',title:'Nome'},
  departamento:{source:'3b5bc668-4d85-808b-aec5-000b0db99f75',title:'Nome'}
  ,equipamento:{source:'3b5bc668-4d85-80de-8125-000b85db2828',title:'Nome'},
- pop:{source:'3bfbc668-4d85-800e-8854-000b2752919f',title:'Cadastro do ponto'}
+ pop:{source:'3bfbc668-4d85-800e-8854-000b2752919f',title:'Cadastro do ponto'},
+ ocorrencia:{source:'3b5bc668-4d85-803b-a70d-000bc441cc89',title:'Título'},
+ tarefa:{source:'3b5bc668-4d85-80ed-be3b-000b0c19cac7',title:'Título'}
 });
 export function normalizeRecord(page,type){
  const conf=TYPES[type];if(!conf)throw Error('Unknown directory type');
  if(page.archived||page.in_trash)throw Error('Archived page returned; batch not published');
  const p=page.properties??{};if(p[conf.title]?.type!=='title')throw Error('Title property not found: '+conf.title);
  // Import only the approved card fields. Residence is a city, birthday omits birth year.
- const profile=type==='colaborador'?collaboratorProfile(p):type==='equipamento'?equipmentProfile(p):type==='pop'?popProfile(p):organizationProfile(p,type);
+ const profile=type==='colaborador'?collaboratorProfile(p):type==='equipamento'?equipmentProfile(p):type==='pop'?popProfile(p):type==='ocorrencia'||type==='tarefa'?operationProfile(p,type):organizationProfile(p,type);
  return {notion_id:page.id,name:text(p[conf.title].title),
-  subtitle:type==='colaborador'?(p.Cargo?.multi_select??[]).map(x=>x.name).join(' · '):type==='departamento'?text(p['Descrição']?.rich_text):'',
+  subtitle:type==='colaborador'?(p.Cargo?.multi_select??[]).map(x=>x.name).join(' · '):type==='departamento'||type==='tarefa'?text(p['Descrição']?.rich_text):type==='ocorrencia'?p.Tipo?.select?.name??'':'',
   code:text(p['Código']?.rich_text)||null,status:p.Status?.status?.name??null,
   notion_url:page.url,notion_edited_at:page.last_edited_time,profile};
+}
+function operationProfile(properties,type){
+ const relations=name=>{const property=properties[name];if(property?.has_more)throw Error('Incomplete relation '+name+'; snapshot not published');return (property?.relation??[]).map(row=>row.id);};
+ const date=name=>properties[name]?.date?.start??null;
+ return {version:1,
+  priority:properties.Prioridade?.status?.name??properties.Prioridade?.select?.name??null,
+  category:type==='ocorrencia'?properties.Tipo?.select?.name??null:properties.Categoria?.select?.name??null,
+  impact:type==='ocorrencia'?properties.Impacto?.select?.name??null:null,
+  origin:type==='ocorrencia'?properties.Origem?.select?.name??null:null,
+  description:type==='tarefa'?text(properties['Descrição']?.rich_text)||null:null,
+  opened:properties['Data de Abertura']?.created_time??properties['Criado em']?.created_time??null,
+  completed:date('Data de conclusão'),
+  responsible_ids:relations('Responsável'),
+  department_ids:relations(type==='ocorrencia'?'🏬  Departamentos':'Departamentos'),
+  sector_ids:relations(type==='ocorrencia'?'Setores':'Setor'),
+  equipment_ids:relations(type==='ocorrencia'?'Equipamento envolvido':'Equipamentos'),
+  occurrence_ids:type==='tarefa'?relations('Ocorrências'):[],
+  task_ids:type==='ocorrencia'?relations('📋 Tarefas'):[]
+ };
 }
 function equipmentProfile(properties){
  const textValue=name=>{const p=properties[name];if(!p)return null;if(p.rich_text)return text(p.rich_text)||null;if(p.title)return text(p.title)||null;if(p.url)return p.url;if(p.number!=null)return String(p.number);if(p.rollup?.array)return p.rollup.array.map(x=>x.rich_text?text(x.rich_text):x.title?text(x.title):x.plain_text??'').filter(Boolean).join(' · ')||null;return null;};
@@ -78,8 +99,8 @@ export async function directoryHandler(req,env,fetcher=fetch){
  if(req.method!=='POST')return Response.json({error:'Method not allowed'},{status:405});
  if(!env.WORKOS_SYNC_TOKEN)return Response.json({error:'WORKOS_SYNC_TOKEN não configurado'},{status:503});
  if(req.headers.get('x-workos-key')!==env.WORKOS_SYNC_TOKEN)return Response.json({error:'Falha na autenticação'},{status:401});
- let body;try{body=await req.json();}catch{return Response.json({error:'Envie um JSON com type: colaborador, setor ou departamento'},{status:400});}
- if(!body||!Object.hasOwn(TYPES,body.type))return Response.json({error:'Tipo inválido. Use colaborador, setor, departamento, equipamento ou pop.'},{status:400});
+ let body;try{body=await req.json();}catch{return Response.json({error:'Envie um JSON com o tipo de diretório.'},{status:400});}
+ if(!body||!Object.hasOwn(TYPES,body.type))return Response.json({error:'Tipo inválido. Use colaborador, setor, departamento, equipamento, pop, ocorrencia ou tarefa.'},{status:400});
  try{return Response.json(await syncDirectory(body.type,env,fetcher));}catch(error){console.error('Directory sync:',error instanceof Error?error.message:'Unknown error');return Response.json({status:'failed',error:error instanceof Error?error.message:'Unknown error',previous_data_preserved:true},{status:502});}
 }
 if(typeof Deno!=='undefined')Deno.serve(req=>directoryHandler(req,{

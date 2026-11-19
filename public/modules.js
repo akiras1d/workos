@@ -1,5 +1,6 @@
 import {attachPeopleSearch} from './people-search.js';
 import {renderPeopleMetrics} from './people-metrics.js';
+import {renderOperationsMetrics} from './operations-metrics.js';
 import {idKey,fold,richText,safeUrl,ancestors} from './model.js';
 
 // Stable IDs distinguish operating modules from documentation with the same name.
@@ -68,6 +69,7 @@ export function renderModule(node,{tree,page,onPage,formatDate,loadDirectory}){
  const top=E('div',null,'module-topline'),identity=E('div',null,'module-identity'),badge=E('span',null,'module-symbol');badge.append(icon(def.icon));const title=E('div');title.append(E('span','MÓDULO','eyebrow'),E('h1',node.title||def.name));identity.append(badge,title);top.append(identity);const original=safeUrl(node.notion_url);if(original){const a=E('a','Fonte no Notion','module-source');a.href=original;a.target='_blank';a.rel='noopener noreferrer';a.append(icon('arrow'));top.append(a);}root.append(top);
  const banner=E('section',null,'module-banner'),intro=E('div');intro.append(E('span','VISÃO DO MÓDULO','eyebrow'),E('h2',def.headline),E('p',moduleSummary(page.blocks,def.description)));banner.append(intro);const ornament=E('div',null,'module-banner-art');ornament.append(icon(def.icon));banner.append(ornament);root.append(banner);
  if(def.name==='Pessoas')root.append(renderPeopleMetrics(loadDirectory));
+ else if(def.name==='Operações')root.append(renderOperationsMetrics(loadDirectory));
  else{const metrics=E('div',null,'module-overview');for(const [value,label] of [[node.children.length,'Acessos principais'],[all.length,'Páginas relacionadas']]){const stat=E('div');stat.append(E('strong',String(value)),E('span',label));metrics.append(stat);}const last=E('div',null,'module-updated');last.append(E('span','Última cópia disponível'),E('strong',formatDate(node.synced_at)));metrics.append(last);root.append(metrics);}
  const search=E('div',null,'module-search'),input=E('input');input.type='search';input.placeholder='Buscar uma página em '+(node.title||def.name)+'…';input.setAttribute('aria-label','Buscar páginas neste módulo');search.append(icon('search'),input);const result=E('section',null,'module-search-results');result.hidden=true;result.setAttribute('aria-label','Resultados da busca');const normal=E('div',null,'module-body');root.append(search,result,normal);
  const content=E('section',null,'module-primary');content.append(sectionTitle(def.section,'Escolha por onde começar'));const grid=E('div',null,'module-destinations'+(node.children.length===1?' single-destination':''));for(const child of node.children)grid.append(destination(child,onPage,node.children.length===1));if(!node.children.length)grid.append(E('div','Nenhum acesso principal foi publicado neste módulo.','empty'));content.append(grid);normal.append(content);

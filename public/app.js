@@ -7,6 +7,8 @@ import {isCollaboratorsPage} from './collaborators-model.js';
 import {organizationKind} from './organization-model.js';
 import {renderOrganization} from './organization.js';
 import {isEquipmentPage,renderEquipment} from './equipment.js';
+import {operationPageKind} from './operations-model.js';
+import {renderOperations} from './operations.js';
 import {moduleColorContext} from './module-colors.js';
 const BASE='https://mavwaulkfeppjwftiohj.supabase.co',KEY='sb_publishable_JIuXJSSP_VduRn1NOWyrmA_maPtOjxY';
 const $=s=>document.querySelector(s),E=(tag,text,cls)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n;};
@@ -43,7 +45,7 @@ function pageList(nodes){const list=E('div',null,'page-list');if(!nodes.length)r
 function home(){crumb();$('#home').classList.add('active');const v=$('#view');v.replaceChildren(heading('Tudo para seguir em frente.','Encontre uma referência, consulte um procedimento e continue sua operação.'));const hero=E('div',null,'hero'),copy=E('div');copy.append(E('span','UM PONTO DE PARTIDA','eyebrow'),E('h2','O conhecimento da equipe, conectado.'),E('p','Navegue pelas áreas ou busque uma página. O conteúdo aqui corresponde à última sincronização concluída com o Notion.'));hero.append(copy,E('div','↗','hero-mark'));const search=E('div',null,'search-box'),input=E('input');input.type='search';input.placeholder='Buscar pelo nome de uma página…';input.setAttribute('aria-label','Buscar páginas por título');search.append(E('span','⌕'),input);const results=E('div'),section=E('div',null,'section-title');section.append(E('h2','Explore as áreas'),E('span',tree.nodes.length+' páginas disponíveis'));results.append(section,cards(homeModules(roots())));v.append(hero,search,results);input.oninput=()=>{if(input.value.trim()){const q=fold(input.value);results.replaceChildren(pageList(tree.nodes.filter(n=>fold(n.title).includes(q))));}else results.replaceChildren(section,cards(homeModules(roots())));};if(!tree.nodes.length)v.append(E('div','Ainda não há páginas publicadas disponíveis para sua conta.','empty'));}
 async function readDirectory(){
  if(directoryCache)return directoryCache;
- const pending=(async()=>{const rows=[];const states=await request('/rest/v1/workos_directory_sources?select=kind,published_at');for(let offset=0;;offset+=500){const part=await request('/rest/v1/workos_directory?select=*&order=notion_id&limit=500&offset='+offset);rows.push(...part);if(part.length<500)break;}return {rows,readyTypes:states.filter(s=>s.published_at).map(s=>s.kind),publishedAt:Object.fromEntries(states.map(s=>[s.kind,s.published_at]))};})();directoryCache=pending;try{const data=await pending;if(data.readyTypes.length<3&&directoryCache===pending)directoryCache=null;return data;}catch(error){if(directoryCache===pending)directoryCache=null;throw error;}
+ const pending=(async()=>{const rows=[];const states=await request('/rest/v1/workos_directory_sources?select=kind,published_at');for(let offset=0;;offset+=500){const part=await request('/rest/v1/workos_directory?select=*&order=notion_id&limit=500&offset='+offset);rows.push(...part);if(part.length<500)break;}return {rows,readyTypes:states.filter(s=>s.published_at).map(s=>s.kind),publishedAt:Object.fromEntries(states.map(s=>[s.kind,s.published_at]))};})();directoryCache=pending;try{const data=await pending;if(data.readyTypes.length<7&&directoryCache===pending)directoryCache=null;return data;}catch(error){if(directoryCache===pending)directoryCache=null;throw error;}
 }
 async function showModule(node){
  const turn=++epoch,v=$('#view'),path=ancestors(node);crumb(path);selectNav(path[0].id);v.replaceChildren(E('p','Carregando módulo…','loading'));
@@ -52,13 +54,14 @@ async function showModule(node){
 }
 async function showPage(node){
  const kind=organizationKind(node);
- if(isCollaboratorsPage(node)||kind||isEquipmentPage(node)){
+ const operationKind=operationPageKind(node);
+ if(isCollaboratorsPage(node)||kind||isEquipmentPage(node)||operationKind){
   epoch++;
   const path=ancestors(node);
   crumb(path);
   selectNav(path[0].id);
-  if(isEquipmentPage(node)) directoryCache=null;
-  $('#view').replaceChildren(isEquipmentPage(node)?renderEquipment({loadDirectory:readDirectory}):kind?renderOrganization({kind,loadDirectory:readDirectory}):renderCollaborators({loadDirectory:readDirectory}));
+  if(isEquipmentPage(node)||operationKind) directoryCache=null;
+  $('#view').replaceChildren(isEquipmentPage(node)?renderEquipment({loadDirectory:readDirectory}):operationKind?renderOperations({kind:operationKind,loadDirectory:readDirectory}):kind?renderOrganization({kind,loadDirectory:readDirectory}):renderCollaborators({loadDirectory:readDirectory}));
   return;
  }
  if(moduleDefinition(node))return showModule(node);const turn=++epoch,v=$('#view'),path=ancestors(node);crumb(path);const root=path[0];document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.id===root.id));v.replaceChildren(heading(node.title||'Página sem título',path.slice(0,-1).map(n=>n.title).join(' / '),'DOCUMENTAÇÃO DA OPERAÇÃO'));const tools=E('div',null,'article-tools'),url=safeUrl(node.notion_url);if(url){const a=E('a','Abrir no Notion ↗','inline-link');a.href=url;a.target='_blank';a.rel='noopener noreferrer';tools.append(a);}tools.append(E('span','Conteúdo atualizado em '+formatDate(node.notion_edited_at)));v.append(tools);if(node.children.length){const s=E('div',null,'section-title');s.append(E('h2','Nesta seção'),E('span',node.children.length+' páginas'));v.append(s,pageList(node.children));}const content=E('div',null,'article-layout'),article=E('article',null,'article'),tocNode=E('aside',null,'toc');tocNode.removeAttribute('style');content.append(article);article.append(E('p','Carregando conteúdo…','loading'));v.append(content);try{let page=cache.get(node.id);if(!page){const data=await request('/rest/v1/workos_pages?notion_id=eq.'+node.notion_id+'&source_id=eq.'+SOURCE+'&select=blocks&limit=1');if(!data.length)throw Error('Esta página não está mais disponível. Atualize a navegação.');page=data[0];cache.set(node.id,page);}if(turn!==epoch)return;article.replaceChildren();const toc=[];article.append(renderBlocks(page.blocks,{map:tree.map,onPage:openPage,original:url,toc}));if(toc.length){tocNode.append(E('strong','NESTA PÁGINA'));for(const h of toc){const a=E('a',h.title);a.href='#'+h.id;a.onclick=e=>{e.preventDefault();document.getElementById(h.id)?.scrollIntoView({behavior:'smooth',block:'start'});};tocNode.append(a);}content.append(tocNode);}if(!page.blocks?.length&&!node.children.length)article.append(E('p','Esta página ainda não possui conteúdo no Notion.','empty'));}catch(error){if(turn===epoch)article.replaceChildren(E('div',error.message,'empty error-state'));}}
