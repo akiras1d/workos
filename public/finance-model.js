@@ -1,0 +1,8 @@
+import {fold} from './model.js';
+const FINANCE_ID='3c0bc6684d858095811ed33163b6c38d';
+export const isWalletsPage=node=>node?.title==='Carteiras de cobrança'&&node?.parent?.notion_id?.replaceAll('-','')===FINANCE_ID;
+export function walletRows(data){const rows=data.rows??[],names=new Map(rows.map(row=>[String(row.notion_id).replaceAll('-',''),row.name]));return rows.filter(row=>row.kind==='carteira').map(row=>{const p=row.profile??{};return{id:row.notion_id,name:row.name||'Carteira sem identificação',status:row.status||'',chargeType:p.charge_type||'',branches:p.branches||[],printed:!!p.printed,responsibles:(p.responsible_ids??[]).map(id=>names.get(String(id).replaceAll('-',''))).filter(Boolean),notes:p.notes||'',ready:p.version===1};}).sort((a,b)=>a.name.localeCompare(b.name,'pt-BR',{numeric:true}));}
+const fields={name:'Carteira',chargeType:'Tipo de cobrança',branches:'Filial',status:'Status',responsibles:'Responsável'};
+const value=(row,field)=>Array.isArray(row[field])?row[field].join(' '):row[field]??'';
+export function walletCriteria(query,field=''){const clean=fold(query).trim();if(!clean)return[];const terms=clean.replace(/\b(?:carteiras?|cobranca|cobrancas|que|com|em|de|do|da|dos|das|os|as|o|a|por)\b/g,' ').replace(/\s+/g,' ').trim().split(' ').filter(Boolean);if(!terms.length)return[];return[{key:field||'text',label:(fields[field]||'Texto')+' · '+terms.join(' '),matches:row=>terms.every(term=>fold(field?value(row,field):[row.name,row.status,row.chargeType,row.branches.join(' '),row.responsibles.join(' '),row.notes,row.printed?'impressao impressa impresso':'sem impressao'].join(' ')).includes(term))}];}
+export const filterWallets=(rows,criteria)=>rows.filter(row=>criteria.every(criterion=>criterion.matches(row)));
