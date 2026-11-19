@@ -1,0 +1,8 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {isPlansPage,planRows,planCriteria,filterPlans} from '../public/commercial-model.js';
+import {normalizeRecord} from '../supabase/workos-directory-sync.mjs';
+const commercial={notion_id:'3c0bc668-4d85-8023-9c84-f64dd1383775',title:'Comercial'};
+test('plans route requires the Commercial module ancestry',()=>{assert.equal(isPlansPage({title:'Planos',parent:commercial}),true);assert.equal(isPlansPage({title:'Planos',parent:{title:'Documentação'}}),false);});
+test('plan cards and search use the approved commercial fields',()=>{const rows=planRows({rows:[{kind:'plano',notion_id:'p',name:'FNET FIBRA 600 MB',status:'Ativo',profile:{version:1,technology:'Fibra',region:'Local',download:600,upload:300,unit:'Mbps',price:99.99,punctual_price:89.99,notes:'Combo disponível'}}]});assert.equal(rows[0].punctualPrice,89.99);assert.equal(filterPlans(rows,planCriteria('fibra local 600')).length,1);assert.equal(filterPlans(rows,planCriteria('local','region')).length,1);});
+test('sync imports plan values and derives punctual price when formula is absent',()=>{const row=normalizeRecord({id:'p',url:'https://notion.so/p',last_edited_time:'2026-11-19',properties:{Nome:{type:'title',title:[{plain_text:'Plano 600'}]},Status:{status:{name:'Ativo'}},Tecnologia:{status:{name:'Fibra'}},'Marca / Região':{select:{name:'Local'}},Download:{number:600},Upload:{number:300},Unidade:{select:{name:'Mbps'}},Valor:{number:99.99},Observações:{rich_text:[{plain_text:'Teste'}]}}},'plano');assert.equal(row.profile.technology,'Fibra');assert.equal(row.profile.punctual_price,89.99);assert.equal(row.profile.notes,'Teste');});

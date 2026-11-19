@@ -1,0 +1,7 @@
+import {fold} from './model.js';
+const COMMERCIAL_ID='3c0bc6684d8580239c84f64dd1383775';
+export const isPlansPage=node=>node?.title==='Planos'&&node?.parent?.notion_id?.replaceAll('-','')===COMMERCIAL_ID;
+export function planRows(data){return data.rows.filter(row=>row.kind==='plano').map(row=>{const p=row.profile??{};return{id:row.notion_id,name:row.name||'Plano sem nome',status:row.status||'',technology:p.technology||'',region:p.region||'',download:p.download,upload:p.upload,unit:p.unit||'',price:p.price,punctualPrice:p.punctual_price,notes:p.notes||'',url:row.notion_url||'',ready:p.version===1};}).sort((a,b)=>a.name.localeCompare(b.name,'pt-BR',{numeric:true})||String(a.id).localeCompare(String(b.id)));}
+const searchable=row=>[row.name,row.status,row.technology,row.region,row.download,row.upload,row.unit,row.price,row.punctualPrice,row.notes].join(' ');
+export function planCriteria(query,field=''){const value=fold(query).trim();if(!value)return[];const fields={name:'Nome',region:'Marca / região',technology:'Tecnologia',status:'Status'};const terms=value.replace(/\b(?:planos?|que|com|em|de|do|da|dos|das|os|as|o|a|por)\b/g,' ').replace(/\s+/g,' ').trim().split(' ').filter(Boolean);if(!terms.length)return[];return[{key:field||'text',label:(fields[field]||'Texto')+' · '+terms.join(' '),matches:row=>terms.every(term=>fold(field?row[field]||'':searchable(row)).includes(term))}];}
+export const filterPlans=(rows,criteria)=>rows.filter(row=>criteria.every(criterion=>criterion.matches(row)));

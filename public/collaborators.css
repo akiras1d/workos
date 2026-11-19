@@ -70,6 +70,9 @@ html[data-theme="dark"] .collaborators-metric:is([data-status="Desligado"],[data
 .equipment-ip-link,.equipment-ip-link:visited{color:var(--identity-text);text-decoration:none}.equipment-ip-link:hover,.equipment-ip-link:focus-visible{color:var(--identity-solid);text-decoration:none}
 .organization-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
 .operations-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+.commercial-metrics{grid-template-columns:repeat(5,minmax(0,1fr))}
+.commercial-module-metrics{grid-template-columns:repeat(4,minmax(0,1fr))}
+.plan-card{gap:16px}.plan-card .collaborator-card-heading{align-items:flex-start}.plan-card h3{line-height:1.45}.plan-speed{display:grid;grid-template-columns:auto auto 1fr;align-items:baseline;gap:6px;color:var(--identity-text)}.plan-speed strong{font-size:34px;letter-spacing:-1.4px}.plan-speed span{font-size:13px;font-weight:650}.plan-speed small{justify-self:end;color:var(--muted,#64748b);font-size:10px;text-transform:uppercase;letter-spacing:.08em}
 /* Operation status colors mirror the Notion status configuration. */
 .collaborators-metric:is([data-status="Aberta"],[data-status="Não iniciada"]){--status-solid:#3976c5;--status-ink:#285d9f;--status-bg:#edf4fc;--status-border:#b9d0eb}
 .collaborators-metric[data-status="Em andamento"]{--status-solid:#c49a27;--status-on:#111b32;--status-ink:#7d6112;--status-bg:#fbf5df;--status-border:#e4cf8c}
@@ -82,4 +85,4 @@ html[data-theme="dark"] .collaborators-metric:is([data-status="Aberta"],[data-st
 .collaborator-status[data-status=Férias]:before{color:#bf9834}
 .collaborators-page [hidden]{display:none!important}
 @media(max-width:1100px){.collaborators-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:650px){.collaborators-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.collaborators-gallery{grid-template-columns:1fr}.collaborators-search input{flex-basis:100%}.collaborator-card{padding:18px}.collaborators-heading h1{font-size:28px}}
+@media(max-width:650px){.collaborators-metrics,.commercial-module-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.collaborators-gallery{grid-template-columns:1fr}.collaborators-search input{flex-basis:100%}.collaborator-card{padding:18px}.collaborators-heading h1{font-size:28px}}
