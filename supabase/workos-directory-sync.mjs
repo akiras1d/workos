@@ -10,14 +10,15 @@ const TYPES=Object.freeze({
  ocorrencia:{source:'3b5bc668-4d85-803b-a70d-000bc441cc89',title:'Título'},
  tarefa:{source:'3b5bc668-4d85-80ed-be3b-000b0c19cac7',title:'Título'},
  plano:{source:'3c0bc668-4d85-805b-bb54-000b50cc6124',title:'Nome'},
- carteira:{source:'3c0bc668-4d85-80ac-b5c7-000b5f0aaaf8',title:'Carteira'}
+ carteira:{source:'3c0bc668-4d85-80ac-b5c7-000b5f0aaaf8',title:'Carteira'},
+ documento:{source:'3b5bc668-4d85-808e-9134-000b20674c64',title:'Título',filter:{property:'Acesso',select:{equals:'Público interno'}}}
 });
 export function normalizeRecord(page,type){
  const conf=TYPES[type];if(!conf)throw Error('Unknown directory type');
  if(page.archived||page.in_trash)throw Error('Archived page returned; batch not published');
  const p=page.properties??{};if(p[conf.title]?.type!=='title')throw Error('Title property not found: '+conf.title);
  // Import only the approved card fields. Residence is a city, birthday omits birth year.
- const profile=type==='colaborador'?collaboratorProfile(p):type==='equipamento'?equipmentProfile(p):type==='pop'?popProfile(p):type==='ocorrencia'||type==='tarefa'?operationProfile(p,type):type==='plano'?planProfile(p):type==='carteira'?walletProfile(p):organizationProfile(p,type);
+ const profile=type==='colaborador'?collaboratorProfile(p):type==='equipamento'?equipmentProfile(p):type==='pop'?popProfile(p):type==='ocorrencia'||type==='tarefa'?operationProfile(p,type):type==='plano'?planProfile(p):type==='carteira'?walletProfile(p):type==='documento'?documentProfile(p):organizationProfile(p,type);
  return {notion_id:page.id,name:text(p[conf.title].title),
   subtitle:type==='colaborador'?(p.Cargo?.multi_select??[]).map(x=>x.name).join(' · '):type==='departamento'||type==='tarefa'?text(p['Descrição']?.rich_text):type==='ocorrencia'?p.Tipo?.select?.name??'':'',
   code:text(p['Código']?.rich_text)||null,status:p.Status?.status?.name??null,
@@ -50,6 +51,7 @@ function planProfile(properties){
  return {version:1,technology:select('Tecnologia'),region:select('Marca / Região'),download:number('Download'),upload:number('Upload'),unit:select('Unidade'),price,punctual_price:formula?.number??(price==null?null:Math.max(0,price-10)),notes:text(properties['Observações']?.rich_text)||null};
 }
 function walletProfile(properties){const responsible=properties.Responsável;if(responsible?.has_more)throw Error('Incomplete relation Responsável; snapshot not published');return {version:1,charge_type:properties['Tipo de cobrança']?.select?.name??null,branches:(properties.Filial?.multi_select??[]).map(item=>item.name),printed:properties.Impressão?.checkbox===true,responsible_ids:(responsible?.relation??[]).map(item=>item.id),notes:text(properties.Observações?.rich_text)||null};}
+function documentProfile(properties){const relations=name=>{const property=properties[name];if(property?.has_more)throw Error('Incomplete relation '+name+'; snapshot not published');return (property?.relation??[]).map(item=>item.id);};return {version_schema:1,type:properties.Tipo?.status?.name??properties.Tipo?.select?.name??null,category:properties.Categoria?.select?.name??null,tags:(properties.Tags?.multi_select??[]).map(item=>item.name),access:properties.Acesso?.select?.name??null,version:text(properties.Versão?.rich_text)||null,difficulty:properties.Dificuldade?.select?.name??null,priority:properties.Prioridade?.select?.name??null,reviewed:properties['Última revisão']?.date?.start??null,responsible_ids:relations('Responsável'),department_ids:relations('Departamento'),sector_ids:relations('Setor'),equipment_ids:relations('Equipamentos')};}
 function equipmentProfile(properties){
  const textValue=name=>{const p=properties[name];if(!p)return null;if(p.rich_text)return text(p.rich_text)||null;if(p.title)return text(p.title)||null;if(p.url)return p.url;if(p.number!=null)return String(p.number);if(p.rollup?.array)return p.rollup.array.map(x=>x.rich_text?text(x.rich_text):x.title?text(x.title):x.plain_text??'').filter(Boolean).join(' · ')||null;return null;};
  const selectValue=name=>properties[name]?.select?.name||null;
@@ -97,7 +99,7 @@ export async function syncDirectory(type,env,fetcher=fetch,pause=ms=>new Promise
  if(state.source_id!==conf.source)throw Error('Directory source mismatch');
  let data;
  for(let attempt=0;attempt<4;attempt++){
-  const r=await fetcher('https://api.notion.com/v1/data_sources/'+conf.source+'/query',{method:'POST',signal:AbortSignal.timeout(12000),headers:{Authorization:'Bearer '+token,'Notion-Version':'2025-09-03','Content-Type':'application/json'},body:JSON.stringify({page_size:100,...(state.cursor?{start_cursor:state.cursor}:{})})});
+  const r=await fetcher('https://api.notion.com/v1/data_sources/'+conf.source+'/query',{method:'POST',signal:AbortSignal.timeout(12000),headers:{Authorization:'Bearer '+token,'Notion-Version':'2025-09-03','Content-Type':'application/json'},body:JSON.stringify({page_size:100,...(conf.filter?{filter:conf.filter}:{}),...(state.cursor?{start_cursor:state.cursor}:{})})});
   if((r.status===429||r.status>=500)&&attempt<3){await pause(Math.min(5000,Math.max(500,Number(r.headers.get('retry-after')||2)*1000)));continue;}
   if(!r.ok){const detail=await r.json().catch(()=>({}));throw Error('Notion '+r.status+' | '+(detail.code??'')+' | '+(detail.message??''));}
   data=await r.json();break;
@@ -110,7 +112,7 @@ export async function directoryHandler(req,env,fetcher=fetch){
  if(!env.WORKOS_SYNC_TOKEN)return Response.json({error:'WORKOS_SYNC_TOKEN não configurado'},{status:503});
  if(req.headers.get('x-workos-key')!==env.WORKOS_SYNC_TOKEN)return Response.json({error:'Falha na autenticação'},{status:401});
  let body;try{body=await req.json();}catch{return Response.json({error:'Envie um JSON com o tipo de diretório.'},{status:400});}
- if(!body||!Object.hasOwn(TYPES,body.type))return Response.json({error:'Tipo inválido. Use colaborador, setor, departamento, equipamento, pop, ocorrencia, tarefa, plano ou carteira.'},{status:400});
+ if(!body||!Object.hasOwn(TYPES,body.type))return Response.json({error:'Tipo inválido. Use colaborador, setor, departamento, equipamento, pop, ocorrencia, tarefa, plano, carteira ou documento.'},{status:400});
  try{return Response.json(await syncDirectory(body.type,env,fetcher));}catch(error){console.error('Directory sync:',error instanceof Error?error.message:'Unknown error');return Response.json({status:'failed',error:error instanceof Error?error.message:'Unknown error',previous_data_preserved:true},{status:502});}
 }
 if(typeof Deno!=='undefined')Deno.serve(req=>directoryHandler(req,{

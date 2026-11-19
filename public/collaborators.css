@@ -83,6 +83,11 @@ html[data-theme="dark"] .collaborators-metric:is([data-status="Desligado"],[data
 html[data-theme="dark"] .collaborators-metric:is([data-status="Aberta"],[data-status="Não iniciada"]){--status-ink:#9ec6f2;--status-bg:#1d2d42;--status-border:#456b96}html[data-theme="dark"] .collaborators-metric[data-status="Em andamento"]{--status-ink:#efd587;--status-bg:#352f1e;--status-border:#756536}html[data-theme="dark"] .collaborators-metric[data-status="Aguardando"]{--status-ink:#efb187;--status-bg:#38291f;--status-border:#835a3d}html[data-theme="dark"] .collaborators-metric:is([data-status="Resolvida"],[data-status="Concluído"]){--status-ink:#9dd9b4;--status-bg:#1d3026;--status-border:#3f684f}html[data-theme="dark"] .collaborators-metric:is([data-status="Cancelada"],[data-status="Cancelado"]){--status-ink:#cfcdc6;--status-bg:#2c2c2a;--status-border:#65625d}
 .collaborator-status[data-status=Afastado]:before{color:#db6868}
 .collaborator-status[data-status=Férias]:before{color:#bf9834}
+.collaborators-metric[data-status="Em revisão"]{--status-solid:#c49a27;--status-on:#111b32;--status-ink:#7d6112;--status-bg:#fbf5df;--status-border:#e4cf8c}
+.collaborators-metric[data-status="Arquivo"]{--status-solid:#55534e;--status-ink:#55534e;--status-bg:#f1f1ef;--status-border:#d1d0cb}
+.collaborator-status[data-status="Em revisão"]:before{color:#c49a27}.collaborator-status[data-status="Arquivo"]:before{color:#77736d}
+html[data-theme="dark"] .collaborators-metric[data-status="Em revisão"]{--status-ink:#efd587;--status-bg:#352f1e;--status-border:#756536}html[data-theme="dark"] .collaborators-metric[data-status="Arquivo"]{--status-ink:#cfcdc6;--status-bg:#2c2c2a;--status-border:#65625d}
+.document-card .inline-link{margin-top:auto}.document-card dl{margin-bottom:20px}
 .collaborators-page [hidden]{display:none!important}
 @media(max-width:1100px){.collaborators-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.collaborators-metrics,.commercial-module-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.collaborators-gallery{grid-template-columns:1fr}.collaborators-search input{flex-basis:100%}.collaborator-card{padding:18px}.collaborators-heading h1{font-size:28px}}
