@@ -23,9 +23,11 @@ test('approved query creates removable independent criteria and preserves global
  assert.equal(indicatorRows(people,'Férias',11)[0].name,'Bruno');
  assert.equal(INDICATORS.length,8);
 });
-test('semesters include June and July boundaries, leap birthdays, and all statuses',()=>{
- assert.deepEqual(indicatorRows(people,'birthday',6).map(person=>person.name),['Ágata','Daniela']);
+test('quarters use the selected month, preserve boundaries and accept leap birthdays',()=>{
+ assert.deepEqual(indicatorRows(people,'birthday',1).map(person=>person.name),['Daniela']);
+ assert.deepEqual(indicatorRows(people,'birthday',6).map(person=>person.name),['Ágata']);
  assert.deepEqual(indicatorRows(people,'birthday',7).map(person=>person.name),['Bruno']);
+ assert.deepEqual(indicatorRows([{name:'Março',birthday:'2000-03-31'},{name:'Abril',birthday:'2000-04-01'}],'birthday',3).map(person=>person.name),['Março']);
  assert.equal(indicatorRows([{birthday:'2000-02-31'}],'birthday',1).length,0);
 });
 test('dynamic fields, accents and unsupported operators are explicit',()=>{

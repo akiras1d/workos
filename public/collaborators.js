@@ -56,8 +56,8 @@ export function renderCollaborators({loadDirectory, now = new Date()}) {
  }
  heading.append(title,period);
  const overview = element('section'), sectionTitle = element('div', null, 'collaborators-section-title');
- const semester = element('span');
- sectionTitle.append(element('h2', 'Visão geral'), semester);
+ const quarterLabel = element('span');
+ sectionTitle.append(element('h2', 'Visão geral'), quarterLabel);
  const metrics = element('div', null, 'collaborators-metrics');
  const indicatorNotice = element('p', '', 'collaborators-note');
  indicatorNotice.setAttribute('role', 'status');
@@ -129,19 +129,21 @@ export function renderCollaborators({loadDirectory, now = new Date()}) {
   }
   year.setAttribute('aria-invalid','false');
   referenceMonth = Number(month.value); referenceYear = nextYear;
-  semester.textContent = (referenceMonth <= 6 ? '1º' : '2º') + ' semestre de ' + referenceYear;
+  const quarter = Math.floor((referenceMonth - 1) / 3) + 1;
+  quarterLabel.textContent = quarter + 'º trimestre de ' + referenceYear;
   for (const [key,value] of values) {
    const available = ready && (key !== 'birthday' || people.every(person => person.profileReady));
    value.textContent = available ? String(indicatorRows(people,key,referenceMonth).length) : '—';
    buttons.get(key).disabled = !available;
    if (key === 'birthday') {
     const count = available ? indicatorRows(people,key,referenceMonth).length : 0;
-    birthdayNote.textContent = available ? count + ' de ' + people.length + ' colaboradores' : 'Aguardando sincronização';
+    birthdayNote.textContent = available ? quarter + 'º trimestre de ' + referenceYear + ' · ' + count + ' de ' + people.length + ' colaboradores' : 'Aguardando sincronização';
     birthdayFill.setAttribute('style', 'width:' + (people.length ? count / people.length * 100 : 0) + '%');
    }
   }
   indicatorNotice.textContent = '';
   updateIndicatorNotice();
+  renderGallery();
  }
  function renderGallery() {
   const base = selectedIndicator === 'all' ? people : indicatorRows(people,selectedIndicator,referenceMonth);

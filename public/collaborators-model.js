@@ -4,7 +4,7 @@ export const INDICATORS = [
  ['all', 'Total de colaboradores'], ['Ativo', 'Ativos'], ['Férias', 'Em férias'],
  ['Licença', 'Em licença'], ['Afastado', 'Afastados'],
  ['Em treinamento', 'Em treinamento'], ['Desligado', 'Desligados'],
- ['birthday', 'Aniversariantes do semestre']
+ ['birthday', 'Aniversariantes do trimestre']
 ];
 
 const MONTH_NAMES = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
@@ -53,7 +53,7 @@ export function indicatorRows(people, key, month) {
  if (key === 'all') return people;
  if (key === 'birthday') return people.filter(person => {
   const birthMonth = birthdayMonth(person.birthday);
-  return birthMonth !== null && (birthMonth <= 6) === (month <= 6);
+  return birthMonth !== null && Math.floor((birthMonth - 1) / 3) === Math.floor((month - 1) / 3);
  });
  return people.filter(person => person.status === key);
 }
