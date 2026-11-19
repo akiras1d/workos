@@ -21,15 +21,21 @@ test('manifest and document expose an installable standalone WorkOS',()=>{
  assert.match(html,/href="pwa\.css"/);
 });
 
-test('floating navigation expands only the active destination and keeps labels accessible',()=>{
- const css=read('pwa.css'),html=read('index.html'),app=read('app.js');
- assert.match(css,/#sidebar\{position:fixed/);
+test('browser keeps the sidebar and only standalone mode uses floating navigation',()=>{
+ const css=read('pwa.css'),html=read('index.html'),app=read('app.js'),pwa=read('pwa.js');
+ assert.match(css,/html:not\(\.pwa-mode\) #sidebar .*\.active/);
+ assert.match(css,/\.pwa-mode #sidebar\{position:fixed/);
  assert.match(css,/#sidebar :is\(\.nav-home,nav button\)>span:nth-child\(2\).*display:none/);
  assert.match(css,/\.active>span:nth-child\(2\)\{display:block/);
  assert.match(css,/background:var\(--identity-solid\)/);
+ assert.match(css,/\.pwa-mode #menu\{display:none\}/);
  assert.match(html,/id="home"[^>]+aria-label="Visão geral"/);
+ assert.match(html,/id="menu"[^>]+aria-label="Abrir navegação"/);
  assert.match(app,/setAttribute\('aria-label',n\.title\)/);
  assert.match(app,/b\.title=n\.title/);
+ assert.match(pwa,/display-mode: standalone/);
+ assert.match(pwa,/navigator\.standalone===true/);
+ assert.match(pwa,/classList\.toggle\('pwa-mode',standalone\(\)\)/);
 });
 
 test('service worker caches only public installation assets and falls back offline',async()=>{

@@ -32,9 +32,9 @@ async function load(){const turn=++epoch;$('#login').hidden=true;$('#portal').hi
 function formatDate(value){const d=new Date(value);return Number.isNaN(+d)?'data indisponível':d.toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'});}
 function roots(){return tree.roots.filter(n=>n.title?.trim());}
 function buildNav(){const nav=$('#areas');nav.replaceChildren();for(const n of roots()){const b=E('button');b.dataset.id=n.id;b.setAttribute('aria-label',n.title);b.title=n.title;b.append(E('span',icons[n.title]||'▤'),E('span',n.title),E('span',String(totalDescendants(n)),'nav-count'));b.onclick=()=>openPage(n.id);nav.append(b);}}
-function openPage(id){const hash='#page/'+id;if(location.hash===hash)route();else location.hash=hash;}
+function openPage(id){const hash='#page/'+id;$('#sidebar').classList.remove('open');$('#menu').setAttribute('aria-expanded','false');if(location.hash===hash)route();else location.hash=hash;}
 function selectNav(id){$('#home').classList.toggle('active',id==='home');document.querySelectorAll('nav button').forEach(button=>button.classList.toggle('active',button.dataset.id===id));}
-$('#home').onclick=()=>{location.hash='';route();};$('#refresh').onclick=async()=>{const b=$('#refresh');b.disabled=true;try{await load();}finally{b.disabled=false;}};
+$('#home').onclick=()=>{location.hash='';route();};$('#refresh').onclick=async()=>{const b=$('#refresh');b.disabled=true;try{await load();}finally{b.disabled=false;}};$('#menu').onclick=()=>{const open=$('#sidebar').classList.toggle('open');$('#menu').setAttribute('aria-expanded',String(open));};
 window.addEventListener('hashchange',route);
 function crumb(nodes=[]){const root=E('a','Visão geral');root.href='#';$('#breadcrumbs').replaceChildren(root);for(const n of nodes){const a=E('a',n.title||'Sem título');a.href='#page/'+n.id;$('#breadcrumbs').append(E('span','/'),a);}}
 function heading(title,subtitle,kicker='SEU ESPAÇO DE TRABALHO'){const h=E('div',null,'page-heading'),copy=E('div');copy.append(E('span',kicker,'eyebrow'),E('h1',title),E('p',subtitle));h.append(copy,E('span',new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'}),'date-badge'));return h;}
