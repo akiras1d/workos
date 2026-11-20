@@ -1,12 +1,11 @@
 (()=>{
- const key='workos-theme',accentKey='workos-interface-accent',overridesKey='workos-module-accents';
- const palettes={white:{name:'Branco',hue:45,lightness:96,saturation:10,ink:'#242424'},black:{name:'Preto',hue:220,lightness:16,saturation:8,ink:'#ffffff'},pink:{name:'Rosa',hue:330,lightness:52,saturation:68,ink:'#ffffff'},cyan:{name:'Ciano',hue:190,lightness:48,saturation:75,ink:'#ffffff'},turquoise:{name:'Turquesa',hue:168,lightness:30,saturation:62,ink:'#ffffff'}};
- const legacyAccent=value=>({red:'pink',blue:'cyan',green:'turquoise',yellow:'white',purple:'pink',orange:'pink',pink:'pink',cream:'white',brown:'black',gray:'black'})[value]??null;
+ const key='workos-theme',accentKey='workos-interface-accent-v2',overridesKey='workos-module-accents-v2';
+ const palettes={white:{name:'Branco',hue:0,lightness:97,saturation:0,ink:'#202124'},black:{name:'Preto',hue:0,lightness:12,saturation:0,ink:'#ffffff'},pink:{name:'Rosa',hue:337,lightness:55,saturation:82,ink:'#ffffff'},cyan:{name:'Ciano',hue:187,lightness:53,saturation:88,ink:'#ffffff'},turquoise:{name:'Turquesa',hue:174,lightness:29,saturation:76,ink:'#ffffff'}};
  let accent='cyan',context=null,overrides=Object.create(null);
  const valid=value=>typeof value==='string'&&Object.hasOwn(palettes,value);
- try{const saved=JSON.parse(localStorage.getItem(overridesKey)||'{}');if(saved&&typeof saved==='object'&&!Array.isArray(saved))for(const [id,value]of Object.entries(saved)){const migrated=valid(value)?value:legacyAccent(value);if(migrated)overrides[id]=migrated}}catch{}
+ try{const saved=JSON.parse(localStorage.getItem(overridesKey)||'{}');if(saved&&typeof saved==='object'&&!Array.isArray(saved))for(const [id,value]of Object.entries(saved))if(valid(value))overrides[id]=value}catch{}
  const saveOverrides=()=>{try{localStorage.setItem(overridesKey,JSON.stringify(overrides))}catch{}};
- try{const saved=localStorage.getItem(accentKey);accent=valid(saved)?saved:(legacyAccent(saved)||accent)}catch{}
+ try{const saved=localStorage.getItem(accentKey);if(valid(saved))accent=saved}catch{}
  let selected='light';
  try{selected=['dark','navy'].includes(localStorage.getItem(key))?'dark':'light'}catch{}
  const apply=value=>{selected=value;document.documentElement.dataset.theme=value;document.documentElement.style.colorScheme=value==='dark'?'dark':'light';document.querySelector('meta[name="theme-color"]')?.setAttribute('content',value==='dark'?'#070e1a':'#f5f4f0');try{localStorage.setItem(key,value)}catch{}document.querySelectorAll('[data-theme-choice]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themeChoice===value)))};
@@ -16,13 +15,12 @@
   root.dataset.accent=value;root.style.setProperty('--identity-hue',String(palette.hue));root.style.setProperty('--identity-saturation',palette.saturation+'%');root.style.setProperty('--identity-level',palette.lightness+'%');root.style.setProperty('--identity-hover-level',(palette.lightness-5)+'%');root.style.setProperty('--identity-on',palette.ink);
   document.querySelectorAll('[data-accent-choice]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.accentChoice===value)));
   const toggle=document.getElementById('identity-toggle');if(toggle)toggle.setAttribute('aria-label','Cor da identidade visual: '+palette.name+'. Escolher outra cor');
-  const changed=!!context&&value!==(legacyAccent(context.color)||accent);
+  const changed=!!context&&value!==accent;
   root.dataset.moduleColorOverride=String(changed);
   const restore=document.getElementById('identity-restore');if(restore){restore.hidden=!changed;restore.setAttribute('aria-label',context?'Restaurar cor padrão de '+context.label:'Restaurar cor do módulo');restore.setAttribute('title',context?'Restaurar cor padrão de '+context.label:'Restaurar cor do módulo')}
   const status=document.getElementById('identity-status');if(status)status.textContent='Cor '+palette.name+' selecionada'+(context?' em '+context.label:'');
  };
- const moduleBaseAccent=module=>legacyAccent(module.color)||accent;
- const moduleAccent=module=>overrides[module.id]??moduleBaseAccent(module);
+ const moduleAccent=module=>overrides[module.id]??accent;
  const moduleHues={red:0,blue:235,green:145,yellow:45,purple:270,orange:25,pink:330,cream:42,brown:28,gray:220};
  const currentAccent=()=>context?moduleAccent(context):accent;
  const chooseAccent=value=>{
@@ -31,7 +29,7 @@
   else{accent=value;try{localStorage.setItem(accentKey,value)}catch{}}
   applyAccent(currentAccent());
  };
- const restoreAccent=()=>{if(context){delete overrides[context.id];saveOverrides();applyAccent(moduleBaseAccent(context))}};
+ const restoreAccent=()=>{if(context){delete overrides[context.id];saveOverrides();applyAccent(accent)}};
  window.WorkOSAppearance={
   setModuleHover(element,module){
    if(!module)return;
@@ -61,7 +59,7 @@
   });
   document.addEventListener('click',event=>{if(!group.contains(event.target))close()});
   document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!panel.hidden){close();toggle.focus()}});
-  window.addEventListener('storage',event=>{if(event.key===key)apply(event.newValue==='dark'?'dark':'light');if(event.key===accentKey){accent=valid(event.newValue)?event.newValue:(legacyAccent(event.newValue)||'cyan');applyAccent(currentAccent())}if(event.key===overridesKey){overrides=Object.create(null);try{const saved=JSON.parse(event.newValue||'{}');if(saved&&typeof saved==='object'&&!Array.isArray(saved))for(const [id,value]of Object.entries(saved))if(valid(value))overrides[id]=value;else{const migrated=legacyAccent(value);if(migrated)overrides[id]=migrated}}catch{}applyAccent(currentAccent())}});
+  window.addEventListener('storage',event=>{if(event.key===key)apply(event.newValue==='dark'?'dark':'light');if(event.key===accentKey){accent=valid(event.newValue)?event.newValue:'cyan';applyAccent(currentAccent())}if(event.key===overridesKey){overrides=Object.create(null);try{const saved=JSON.parse(event.newValue||'{}');if(saved&&typeof saved==='object'&&!Array.isArray(saved))for(const [id,value]of Object.entries(saved))if(valid(value))overrides[id]=value}catch{}applyAccent(currentAccent())}});
   apply(selected);applyAccent(currentAccent());
  });
 })();
