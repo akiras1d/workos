@@ -101,3 +101,36 @@ html[data-theme="dark"] .documentation-sector-card[data-accent]:hover{background
 .documentation-page{--documentation-sector-card-bg:hsl(var(--identity-hue) 22% 97%);--documentation-sector-card-border:hsl(var(--identity-hue) 16% 86%)}html[data-theme="dark"] .documentation-page{--documentation-sector-card-bg:var(--surface-panel);--documentation-sector-card-border:var(--surface-line)}.documentation-page .documentation-sector-card:not(:hover){background:var(--documentation-sector-card-bg);border-color:var(--documentation-sector-card-border)}html[data-theme="dark"] .documentation-page .documentation-sector-card:not(:hover){background:var(--documentation-sector-card-bg);border-color:var(--documentation-sector-card-border)}
 .collaborators-page :is(.card,.module-destination,.collaborator-card,.equipment-card){transition:background-color .16s,border-color .16s,color .16s,transform .16s,box-shadow .16s}.collaborators-page :is(.card,.module-destination,.collaborator-card,.equipment-card):hover{background:var(--identity-solid);border-color:var(--identity-solid);color:var(--identity-on,#fff);transform:translateY(-2px);box-shadow:0 4px 15px var(--identity-glow)}.collaborators-page :is(.card,.module-destination):hover :is(h3,p,.card-arrow,.destination-action){color:var(--identity-on,#fff)}.collaborators-page :is(.card,.module-destination):hover :is(.card-icon,.destination-icon){background:var(--identity-on,#fff);border-color:var(--identity-on,#fff);color:var(--identity-solid)}.collaborators-page .module-destination:hover .destination-action{border-color:color-mix(in srgb,var(--identity-on,#fff) 30%,transparent)}.collaborators-page .collaborator-card:hover :is(h3,.collaborator-id,dt,dd,.plan-speed,.plan-speed small,.inline-link){color:var(--identity-on,#fff)}.collaborators-page .document-card:hover .inline-link{color:var(--identity-on,#fff);text-decoration:underline}.collaborators-page .equipment-card:hover :is(h3,h4,.equipment-subtitle,.equipment-line,.equipment-line a,.equipment-actions){color:var(--identity-on,#fff)}.collaborators-page .equipment-card:hover .equipment-actions{border-color:color-mix(in srgb,var(--identity-on,#fff) 55%,transparent)}
 html[data-theme] :is(.card,.module-destination){transition:background-color .16s,border-color .16s,color .16s,transform .16s,box-shadow .16s}html[data-theme] :is(.card,.module-destination):hover{background:var(--identity-solid);border-color:var(--identity-solid);color:var(--identity-on,#fff);transform:translateY(-2px);box-shadow:0 4px 15px var(--identity-glow)}html[data-theme] :is(.card,.module-destination):hover :is(h3,p,.card-arrow,.destination-action){color:var(--identity-on,#fff)}html[data-theme] :is(.card,.module-destination):hover :is(.card-icon,.destination-icon){background:var(--identity-on,#fff);border-color:var(--identity-on,#fff);color:var(--identity-solid)}html[data-theme] .module-destination:hover .destination-action{border-color:color-mix(in srgb,var(--identity-on,#fff) 30%,transparent)}
+
+/* Liquid glass hover for technical documentation cards on phones and PWA widths. */
+.documentation-page .documentation-sector-card {
+  -webkit-backdrop-filter: blur(20px) saturate(175%);
+  backdrop-filter: blur(20px) saturate(175%);
+}
+.documentation-page .documentation-sector-card:hover,
+.documentation-page .documentation-sector-card:focus-visible {
+  background: linear-gradient(145deg, rgb(255 255 255 / .30), rgb(255 255 255 / .08) 48%, transparent 78%),
+    color-mix(in srgb, var(--identity-solid) 24%, rgb(15 24 38 / .78));
+  border-color: color-mix(in srgb, var(--identity-solid) 54%, rgb(255 255 255 / .42));
+  color: var(--identity-on, #fff);
+  box-shadow: 0 12px 30px rgb(0 0 0 / .24), inset 0 1px rgb(255 255 255 / .44), inset 0 -1px rgb(255 255 255 / .10);
+}
+.documentation-page .documentation-sector-card:hover :is(.documentation-sector-copy strong, .documentation-sector-copy small, .documentation-sector-action),
+.documentation-page .documentation-sector-card:focus-visible :is(.documentation-sector-copy strong, .documentation-sector-copy small, .documentation-sector-action) {
+  color: var(--identity-on, #fff);
+}
+.documentation-page .documentation-sector-card:hover .documentation-sector-icon,
+.documentation-page .documentation-sector-card:focus-visible .documentation-sector-icon {
+  background: color-mix(in srgb, var(--identity-solid) 32%, rgb(255 255 255 / .18));
+  border-color: rgb(255 255 255 / .42);
+  color: var(--identity-on, #fff);
+}
+.documentation-page .documentation-sector-card:hover .documentation-sector-action,
+.documentation-page .documentation-sector-card:focus-visible .documentation-sector-action {
+  border-color: rgb(255 255 255 / .34);
+}
+html[data-theme="dark"] .documentation-page .documentation-sector-card:hover,
+html[data-theme="dark"] .documentation-page .documentation-sector-card:focus-visible {
+  background: linear-gradient(145deg, rgb(255 255 255 / .24), rgb(255 255 255 / .06) 48%, transparent 78%),
+    color-mix(in srgb, var(--identity-solid) 24%, rgb(7 12 20 / .78));
+}
