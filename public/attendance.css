@@ -106,6 +106,15 @@
   letter-spacing: 1.5px;
 }
 
+.attendance-procedure-summary > blockquote {
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  color: inherit;
+}
+
 .attendance-procedure-summary p:last-child {
   margin-bottom: 0;
 }
@@ -220,6 +229,13 @@
 }
 
 @media (max-width: 750px) {
+  .attendance-procedure-page,
+  .attendance-procedure-article,
+  .attendance-procedure-content {
+    width: 100%;
+    min-width: 0;
+  }
+
   .attendance-procedure-header {
     flex-direction: column;
     gap: 18px;
@@ -231,11 +247,14 @@
   }
 
   .attendance-procedure-heading h1 {
-    font-size: 30px;
+    font-size: clamp(25px, 7.5vw, 30px);
+    overflow-wrap: anywhere;
   }
 
   .attendance-procedure-summary {
-    padding: 17px;
+    padding: 16px;
+    font-size: 13px;
+    line-height: 1.75;
   }
 
   .attendance-procedure-section {
@@ -263,6 +282,62 @@
   }
 
   .attendance-procedure-section-content .block-children {
-    padding-left: 12px;
+    padding-left: 10px;
+  }
+
+  .attendance-procedure-section-content :is(img, video, iframe) {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .attendance-procedure-section-content table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .attendance-procedure-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow: visible;
+    padding-bottom: 2px;
+  }
+
+  .attendance-procedure-nav a {
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .attendance-procedure-section-content :is(pre, code) {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .attendance-procedure-section-content pre {
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 390px) {
+  .attendance-procedure-actions {
+    width: 100%;
+    gap: 8px;
+  }
+
+  .attendance-procedure-back,
+  .attendance-procedure-source {
+    min-height: 40px;
+    padding-inline: 10px;
+    font-size: 10px;
+  }
+
+  .attendance-procedure-section {
+    padding: 15px 12px;
+  }
+
+  .attendance-procedure-section-heading h2 {
+    font-size: 16px;
   }
 }
