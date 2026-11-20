@@ -41,15 +41,31 @@ function procedureSections(blocks,{map,onPage,original}){
  if(intro.childNodes.length&&sections.length){intro.prepend(E('span','RESUMO DO ATENDIMENTO','eyebrow'));output.append(intro);}
  if(!sections.length&&intro.childNodes.length){const section=E('section',null,'attendance-procedure-section'),heading=E('div',null,'attendance-procedure-section-heading'),index=E('span','01','attendance-procedure-step'),title=E('h2','Procedimento');title.id='attendance-procedure-main';heading.append(title);section.append(index,heading,intro);output.append(section);}
  for(const [i,item]of sections.entries())output.append(item.section);
- if(sections.length>1){const nav=E('nav',null,'attendance-procedure-nav');nav.setAttribute('aria-label','Seções do procedimento');for(const [i,item]of sections.entries()){const link=E('a',String(i+1).padStart(2,'0')+' · '+item.title);link.href='#'+item.heading.id;link.onclick=event=>{event.preventDefault();item.heading.scrollIntoView({behavior:'smooth',block:'start'});};nav.append(link);}output.prepend(nav);}
  if(!blocks?.length)output.append(E('p','Este procedimento ainda não possui conteúdo sincronizado.','empty'));
- return output;
+ return {output,sections};
 }
 
 export function renderAttendanceProcedure({node,blocks,map,onPage,formatDate}){
  const root=E('section',null,'attendance-procedure-page'),header=E('header',null,'attendance-procedure-header'),copy=E('div',null,'attendance-procedure-heading'),actions=E('div',null,'attendance-procedure-actions'),back=E('button','← Atendimentos','attendance-procedure-back'),original=safeUrl(node.notion_url),updated=E('span',node.notion_edited_at?'Atualizado em '+formatDate(node.notion_edited_at):'Procedimento do setor Suporte','attendance-procedure-updated');
  back.type='button';back.onclick=()=>onPage(ATTENDANCE_ID);copy.append(E('span','SUPORTE · PROCEDIMENTO','eyebrow'),E('h1',cleanTitle(node.title)||'Atendimento'));if(descriptions[cleanTitle(node.title)])copy.append(E('p',descriptions[cleanTitle(node.title)],'attendance-procedure-lead'));actions.append(back);if(original){const source=E('a','Ver original no Notion ↗','attendance-procedure-source');source.href=original;source.target='_blank';source.rel='noopener noreferrer';actions.append(source);}header.append(copy,actions);root.append(header,updated);
- const body=E('article',null,'attendance-procedure-article');body.append(procedureSections(blocks,{map,onPage,original}));root.append(body);return root;
+ const body=E('article',null,'attendance-procedure-article'),{output,sections}=procedureSections(blocks,{map,onPage,original});body.append(output);root.append(body);
+ if(sections.length>1){
+  const widget=E('div',null,'attendance-toc'),toggle=E('button',null,'attendance-toc-toggle'),nav=E('nav',null,'attendance-procedure-nav'),navId='attendance-procedure-toc';
+  toggle.type='button';toggle.setAttribute('aria-label','Abrir sumário');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-controls',navId);
+  toggle.innerHTML='<svg class=\"attendance-toc-icon attendance-toc-icon-closed\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"7.5\" y=\"3.5\" width=\"13\" height=\"17\" rx=\"2\"/><path d=\"M10.5 4v16M6 7v1.5M6 11.25v1.5M6 15.5V17\"/><path d=\"M13.5 8h4M13.5 11h4M13.5 14h3\"/></svg><svg class=\"attendance-toc-icon attendance-toc-icon-open\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 6.3C9.7 4.7 5.6 4.2 3.5 5.3v13c2.1-1.1 6.2-.6 8.5 1\"/><path d=\"M12 6.3c2.3-1.6 6.4-2.1 8.5-1v13c-2.1-1.1-6.2-.6-8.5 1\"/><path d=\"M12 6.3v13M6.5 8.5c1.3-.3 2.8 0 4 .6M17.5 8.5c-1.3-.3-2.8 0-4 .6M6.5 12c1.3-.3 2.8 0 4 .6M17.5 12c-1.3-.3-2.8 0-4 .6\"/></svg>';
+  nav.id=navId;nav.setAttribute('aria-label','Sumário do atendimento');nav.hidden=true;
+  for(const [i,item]of sections.entries()){
+   const link=E('a',null,'attendance-toc-link'),number=E('span',String(i+1).padStart(2,'0'),'attendance-toc-number'),label=E('span',item.title,'attendance-toc-label');
+   link.href='#'+item.heading.id;link.append(number,label);link.onclick=event=>{event.preventDefault();item.heading.scrollIntoView({behavior:'smooth',block:'start'});nav.hidden=true;toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Abrir sumário');};
+   nav.append(link);
+  }
+  const setOpen=open=>{nav.hidden=!open;toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Fechar sumário':'Abrir sumário');};
+  toggle.onclick=()=>setOpen(toggle.getAttribute('aria-expanded')!=='true');
+  root.addEventListener('click',event=>{if(toggle.getAttribute('aria-expanded')==='true'&&!widget.contains(event.target))setOpen(false);});
+  widget.addEventListener('keydown',event=>{if(event.key==='Escape'){setOpen(false);toggle.focus();}});
+  widget.append(nav,toggle);root.append(widget);
+ }
+ return root;
 }
 
 export function renderAttendanceHub(node,{onPage}){
@@ -59,3 +75,4 @@ export function renderAttendanceHub(node,{onPage}){
  const section=E('section'),sectionTitle=E('div',null,'module-section-title'),count=E('span');sectionTitle.append(E('h2','Todos os atendimentos'),count);const grid=E('div',null,'attendance-grid');section.append(sectionTitle,grid);root.append(section);const pages=attendancePages(node);
  const render=()=>{const query=fold(input.value),matches=query?pages.filter(page=>fold(cleanTitle(page.title)).includes(query)):pages;grid.replaceChildren(...matches.map(page=>card(page,onPage)));if(!matches.length)grid.append(E('p','Nenhum atendimento corresponde à busca.','empty'));count.textContent=matches.length+(matches.length===1?' resultado':' resultados');};input.oninput=render;render();return root;
 }
+
