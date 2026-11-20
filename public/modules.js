@@ -4,6 +4,7 @@ import {renderCommercialMetrics} from './commercial-metrics.js';
 import {renderFinanceMetrics} from './finance-metrics.js';
 import {renderDocumentationMetrics} from './documentation-metrics.js';
 import {idKey,fold,richText,safeUrl,ancestors} from './model.js';
+import {moduleColorContext} from './module-colors.js';
 
 // Stable IDs distinguish operating modules from documentation with the same name.
 const definitions={
@@ -67,7 +68,7 @@ const paths={
 };
 function icon(name){const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('fill','none');svg.setAttribute('stroke','currentColor');svg.setAttribute('stroke-width','1.6');svg.setAttribute('stroke-linecap','round');svg.setAttribute('stroke-linejoin','round');svg.setAttribute('aria-hidden','true');for(const d of paths[name]??paths.page){const path=document.createElementNS(svg.namespaceURI,'path');path.setAttribute('d',d);svg.append(path);}return svg;}
 function sectionTitle(title,detail){const row=E('div',null,'module-section-title');row.append(E('h2',title));if(detail)row.append(E('span',detail));return row;}
-function destination(page,onPage,feature=false){const button=E('button',null,'module-destination'+(feature?' featured-destination':''));const symbol=E('span',null,'destination-icon');symbol.append(icon('page'));const body=E('div',null,'destination-copy');body.append(E('h3',page.title||'Página sem título'),E('p',descriptions[page.title]||'Acesse as informações e referências desta página.'));const action=E('span','Acessar página','destination-action');action.append(icon('arrow'));button.append(symbol,body,action);button.onclick=()=>onPage(page.id);return button;}
+function destination(page,onPage,feature=false){const button=E('button',null,'module-destination'+(feature?' featured-destination':''));window.WorkOSAppearance?.setModuleHover?.(button,moduleColorContext(page));const symbol=E('span',null,'destination-icon');symbol.append(icon('page'));const body=E('div',null,'destination-copy');body.append(E('h3',page.title||'Página sem título'),E('p',descriptions[page.title]||'Acesse as informações e referências desta página.'));const action=E('span','Acessar página','destination-action');action.append(icon('arrow'));button.append(symbol,body,action);button.onclick=()=>onPage(page.id);return button;}
 export function renderModule(node,{tree,page,onPage,formatDate,loadDirectory}){
  const def=moduleDefinition(node),all=descendants(node),root=E('div',null,'module-dashboard');
  const top=E('div',null,'module-topline'),identity=E('div',null,'module-identity'),badge=E('span',null,'module-symbol');badge.append(icon(def.icon));const title=E('div');title.append(E('span','MÓDULO','eyebrow'),E('h1',node.title||def.name));identity.append(badge,title);top.append(identity);const original=safeUrl(node.notion_url);if(original){const a=E('a','Fonte no Notion','module-source');a.href=original;a.target='_blank';a.rel='noopener noreferrer';a.append(icon('arrow'));top.append(a);}root.append(top);
