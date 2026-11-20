@@ -75,3 +75,14 @@ html[data-theme] #sidebar nav button[data-module-accent="gray"]:not(.active):hov
  html:not(.pwa-mode) #menu{width:42px;height:42px;padding:0}
  .pwa-mode .pwa-nav-toggle[aria-expanded="true"]{background:var(--identity-solid);border-color:var(--identity-solid);color:var(--identity-on,#fff);box-shadow:0 4px 15px var(--identity-glow)}
 }
+
+/* Active item in the floating PWA navigation uses the same liquid glass surface. */
+.pwa-mode #sidebar :is(.nav-home, nav button).active {
+  background: linear-gradient(145deg, rgb(255 255 255 / .24), rgb(255 255 255 / .06) 48%, transparent 78%),
+    color-mix(in srgb, var(--identity-solid) 34%, rgb(7 12 20 / .76));
+  border: 1px solid color-mix(in srgb, var(--identity-solid) 52%, rgb(255 255 255 / .38));
+  color: var(--identity-on, #fff);
+  -webkit-backdrop-filter: blur(18px) saturate(175%);
+  backdrop-filter: blur(18px) saturate(175%);
+  box-shadow: 0 6px 18px rgb(0 0 0 / .24), inset 0 1px rgb(255 255 255 / .42), inset 0 -1px rgb(255 255 255 / .10);
+}
