@@ -1,0 +1,268 @@
+.attendance-procedure-page {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.attendance-procedure-header {
+  height: auto;
+  min-height: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 0 0 24px;
+  margin: 0 0 10px;
+  background: transparent;
+  border: 0;
+}
+
+.attendance-procedure-heading {
+  min-width: 0;
+  max-width: 780px;
+}
+
+.attendance-procedure-heading > .eyebrow {
+  color: var(--identity-text);
+}
+
+.attendance-procedure-heading h1 {
+  margin: 10px 0 12px;
+  font-size: clamp(30px, 4vw, 42px);
+  line-height: 1.15;
+  letter-spacing: -1.5px;
+}
+
+.attendance-procedure-lead {
+  max-width: 720px;
+  margin: 0;
+  color: var(--muted, #64748b);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.attendance-procedure-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.attendance-procedure-back,
+.attendance-procedure-source {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 9px 13px;
+  border: 1px solid var(--identity-border);
+  border-radius: 8px;
+  background: var(--identity-soft);
+  color: var(--identity-text);
+  font-size: 11px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.attendance-procedure-back:hover,
+.attendance-procedure-source:hover {
+  background: var(--identity-solid);
+  border-color: var(--identity-solid);
+  color: var(--identity-on, #fff);
+}
+
+.attendance-procedure-updated {
+  display: block;
+  margin: 0 0 28px;
+  color: var(--muted, #64748b);
+  font-size: 11px;
+}
+
+.attendance-procedure-article {
+  max-width: 980px;
+}
+
+.attendance-procedure-content {
+  display: grid;
+  gap: 16px;
+}
+
+.attendance-procedure-summary {
+  padding: 20px 24px;
+  background: var(--identity-soft);
+  border: 1px solid var(--identity-border);
+  border-left: 4px solid var(--identity-solid);
+  border-radius: 10px;
+  color: var(--identity-text);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.attendance-procedure-summary > .eyebrow {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
+.attendance-procedure-summary p:last-child {
+  margin-bottom: 0;
+}
+
+.attendance-procedure-nav {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px 1px 10px;
+  scrollbar-width: thin;
+}
+
+.attendance-procedure-nav a {
+  flex: 0 0 auto;
+  padding: 9px 12px;
+  border: 1px solid var(--surface-line, #dce7f1);
+  border-radius: 30px;
+  background: var(--surface-panel, #fff);
+  color: var(--identity-text);
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.attendance-procedure-nav a:hover {
+  background: var(--identity-soft);
+  border-color: var(--identity-border);
+}
+
+.attendance-procedure-section {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  align-items: start;
+  gap: 10px 14px;
+  padding: 22px 24px;
+  background: var(--surface-panel, #fff);
+  border: 1px solid var(--surface-line, #dce7f1);
+  border-radius: 12px;
+  box-shadow: 0 3px 14px #00000008;
+}
+
+.attendance-procedure-step {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--identity-soft);
+  color: var(--identity-text);
+  font: 700 11px Manrope, system-ui;
+}
+
+.attendance-procedure-section-heading {
+  display: flex;
+  align-items: center;
+  min-height: 34px;
+}
+
+.attendance-procedure-section-heading h2 {
+  margin: 0;
+  color: inherit;
+  font-size: 20px;
+  line-height: 1.4;
+  letter-spacing: -.5px;
+  scroll-margin-top: 30px;
+}
+
+.attendance-procedure-section-content {
+  grid-column: 2;
+  min-width: 0;
+  color: inherit;
+  font-size: 14px;
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+
+.attendance-procedure-section-content p {
+  margin: 0 0 14px;
+  white-space: pre-wrap;
+}
+
+.attendance-procedure-section-content ul,
+.attendance-procedure-section-content ol {
+  margin: 10px 0 18px;
+  padding-left: 22px;
+}
+
+.attendance-procedure-section-content li {
+  margin: 7px 0;
+  padding-left: 3px;
+}
+
+.attendance-procedure-section-content blockquote,
+.attendance-procedure-section-content .callout {
+  margin: 16px 0;
+}
+
+.attendance-procedure-section-content figure {
+  margin: 18px 0;
+}
+
+.attendance-procedure-section-content img {
+  max-height: 680px;
+  object-fit: contain;
+}
+
+.attendance-procedure-section-content table {
+  width: 100%;
+}
+
+.attendance-procedure-section-content pre {
+  border-radius: 9px;
+}
+
+@media (max-width: 750px) {
+  .attendance-procedure-header {
+    flex-direction: column;
+    gap: 18px;
+    padding-bottom: 18px;
+  }
+
+  .attendance-procedure-actions {
+    justify-content: flex-start;
+  }
+
+  .attendance-procedure-heading h1 {
+    font-size: 30px;
+  }
+
+  .attendance-procedure-summary {
+    padding: 17px;
+  }
+
+  .attendance-procedure-section {
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 9px 10px;
+    padding: 18px 15px;
+  }
+
+  .attendance-procedure-step {
+    width: 29px;
+    height: 29px;
+  }
+
+  .attendance-procedure-section-heading {
+    min-height: 29px;
+  }
+
+  .attendance-procedure-section-heading h2 {
+    font-size: 18px;
+  }
+
+  .attendance-procedure-section-content {
+    grid-column: 1 / -1;
+    font-size: 13px;
+  }
+
+  .attendance-procedure-section-content .block-children {
+    padding-left: 12px;
+  }
+}
