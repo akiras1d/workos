@@ -34,7 +34,7 @@ export function renderEquipment({loadDirectory}){
  overview.append(title,metrics,notice);
  const dir=E('section'),directoryTitle=E('div',null,'collaborators-section-title'),count=E('span');directoryTitle.append(E('h2','Equipamentos'),count);
  const form=E('form',null,'collaborators-search module-search equipment-search'),input=E('input');input.type='search';input.placeholder='Ex.: equipamentos em manutenção da Huawei';input.setAttribute('aria-label','Buscar equipamentos');
- const submit=E('button','Buscar');submit.type='submit';const clear=E('button','Limpar busca');clear.type='button';clear.hidden=true;form.append(input,submit,clear);
+ const clear=E('button','Limpar busca');clear.type='button';clear.hidden=true;form.append(input,clear);
  const chips=E('div',null,'collaborators-criteria'),message=E('p','','collaborators-note'),gallery=E('div',null,'collaborators-gallery'),load=E('p','Carregando equipamentos…','collaborators-note');dir.append(directoryTitle,form,chips,message,gallery);root.append(overview,load,dir);
  let selectedFilter=()=>'';
  const render=()=>{const base=selected==='all'?rows:rows.filter(row=>row.status===selected),matches=filterEquipment(base,criteria);gallery.replaceChildren(...matches.slice(0,shown).map(equipmentCard));if(ready&&!matches.length)gallery.append(E('p','Nenhum equipamento corresponde aos critérios.','empty'));count.textContent=ready?matches.length+' de '+rows.length+' equipamentos':'';notice.textContent=selected==='all'?'':(defs.find(([key])=>key===selected)?.[1]||selected)+' · '+base.length+' equipamentos.';chips.replaceChildren();for(const criterion of criteria){const button=E('button',criterion.label+' ×');button.type='button';button.onclick=()=>{criteria=criteria.filter(item=>item!==criterion);input.value='';render();};chips.append(button);}clear.hidden=!input.value&&!criteria.length;};
@@ -43,3 +43,4 @@ export function renderEquipment({loadDirectory}){
  (async()=>{try{const data=await loadDirectory();rows=equipmentRows(data);ready=data.readyTypes.includes('equipamento');load.textContent=ready?'':'Os equipamentos ainda aguardam sincronização.';for(const [key,button] of buttons){button.disabled=!ready;button.querySelector('strong').textContent=ready?String(key==='all'?rows.length:rows.filter(row=>row.status===key).length):'—';}search();}catch(error){load.textContent=error.message;}})();
  return root;
 }
+
