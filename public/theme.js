@@ -1,6 +1,6 @@
 (()=>{
  const key='workos-theme',accentKey='workos-interface-accent',overridesKey='workos-module-accents';
- const palettes={white:{name:'Branco',hue:45,lightness:96,saturation:10,ink:'#242424'},black:{name:'Preto',hue:220,lightness:16,saturation:8,ink:'#ffffff'},pink:{name:'Rosa',hue:330,lightness:52,saturation:68,ink:'#ffffff'},cyan:{name:'Ciano',hue:190,lightness:48,saturation:75,ink:'#ffffff'},turquoise:{name:'Turquesa',hue:168,lightness:38,saturation:62,ink:'#ffffff'}};
+ const palettes={white:{name:'Branco',hue:45,lightness:96,saturation:10,ink:'#242424'},black:{name:'Preto',hue:220,lightness:16,saturation:8,ink:'#ffffff'},pink:{name:'Rosa',hue:330,lightness:52,saturation:68,ink:'#ffffff'},cyan:{name:'Ciano',hue:190,lightness:48,saturation:75,ink:'#ffffff'},turquoise:{name:'Turquesa',hue:168,lightness:30,saturation:62,ink:'#ffffff'}};
  const legacyAccent=value=>({red:'pink',blue:'cyan',green:'turquoise',yellow:'white',purple:'pink',orange:'pink',pink:'pink',cream:'white',brown:'black',gray:'black'})[value]??null;
  let accent='cyan',context=null,overrides=Object.create(null);
  const valid=value=>typeof value==='string'&&Object.hasOwn(palettes,value);
