@@ -255,6 +255,21 @@ html[data-theme] :is(.module-search,.collaborators-search)>button:not([hidden]):
  --identity-solid: hsl(var(--module-hover-hue) 72% var(--module-hover-level));
  --identity-glow: hsl(var(--module-hover-hue) 72% 50% / .2);
  --identity-on: #fff;
+ background: linear-gradient(145deg, rgb(255 255 255 / .24), rgb(255 255 255 / .06) 48%, transparent 78%),
+   color-mix(in srgb, var(--identity-solid) 26%, rgb(7 12 20 / .78));
+ border-color: color-mix(in srgb, var(--identity-solid) 54%, rgb(255 255 255 / .42));
+ color: var(--identity-on);
+ box-shadow: 0 12px 30px rgb(0 0 0 / .24), inset 0 1px rgb(255 255 255 / .44), inset 0 -1px rgb(255 255 255 / .10);
+ -webkit-backdrop-filter: blur(20px) saturate(175%);
+ backdrop-filter: blur(20px) saturate(175%);
+}
+.cards > .card[data-module-hover]:hover :is(h3, p, .card-arrow),
+.cards > .card[data-module-hover]:focus-visible :is(h3, p, .card-arrow) { color: var(--identity-on, #fff); }
+.cards > .card[data-module-hover]:hover .card-icon,
+.cards > .card[data-module-hover]:focus-visible .card-icon {
+ background: color-mix(in srgb, var(--identity-solid) 32%, rgb(255 255 255 / .18));
+ border: 1px solid rgb(255 255 255 / .42);
+ color: var(--identity-on, #fff);
 }
 .cards > .card:is([data-module-hover="yellow"],[data-module-hover="cream"]):hover {
  --identity-on: #111b32;
