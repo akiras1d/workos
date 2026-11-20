@@ -101,9 +101,8 @@ export function renderCollaborators({loadDirectory, now = new Date()}) {
  form.setAttribute('role', 'search');
  const input = element('input'); input.type = 'search'; input.placeholder = 'Ex.: gerentes que trabalham em campo';
  input.setAttribute('aria-label','Buscar colaboradores por intenção');
- const submit = element('button','Buscar'); submit.type = 'submit';
  const clear = element('button','Limpar busca'); clear.type = 'button'; clear.hidden = true;
- form.append(input, submit, clear);
+ form.append(input, clear);
  const chips = element('div', null, 'collaborators-criteria');
  chips.setAttribute('aria-label','Critérios da busca');
  const searchMessage = element('p', '', 'collaborators-note'); searchMessage.setAttribute('role','status');
@@ -183,7 +182,7 @@ export function renderCollaborators({loadDirectory, now = new Date()}) {
  async function load() {
   const turn = ++generation;
   root.setAttribute('aria-busy','true'); ready = false; retry.hidden = true;
-  input.disabled = true; submit.disabled = true;
+  input.disabled = true;
   loadMessage.textContent = 'Carregando colaboradores…';
   updatePeriod();
   try {
@@ -200,7 +199,7 @@ export function renderCollaborators({loadDirectory, now = new Date()}) {
    loadMessage.textContent = pending ? 'Os campos adicionais dos cards e os aniversários aguardam a atualização do importador.' : '';
    if (people.some(person => person.relationsPending)) loadMessage.textContent += ' Alguns setores vinculados ainda aguardam sincronização.';
    if (data.publishedAt?.colaborador) loadMessage.textContent += ' Última cópia em ' + new Date(data.publishedAt.colaborador).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo'});
-   input.disabled = false; submit.disabled = false;
+   input.disabled = false;
    updatePeriod(); renderGallery();
   } catch (error) {
    loadMessage.textContent = error.message || 'Não foi possível carregar os colaboradores.';
@@ -213,3 +212,4 @@ export function renderCollaborators({loadDirectory, now = new Date()}) {
  updatePeriod(); load();
  return root;
 }
+
