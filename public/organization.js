@@ -40,7 +40,7 @@ export function renderOrganization({kind,loadDirectory}) {
  directoryTitle.append(E('h2',conf.title),count);
  const form=E('form',null,'collaborators-search');form.setAttribute('role','search');
  const input=E('input');input.type='search';input.placeholder=kind==='departamento'?'Ex.: departamentos ativos de operações':'Ex.: setores ativos de operações';input.setAttribute('aria-label','Buscar '+plural+' por intenção');
- const submit=E('button','Buscar'),clear=E('button','Limpar busca');submit.type='submit';clear.type='button';clear.hidden=true;form.append(input,submit,clear);
+ const clear=E('button','Limpar busca');clear.type='button';clear.hidden=true;form.append(input,clear);
  const chips=E('div',null,'collaborators-criteria');chips.setAttribute('aria-label','Critérios da busca');
  const message=E('p','','collaborators-note');message.setAttribute('role','status');
  const gallery=E('div',null,'collaborators-gallery'),more=E('button','Mostrar mais','people-metrics-retry');more.type='button';more.hidden=true;
@@ -62,14 +62,14 @@ export function renderOrganization({kind,loadDirectory}) {
  input.oninput=search;form.onsubmit=event=>{event.preventDefault();search();};
  clear.onclick=()=>{input.value='';search();input.focus();};more.onclick=()=>{shown+=40;renderGallery();};
  async function load(){
-  const turn=++generation;ready=false;root.setAttribute('aria-busy','true');retry.hidden=true;input.disabled=true;submit.disabled=true;
+  const turn=++generation;ready=false;root.setAttribute('aria-busy','true');retry.hidden=true;input.disabled=true;
   for(const [key,button] of buttons){button.disabled=true;values.get(key).textContent='—';}
   loadMessage.textContent='Carregando '+plural+'…';
   try{
    const data=await loadDirectory();if(turn!==generation)return;
    rows=organizationRows(data,kind);
    if(!data.readyTypes.includes(kind)){loadMessage.textContent='Os registros de '+plural+' ainda aguardam a primeira sincronização.';retry.hidden=false;return;}
-   ready=true;input.disabled=false;submit.disabled=false;
+   ready=true;input.disabled=false;
    const notes=[];
    if(rows.some(row=>!row.profileReady))notes.push('Os vínculos dos cards aguardam a atualização da sincronização.');
    if(rows.some(row=>row.relationsPending))notes.push('Alguns registros vinculados ainda aguardam sincronização.');
@@ -82,3 +82,4 @@ export function renderOrganization({kind,loadDirectory}) {
  }
  retry.onclick=load;void load();return root;
 }
+
