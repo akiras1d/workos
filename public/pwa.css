@@ -1,5 +1,6 @@
 /* Installation controls shared by browser and installed application. */
 .pwa-install-trigger{position:fixed;right:24px;bottom:22px;z-index:65;display:flex;align-items:center;gap:8px;border:1px solid var(--identity-border);border-radius:30px;background:var(--surface-panel,#fff);color:var(--identity-text);padding:11px 16px;font:650 11px 'DM Sans',sans-serif;box-shadow:0 5px 20px #17223b16;cursor:pointer}.pwa-install-trigger[hidden]{display:none}.pwa-install-trigger span{font-size:16px}
+.pwa-nav-toggle{display:none}
 #pwa-install-dialog{width:min(460px,calc(100vw - 32px));max-height:88svh;overflow:auto;border:1px solid var(--surface-line,#dce7f1);border-radius:15px;padding:28px;background:var(--surface-panel,#fff);color:inherit;box-shadow:0 28px 90px #14204745}
 #pwa-install-dialog::backdrop{background:#10182770;backdrop-filter:blur(5px)}
 #pwa-install-dialog h2{font-size:23px;letter-spacing:-.7px;margin-bottom:10px}#pwa-install-dialog p{font-size:12px;line-height:1.7;color:var(--muted)}
@@ -21,5 +22,29 @@ html[data-theme] #sidebar nav button[data-module-accent="gray"]:not(.active):hov
 .pwa-mode #sidebar :is(.nav-home,nav button:not([data-module-accent])):not(.active):hover{background:var(--surface-hover,hsl(var(--identity-hue) 16% 24%));color:var(--identity-pale)}.pwa-mode #sidebar :is(.nav-home,nav button):focus-visible{outline:3px solid var(--identity-border);outline-offset:1px}
 .pwa-mode .workspace{margin-left:0;width:100%}.pwa-mode #menu{display:none}.pwa-mode footer{padding-bottom:25px}.pwa-mode .pwa-install-trigger{bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 @media(max-width:750px){.pwa-mode #sidebar{transform:translateX(-50%);width:calc(100% - 24px);max-width:520px}.pwa-mode #sidebar :is(.nav-home,nav button){flex-basis:40px;min-width:40px;padding-inline:6px}.pwa-mode #sidebar :is(.nav-home,nav button).active{padding-inline:11px}.pwa-install-trigger{right:16px;padding:10px 13px}}
+@media(max-width:750px){
+ .pwa-mode .portal{padding-bottom:0}
+ .pwa-mode main{padding-top:78px}
+ .pwa-mode .pwa-nav-toggle{position:fixed;top:calc(74px + env(safe-area-inset-top,0px));right:16px;z-index:90;display:grid;place-items:center;width:48px;height:48px;padding:0;border:1px solid var(--identity-border);border-radius:14px;background:var(--surface-panel,#fff);color:var(--identity-text);box-shadow:0 6px 20px #10182730;transition:background-color .16s,border-color .16s,color .16s,box-shadow .16s,transform .16s}
+ .pwa-mode .pwa-nav-toggle:hover{background:var(--identity-soft);border-color:var(--identity-solid)}
+ .pwa-mode .pwa-nav-toggle[aria-expanded="true"]{background:var(--identity-solid);border-color:var(--identity-solid);color:var(--identity-on,#fff);box-shadow:0 4px 15px var(--identity-glow)}
+ .pwa-mode .pwa-nav-toggle:active{transform:scale(.96)}
+ .pwa-nav-toggle-icon{position:relative;display:block;width:22px;height:16px}
+ .pwa-nav-toggle-icon::before,.pwa-nav-toggle-icon::after{position:absolute;left:0;width:22px;height:2px;border-radius:2px;background:currentColor;content:"";transition:transform .18s ease,top .18s ease}
+ .pwa-nav-toggle-icon::before{top:3px}
+ .pwa-nav-toggle-icon::after{top:11px}
+ .pwa-nav-toggle[aria-expanded="true"] .pwa-nav-toggle-icon::before{top:7px;transform:rotate(45deg)}
+ .pwa-nav-toggle[aria-expanded="true"] .pwa-nav-toggle-icon::after{top:7px;transform:rotate(-45deg)}
+ .pwa-mode #sidebar{inset:calc(132px + env(safe-area-inset-top,0px)) 16px auto auto;left:auto;right:16px;bottom:auto;transform:translateY(-7px) scale(.98);transform-origin:top right;z-index:85;width:min(290px,calc(100vw - 32px));max-width:none;min-height:0;max-height:min(70dvh,460px);padding:10px;display:flex;flex-direction:column;align-items:stretch;gap:4px;overflow-x:hidden;overflow-y:auto;border-radius:16px;opacity:0;visibility:hidden;pointer-events:none;transition:transform .16s ease,opacity .16s ease,visibility .16s ease}
+ .pwa-mode #sidebar.pwa-nav-open{transform:translateY(0) scale(1);opacity:1;visibility:visible;pointer-events:auto}
+ .pwa-mode #sidebar nav{display:flex;flex-direction:column;gap:3px}
+ .pwa-mode #sidebar :is(.nav-home,nav button){flex:0 0 auto;width:100%;min-width:0;min-height:42px;margin:0;padding:9px 11px;justify-content:flex-start;gap:11px;border-radius:10px;font-size:12px;text-align:left;white-space:normal}
+ .pwa-mode #sidebar :is(.nav-home,nav button)>span:first-child{flex:0 0 22px;min-width:22px}
+ .pwa-mode #sidebar :is(.nav-home,nav button)>span:nth-child(2),.pwa-mode #sidebar .nav-count{display:block}
+ .pwa-mode #sidebar .nav-count{margin-left:auto}
+ .pwa-mode #sidebar :is(.nav-home,nav button).active{flex:0 0 auto;min-width:0;padding-inline:11px}
+ .pwa-mode #sidebar :is(.nav-home,nav button).active>span:nth-child(2){font-weight:650}
+ .pwa-mode #sidebar .nav-home{margin-bottom:0}
+}
 @media(max-width:360px){.pwa-mode #sidebar{gap:2px}.pwa-mode #sidebar :is(.nav-home,nav button){flex-basis:38px;min-width:38px;font-size:10px;gap:5px}}
 @media print{.pwa-mode #sidebar,.pwa-install-trigger,#pwa-install-dialog{display:none!important}.pwa-mode .portal{padding-bottom:0}}
