@@ -271,8 +271,12 @@ html[data-theme] :is(.module-search,.collaborators-search)>button:not([hidden]):
  border: 1px solid rgb(255 255 255 / .42);
  color: var(--identity-on, #fff);
 }
+.cards > .card:is([data-module-hover="yellow"], [data-module-hover="cream"]):hover,
+.cards > .card:is([data-module-hover="yellow"], [data-module-hover="cream"]):focus-visible {
+ --identity-on: #fff;
+}
 .cards > .card:is([data-module-hover="yellow"],[data-module-hover="cream"]):hover {
- --identity-on: #111b32;
+ --identity-on: #fff;
 }
 
 /* Liquid glass hover for the Documentation module's featured destination cards. */
