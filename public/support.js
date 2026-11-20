@@ -5,22 +5,27 @@ export const isAttendanceHub=node=>idKey(node?.notion_id??node?.id)===ATTENDANCE
 export const attendancePages=node=>[...(node?.children??[])].sort((a,b)=>(a.title??'').localeCompare(b.title??'','pt-BR',{sensitivity:'base'}));
 
 const descriptions={
- 'Atendimento novo para suporte':'Orientações para receber e iniciar um novo atendimento.',
- 'Casa Conectada':'Procedimento de atendimento para o serviço Casa Conectada.',
- 'Casa Protegida':'Procedimento de atendimento para o serviço Casa Protegida.',
- 'Link Loss':'Diagnóstico e encaminhamento para ocorrências de Link Loss.',
- 'Mudança de endereço':'Orientações para solicitações de mudança de endereço.',
- 'Mudança de ponto interno':'Orientações para alteração do ponto dentro do imóvel.',
- 'Ponto Adicional':'Procedimento para solicitações de ponto adicional.',
- 'Rádio com sinal ou ccq ruim':'Diagnóstico para sinal ou CCQ fora do padrão.',
- 'Rádio off-line cliente':'Verificações para clientes de rádio fora de operação.',
- 'Sem Conexão':'Diagnóstico inicial para clientes sem conexão.',
- 'Sinal Alto':'Verificações e encaminhamento para sinal óptico alto.',
- 'Troca de Plano':'Procedimento para solicitações de troca de plano.'
+ 'Atendimento novo para suporte':'Abertura e triagem de solicitações feitas presencialmente na loja.',
+ 'Casa Conectada':'Solicite um ponto adicional com roteador em comodato para ampliar a cobertura Wi-Fi.',
+ 'Casa Protegida':'Solicite instalação e configuração dos equipamentos de segurança residencial.',
+ 'Link Loss':'Investigue possível rompimento ou atenuação da fibra e registre o incidente.',
+ 'Mudança de endereço':'Registre a mudança do cliente mantendo a tecnologia atual e encaminhe a solicitação.',
+ 'Mudança de ponto interno':'Reúna informações de contato e técnicas para solicitar a mudança do ponto no imóvel.',
+ 'Ponto Adicional':'Solicite conexão cabeada de TV, câmera ou roteador em outro cômodo.',
+ 'Rádio com sinal ou ccq ruim':'Verifique potência e CCQ do rádio quando os níveis estiverem fora do padrão.',
+ 'Rádio off-line cliente':'Investigue a desconexão do cliente via rádio e confira o AP e os testes realizados.',
+ 'Sem Conexão':'Identifique a causa da desconexão com verificações no equipamento e na ONU.',
+ 'Sinal Alto':'Avalie sinal óptico fora do padrão e encaminhe a ordem ao setor técnico.',
+ 'Troca de Plano':'Reúna planos, valores, cobrança e vencimento para solicitar a alteração.'
+};
+const icons={
+ 'Atendimento novo para suporte':'🧰','Casa Conectada':'📶','Casa Protegida':'🛡️','Link Loss':'🧵',
+ 'Mudança de endereço':'📍','Mudança de ponto interno':'🏠','Ponto Adicional':'🔌',
+ 'Rádio com sinal ou ccq ruim':'📡','Rádio off-line cliente':'🛰️','Sem Conexão':'⚡','Sinal Alto':'📈','Troca de Plano':'🔄'
 };
 const E=(tag,text,cls)=>{const node=document.createElement(tag);if(text!=null)node.textContent=text;if(cls)node.className=cls;return node;};
 const cleanTitle=value=>(value??'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
-function card(page,onPage){const button=E('button',null,'attendance-card');button.type='button';const symbol=E('span','📋','attendance-card-icon'),copy=E('span',null,'attendance-card-copy'),title=cleanTitle(page.title)||'Atendimento';copy.append(E('strong',title),E('small',descriptions[title]??'Consulte as orientações deste atendimento.'));button.append(symbol,copy,E('span','Abrir atendimento →','attendance-card-action'));button.onclick=()=>onPage(page.id);return button;}
+function card(page,onPage){const button=E('button',null,'attendance-card');button.type='button';const title=cleanTitle(page.title)||'Atendimento',symbol=E('span',icons[title]??'📋','attendance-card-icon'),copy=E('span',null,'attendance-card-copy');copy.append(E('strong',title),E('small',descriptions[title]??'Consulte as orientações deste atendimento.'));button.append(symbol,copy,E('span','Consultar procedimento →','attendance-card-action'));button.onclick=()=>onPage(page.id);return button;}
 
 export function renderAttendanceHub(node,{onPage}){
  const root=E('section',null,'attendance-hub'),heading=E('div',null,'collaborators-heading'),title=E('div');title.append(E('span','SUPORTE','eyebrow'),E('h1','Atendimentos'));const original=safeUrl(node.notion_url);heading.append(title);if(original){const link=E('a','Fonte no Notion ↗','module-source');link.href=original;link.target='_blank';link.rel='noopener noreferrer';heading.append(link);}root.append(heading);
