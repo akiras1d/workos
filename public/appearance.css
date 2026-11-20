@@ -45,12 +45,12 @@ html[data-theme="dark"] .identity-panel{background:#111c2d;border-color:#30425b;
 @media print{.theme-control{display:none!important}}
 
 /* Cream uses dark ink on pale controls; backgrounds remain independent. */
-html[data-accent="cream"]{--identity-solid:#e2e3e6;--identity-hover:#c9cbd1;--identity-on:#111827;--identity-text:#454951;--identity-soft:#f1f2f4;--identity-border:#c6c9cf;--identity-pale:#e1e3e7;--identity-glow:#9297a033}
-html[data-theme="dark"][data-accent="cream"]{--identity-text:#e1e3e7;--identity-soft:#33363d;--identity-border:#686d77}
+html[data-accent="cream"]{--identity-solid:#e8e4d8;--identity-hover:#d6cebb;--identity-on:#111827;--identity-text:#514a3c;--identity-soft:#f4f1e9;--identity-border:#d3ccbb;--identity-pale:#e8e2d2;--identity-glow:#a89c7a33}
+html[data-theme="dark"][data-accent="cream"]{--identity-text:#e8e2d2;--identity-soft:#38362f;--identity-border:#716a59}
 html[data-accent="gray"]{--identity-solid:#535b68;--identity-hover:#444c58;--identity-on:#fff;--identity-text:#3e4651;--identity-soft:#f2f3f5;--identity-border:#cdd1d7;--identity-pale:#d0d3d9;--identity-glow:#535b6833}
 html[data-theme="dark"][data-accent="gray"]{--identity-text:#d0d3d9;--identity-soft:#30353e;--identity-border:#626b79}
 .theme-control [data-accent-choice="gray"] .identity-swatch{background:#535b68}
-.theme-control [data-accent-choice="cream"] .identity-swatch{background:#e2e3e6;box-shadow:inset 0 0 0 1px #a9adb5}
+.theme-control [data-accent-choice="cream"] .identity-swatch{background:#e8e4d8;box-shadow:inset 0 0 0 1px #aaa28e}
 html[data-theme="dark"] :is(.intro,.module-guide){background:#090f1b;border-color:#293a50}html[data-theme="dark"] :is(.intro-copy p,.module-guide p){color:#b9c5d4}
 
 /* Neutral surfaces allow each independent identity color to stand out. */
