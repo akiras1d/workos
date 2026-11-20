@@ -9,6 +9,7 @@
 html:not(.pwa-mode) #sidebar :is(.nav-home.active,nav button.active){background:var(--identity-solid);color:var(--identity-on);box-shadow:0 3px 12px var(--identity-glow)}
 html:not(.pwa-mode) #sidebar :is(.nav-home.active,nav button.active):hover{background:var(--identity-hover);color:var(--identity-on)}
 #sidebar nav button[data-module-accent]:not(.active):hover{background:hsl(var(--nav-module-hue) 72% 38%);color:hsl(var(--nav-module-hue) 90% 94%);box-shadow:0 4px 15px hsl(var(--nav-module-hue) 75% 50% / .28)}
+#sidebar nav button[data-module-accent="gray"]:not(.active):hover{background:hsl(215 10% 37%);color:#f4f6f8;box-shadow:0 4px 15px hsl(215 12% 60% / .24)}
 
 /* Installed PWA: compact floating navigation. */
 .pwa-mode .portal{padding-bottom:calc(94px + env(safe-area-inset-bottom,0px))}
