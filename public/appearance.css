@@ -259,3 +259,27 @@ html[data-theme] :is(.module-search,.collaborators-search)>button:not([hidden]):
 .cards > .card:is([data-module-hover="yellow"],[data-module-hover="cream"]):hover {
  --identity-on: #111b32;
 }
+
+/* Liquid glass hover for the Documentation module's featured destination cards. */
+html[data-module-color-override="false"] .module-destination[data-module-hover]:hover,
+html[data-module-color-override="false"] .module-destination[data-module-hover]:focus-visible {
+  --identity-solid: hsl(var(--module-hover-hue) 72% var(--module-hover-level));
+  --identity-glow: hsl(var(--module-hover-hue) 72% 50% / .2);
+  background: linear-gradient(145deg, rgb(255 255 255 / .24), rgb(255 255 255 / .06) 48%, transparent 78%),
+    color-mix(in srgb, var(--identity-solid) 26%, rgb(7 12 20 / .78));
+  border-color: color-mix(in srgb, var(--identity-solid) 54%, rgb(255 255 255 / .42));
+  color: var(--identity-on, #fff);
+  box-shadow: 0 12px 30px rgb(0 0 0 / .24), inset 0 1px rgb(255 255 255 / .44), inset 0 -1px rgb(255 255 255 / .10);
+  -webkit-backdrop-filter: blur(20px) saturate(175%);
+  backdrop-filter: blur(20px) saturate(175%);
+}
+html[data-module-color-override="false"] .module-destination[data-module-hover]:hover :is(h3, p, .destination-action),
+html[data-module-color-override="false"] .module-destination[data-module-hover]:focus-visible :is(h3, p, .destination-action) {
+  color: var(--identity-on, #fff);
+}
+html[data-module-color-override="false"] .module-destination[data-module-hover]:hover .destination-icon,
+html[data-module-color-override="false"] .module-destination[data-module-hover]:focus-visible .destination-icon {
+  background: color-mix(in srgb, var(--identity-solid) 32%, rgb(255 255 255 / .18));
+  border-color: rgb(255 255 255 / .42);
+  color: var(--identity-on, #fff);
+}
