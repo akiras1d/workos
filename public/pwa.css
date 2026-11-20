@@ -8,8 +8,8 @@
 /* Browser: original sidebar with a stronger identity-colored current page. */
 html:not(.pwa-mode) #sidebar :is(.nav-home.active,nav button.active){background:var(--identity-solid);color:var(--identity-on);box-shadow:0 3px 12px var(--identity-glow)}
 html:not(.pwa-mode) #sidebar :is(.nav-home.active,nav button.active):hover{background:var(--identity-hover);color:var(--identity-on)}
-#sidebar nav button[data-module-accent]:not(.active):hover{background:hsl(var(--nav-module-hue) 48% 34%);color:hsl(var(--nav-module-hue) 65% 92%);box-shadow:0 4px 12px hsl(var(--nav-module-hue) 48% 42% / .16)}
-#sidebar nav button[data-module-accent="gray"]:not(.active):hover{background:hsl(215 8% 33%);color:#f0f2f4;box-shadow:0 4px 12px hsl(215 8% 55% / .16)}
+html[data-theme] #sidebar nav button[data-module-accent]:not(.active):hover{background:hsl(var(--nav-module-hue) 48% 34%);color:hsl(var(--nav-module-hue) 65% 92%);box-shadow:0 4px 12px hsl(var(--nav-module-hue) 48% 42% / .16)}
+html[data-theme] #sidebar nav button[data-module-accent="gray"]:not(.active):hover{background:hsl(215 8% 33%);color:#f0f2f4;box-shadow:0 4px 12px hsl(215 8% 55% / .16)}
 
 /* Installed PWA: compact floating navigation. */
 .pwa-mode .portal{padding-bottom:calc(94px + env(safe-area-inset-bottom,0px))}
