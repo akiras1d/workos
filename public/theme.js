@@ -20,7 +20,8 @@
   const restore=document.getElementById('identity-restore');if(restore){restore.hidden=!changed;restore.setAttribute('aria-label',context?'Restaurar cor padrão de '+context.label:'Restaurar cor do módulo');restore.setAttribute('title',context?'Restaurar cor padrão de '+context.label:'Restaurar cor do módulo')}
   const status=document.getElementById('identity-status');if(status)status.textContent='Cor '+palette.name+' selecionada'+(context?' em '+context.label:'');
  };
- const currentAccent=()=>context?(overrides[context.id]??context.color):accent;
+ const moduleAccent=module=>overrides[module.id]??module.color;
+ const currentAccent=()=>context?moduleAccent(context):accent;
  const chooseAccent=value=>{
   if(!valid(value))return;
   if(context){if(value===context.color)delete overrides[context.id];else overrides[context.id]=value;saveOverrides()}
@@ -28,7 +29,17 @@
   applyAccent(currentAccent());
  };
  const restoreAccent=()=>{if(context){delete overrides[context.id];saveOverrides();applyAccent(context.color)}};
- window.WorkOSAppearance={setContext(value){context=value&&typeof value.id==='string'&&valid(value.color)?{id:value.id,color:value.color,label:String(value.label||'Módulo')}:null;applyAccent(currentAccent())}};
+ window.WorkOSAppearance={
+  setModuleHover(element,module){
+   if(!module)return;
+   const value=moduleAccent(module);
+   if(!valid(value))return;
+   const {hue,lightness}=palettes[value];
+   element.dataset.moduleHover=value;
+   element.style.setProperty('--module-hover-hue',String(hue));
+   element.style.setProperty('--module-hover-level',lightness+'%');
+  },
+  setContext(value){context=value&&typeof value.id==='string'&&valid(value.color)?{id:value.id,color:value.color,label:String(value.label||'Módulo')}:null;applyAccent(currentAccent())}};
  apply(selected);applyAccent(currentAccent());
  document.addEventListener('DOMContentLoaded',()=>{
   const group=document.createElement('div');group.className='theme-control';group.setAttribute('role','group');group.setAttribute('aria-label','Aparência da interface');
