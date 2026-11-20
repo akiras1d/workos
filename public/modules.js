@@ -1,3 +1,4 @@
+import {attachPeopleSearch} from './people-search.js';
 import {renderPeopleMetrics} from './people-metrics.js';
 import {renderOperationsMetrics} from './operations-metrics.js';
 import {renderCommercialMetrics} from './commercial-metrics.js';
@@ -78,17 +79,13 @@ export function renderModule(node,{tree,page,onPage,formatDate,loadDirectory}){
  else if(def.name==='Financeiro')root.append(renderFinanceMetrics(loadDirectory));
  else if(def.name==='Documentação')root.append(renderDocumentationMetrics(loadDirectory));
  else{const metrics=E('div',null,'module-overview'),stat=E('div');stat.append(E('strong',String(node.children.length)),E('span','Acessos principais'));metrics.append(stat);const last=E('div',null,'module-updated');last.append(E('span','Última cópia disponível'),E('strong',formatDate(node.synced_at)));metrics.append(last);root.append(metrics);}
- const normal=E('div',null,'module-body');
+ const search=E('div',null,'module-search'),input=E('input');input.type='search';input.placeholder='Buscar uma página em '+(node.title||def.name)+'…';input.setAttribute('aria-label','Buscar páginas neste módulo');search.append(icon('search'),input);const result=E('section',null,'module-search-results');result.hidden=true;result.setAttribute('aria-label','Resultados da busca');const normal=E('div',null,'module-body');root.append(search,result,normal);
  const content=E('section',null,'module-primary');content.append(sectionTitle(def.section,'Escolha por onde começar'));const grid=E('div',null,'module-destinations'+(node.children.length===1?' single-destination':''));for(const child of node.children)grid.append(destination(child,onPage,node.children.length===1));if(!node.children.length)grid.append(E('div','Nenhum acesso principal foi publicado neste módulo.','empty'));content.append(grid);normal.append(content);
  const rail=E('div',null,'module-rail');normal.append(rail);
  if(def.guide){const docs=tree.nodes.find(n=>moduleDefinition(n)?.name==='Documentação');const guide=docs?.children.find(n=>n.title===def.guide);if(guide){const box=E('section',null,'module-guide');box.append(E('span','MATERIAL DE APOIO','eyebrow'),E('h2','Consulte os procedimentos'),E('p','Abra as orientações de '+guide.title+' na biblioteca de documentação.'));const button=E('button','Explorar documentação');button.append(icon('arrow'));button.onclick=()=>onPage(guide.id);box.append(button);rail.append(box);}}
  const resources=moduleResources(page.blocks);if(def.name!=='Infraestrutura'&&resources.length){const box=E('section',null,'module-resources');box.append(sectionTitle('Referências do módulo'));for(const r of resources){const row=E(r.url?'a':'p',r.label,'module-reference');if(r.url){row.href=r.url;row.target='_blank';row.rel='noopener noreferrer';row.append(icon('arrow'));}box.append(row);}rail.append(box);}
  if(!rail.children.length)normal.classList.add('without-rail');
- root.append(normal);
- if(def.name==='Documentação'){
-  const search=E('div',null,'module-search'),input=E('input');input.type='search';input.placeholder='Buscar uma página em '+(node.title||def.name)+'…';input.setAttribute('aria-label','Buscar páginas neste módulo');search.append(icon('search'),input);const result=E('section',null,'module-search-results');result.hidden=true;result.setAttribute('aria-label','Resultados da busca');root.insertBefore(search,normal);root.insertBefore(result,normal);
-  input.oninput=()=>{const q=fold(input.value.trim());normal.hidden=!!q;result.hidden=!q;result.replaceChildren();if(!q)return;const matches=all.filter(n=>fold(n.title).includes(q));result.append(sectionTitle('Resultado da busca',matches.length+(matches.length===1?' página':' páginas')));for(const n of matches){const b=E('button',null,'module-search-item'),text=E('div');text.append(E('strong',n.title||'Página sem título'),E('small',ancestors(n).slice(1,-1).map(p=>p.title).join(' / ')||'Acesso do módulo'));b.append(text,icon('arrow'));b.onclick=()=>onPage(n.id);result.append(b);}if(!matches.length)result.append(E('p','Nenhuma página encontrada neste módulo. Experimente outro termo.','empty'));};
- }
+ input.oninput=()=>{const q=fold(input.value.trim());normal.hidden=!!q;result.hidden=!q;result.replaceChildren();if(!q)return;const matches=all.filter(n=>fold(n.title).includes(q));result.append(sectionTitle('Resultado da busca',matches.length+(matches.length===1?' página':' páginas')));for(const n of matches){const b=E('button',null,'module-search-item'),text=E('div');text.append(E('strong',n.title||'Página sem título'),E('small',ancestors(n).slice(1,-1).map(p=>p.title).join(' / ')||'Acesso do módulo'));b.append(text,icon('arrow'));b.onclick=()=>onPage(n.id);result.append(b);}if(!matches.length)result.append(E('p','Nenhuma página encontrada neste módulo. Experimente outro termo.','empty'));};
+ if(def.name==='Pessoas'&&loadDirectory)attachPeopleSearch({search,input,result,normal,pageSearch:input.oninput,loadDirectory});
  return root;
 }
-
