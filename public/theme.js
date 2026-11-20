@@ -1,6 +1,6 @@
 (()=>{
  const key='workos-theme',accentKey='workos-interface-accent',overridesKey='workos-module-accents';
- const palettes={red:{name:'Vermelho',hue:0,lightness:44},blue:{name:'Azul',hue:235,lightness:55},green:{name:'Verde',hue:145,lightness:28},yellow:{name:'Amarelo',hue:45,lightness:48},purple:{name:'Roxo',hue:270,lightness:45},orange:{name:'Laranja',hue:25,lightness:39},pink:{name:'Rosa',hue:330,lightness:43},cream:{name:'Creme',hue:220,lightness:92},brown:{name:'Marrom',hue:28,lightness:32},gray:{name:'Cinza',hue:220,lightness:35}};
+ const palettes={red:{name:'Vermelho',hue:0,lightness:44},blue:{name:'Azul',hue:235,lightness:55},green:{name:'Verde',hue:145,lightness:28},yellow:{name:'Amarelo',hue:45,lightness:48},purple:{name:'Roxo',hue:270,lightness:45},orange:{name:'Laranja',hue:25,lightness:39},pink:{name:'Rosa',hue:330,lightness:43},cream:{name:'Creme',hue:42,lightness:90},brown:{name:'Marrom',hue:28,lightness:32},gray:{name:'Cinza',hue:220,lightness:35}};
  let accent='blue',context=null,overrides=Object.create(null);
  const valid=value=>typeof value==='string'&&Object.hasOwn(palettes,value);
  try{const saved=JSON.parse(localStorage.getItem(overridesKey)||'{}');if(saved&&typeof saved==='object'&&!Array.isArray(saved))for(const [id,value]of Object.entries(saved))if(valid(value))overrides[id]=value}catch{}
