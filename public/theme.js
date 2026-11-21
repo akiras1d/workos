@@ -12,7 +12,7 @@
  const applyAccent=value=>{
   if(!Object.hasOwn(palettes,value))return;
   const palette=palettes[value],root=document.documentElement;
-  root.dataset.accent=value;root.style.setProperty('--identity-hue',String(palette.hue));root.style.setProperty('--identity-saturation',palette.saturation+'%');root.style.setProperty('--identity-level',palette.lightness+'%');root.style.setProperty('--identity-hover-level',(palette.lightness-5)+'%');root.style.setProperty('--identity-on',palette.ink);
+  root.dataset.accent=value;root.style.setProperty('--identity-hue',String(palette.hue));root.style.setProperty('--identity-saturation',palette.saturation+'%');root.style.setProperty('--identity-surface-saturation',Math.min(30,Math.round(palette.saturation*.3))+'%');root.style.setProperty('--identity-level',palette.lightness+'%');root.style.setProperty('--identity-hover-level',(palette.lightness-5)+'%');root.style.setProperty('--identity-on',palette.ink);
   document.querySelectorAll('[data-accent-choice]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.accentChoice===value)));
   const toggle=document.getElementById('identity-toggle');if(toggle)toggle.setAttribute('aria-label','Cor da identidade visual: '+palette.name+'. Escolher outra cor');
   const changed=!!context&&value!==accent;
