@@ -18,7 +18,7 @@ html[data-theme="dark"] :is(.people-metric>small,.people-metrics-note){color:#b2
 .theme-control>#identity-restore span{font-size:20px}
 html[data-module-color-override="true"] .header-actions{margin-right:270px}
 @media(max-width:750px){html[data-module-color-override="true"] .header-actions{margin-right:201px}}
-:root{--identity-hue:235;--identity-saturation:72%;--identity-level:55%;--identity-hover-level:50%;--identity-on:#fff;--identity-solid:hsl(var(--identity-hue) var(--identity-saturation) var(--identity-level));--identity-hover:hsl(var(--identity-hue) var(--identity-saturation) var(--identity-hover-level));--identity-text:hsl(var(--identity-hue) var(--identity-saturation) 25%);--identity-soft:hsl(var(--identity-hue) var(--identity-saturation) 96%);--identity-border:hsl(var(--identity-hue) var(--identity-saturation) 85%);--identity-pale:hsl(var(--identity-hue) var(--identity-saturation) 79%);--identity-glow:hsl(var(--identity-hue) var(--identity-saturation) 50% / .2)}
+:root{--identity-hue:0;--identity-saturation:0%;--identity-surface-saturation:0%;--identity-level:10%;--identity-hover-level:17%;--identity-on:#fff;--identity-solid:hsl(var(--identity-hue) var(--identity-saturation) var(--identity-level));--identity-hover:hsl(var(--identity-hue) var(--identity-saturation) var(--identity-hover-level));--identity-text:hsl(var(--identity-hue) var(--identity-saturation) 25%);--identity-soft:hsl(var(--identity-hue) var(--identity-saturation) 96%);--identity-border:hsl(var(--identity-hue) var(--identity-saturation) 85%);--identity-pale:hsl(var(--identity-hue) var(--identity-saturation) 79%);--identity-glow:hsl(var(--identity-hue) var(--identity-saturation) 50% / .2)}
 html[data-theme="dark"][data-accent]{--identity-text:hsl(var(--identity-hue) var(--identity-saturation) 79%);--identity-soft:hsl(var(--identity-hue) var(--identity-surface-saturation) 23%);--identity-border:hsl(var(--identity-hue) var(--identity-surface-saturation) 38%)}
 .theme-control{position:fixed;top:22px;right:28px;display:flex;padding:4px;gap:3px;background:#fff;border:1px solid #e4e9f2;border-radius:11px;box-shadow:0 3px 12px #101c3210;z-index:60;font-family:'DM Sans',system-ui,sans-serif}
 .theme-control button{border:0;border-radius:7px;background:transparent;color:#64748b;padding:8px 11px;font:650 10px 'DM Sans',system-ui,sans-serif;display:flex;align-items:center;gap:6px;cursor:pointer}.theme-control button span{font-size:14px;line-height:1}.theme-control>button[aria-pressed="true"]{background:var(--identity-soft);color:var(--identity-text)}.theme-control button:hover{background:var(--identity-soft)}
@@ -79,9 +79,9 @@ html[data-theme="light"] #sidebar :is(.nav-home,nav button){transition:backgroun
 
 /* Surface tint follows both the selected hue and its palette saturation. */
 html[data-theme="light"]{
- --surface-canvas:hsl(var(--identity-hue) var(--identity-surface-saturation) 95%);
+ --surface-canvas:#fff;
  --surface-sidebar:hsl(var(--identity-hue) var(--identity-surface-saturation) 15%);
- --surface-header:hsl(var(--identity-hue) var(--identity-surface-saturation) 98%);
+ --surface-header:#fff;
  --surface-line:hsl(var(--identity-hue) var(--identity-surface-saturation) 86%);
  --surface-sidebar-line:hsl(var(--identity-hue) var(--identity-surface-saturation) 28%);
  --line:var(--surface-line);
@@ -107,7 +107,7 @@ html[data-theme="light"] #sidebar :is(.nav-home:not(.active),nav button:not(.act
 
 /* Dark surfaces follow the selected hue and palette saturation. */
 html[data-theme="dark"]{
- --surface-canvas:hsl(var(--identity-hue) var(--identity-surface-saturation) 6.5%);
+ --surface-canvas:#000;
  --surface-sidebar:hsl(var(--identity-hue) var(--identity-surface-saturation) 10%);
  --surface-header:hsl(var(--identity-hue) var(--identity-surface-saturation) 9%);
  --surface-panel:hsl(var(--identity-hue) var(--identity-surface-saturation) 12%);
@@ -299,3 +299,24 @@ html .module-destination[data-module-hover]:focus-visible .destination-icon {
   color: var(--identity-on, #fff);
 }
 html .module-destination[data-module-hover="cream"] { --module-hover-saturation: 8%; }
+
+/* Neutral themes use pure canvas colors and charcoal surfaces in dark mode. */
+html[data-theme="light"] .header-actions{margin-right:172px}
+html[data-theme="dark"] .header-actions{margin-right:172px}
+html[data-theme="dark"]{
+ --surface-header:#101010;
+ --surface-panel:#181818;
+ --surface-sidebar:#101010;
+ --surface-hover:#222;
+ --surface-line:#333;
+ --identity-soft:#202020;
+ --identity-border:#555;
+ --identity-text:#e5e5e5;
+}
+html[data-theme="dark"][data-accent="neutral"]{
+ --identity-soft:#202020;
+ --identity-border:#555;
+ --identity-text:#e5e5e5;
+}
+html[data-theme="dark"] :is(.intro,.module-guide,.attendance-intro,.documentation-intro){background:var(--surface-panel);border-color:var(--surface-line)}
+@media(max-width:750px){html[data-theme] .header-actions{margin-right:126px}}
