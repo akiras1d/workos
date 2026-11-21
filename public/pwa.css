@@ -86,3 +86,17 @@ html[data-theme] #sidebar nav button[data-module-accent="gray"]:not(.active):hov
   backdrop-filter: blur(18px) saturate(175%);
   box-shadow: 0 6px 18px rgb(0 0 0 / .24), inset 0 1px rgb(255 255 255 / .42), inset 0 -1px rgb(255 255 255 / .10);
 }
+
+html[data-theme="dark"] #sidebar nav button[data-module-accent="yellow"]:not(.active):hover{
+ background:var(--surface-hover);
+ color:var(--identity-text);
+ box-shadow:none;
+}
+html[data-theme="dark"] #sidebar nav button[data-module-accent="yellow"].active{
+ --nav-module-hue:0;
+ --nav-active-accent:#292929;
+ background:linear-gradient(145deg,#ffffff24,transparent 75%),#222;
+ color:#fff;
+ border-color:#555;
+ box-shadow:inset 0 1px #ffffff30;
+}
