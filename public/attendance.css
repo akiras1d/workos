@@ -501,3 +501,25 @@ html[data-theme="dark"] .useful-tips-page > .page-heading {
 .useful-tips-page > .article-layout {
   align-items: start;
 }
+
+.useful-tips-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.useful-tips-controls input {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+.useful-tips-controls select {
+  max-width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--identity-border);
+  border-radius: 8px;
+  background: var(--identity-soft);
+  color: var(--identity-text);
+  font: inherit;
+}

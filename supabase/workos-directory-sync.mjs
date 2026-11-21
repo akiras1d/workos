@@ -11,16 +11,17 @@ const TYPES=Object.freeze({
  tarefa:{source:'3b5bc668-4d85-80ed-be3b-000b0c19cac7',title:'Título'},
  plano:{source:'3c0bc668-4d85-805b-bb54-000b50cc6124',title:'Nome'},
  carteira:{source:'3c0bc668-4d85-80ac-b5c7-000b5f0aaaf8',title:'Carteira'},
- documento:{source:'3b5bc668-4d85-808e-9134-000b20674c64',title:'Título',filter:{property:'Acesso',select:{equals:'Público interno'}}}
+ documento:{source:'3b5bc668-4d85-808e-9134-000b20674c64',title:'Título',filter:{property:'Acesso',select:{equals:'Público interno'}}},
+ dica:{source:'3d9bc668-4d85-80c0-a17d-000b8b337aa9',title:'Dica',filter:{property:'Status',status:{equals:'Publicado'}}}
 });
 export function normalizeRecord(page,type){
  const conf=TYPES[type];if(!conf)throw Error('Unknown directory type');
  if(page.archived||page.in_trash)throw Error('Archived page returned; batch not published');
  const p=page.properties??{};if(p[conf.title]?.type!=='title')throw Error('Title property not found: '+conf.title);
  // Import only the approved card fields. Residence is a city, birthday omits birth year.
- const profile=type==='colaborador'?collaboratorProfile(p):type==='equipamento'?equipmentProfile(p):type==='pop'?popProfile(p):type==='ocorrencia'||type==='tarefa'?operationProfile(p,type):type==='plano'?planProfile(p):type==='carteira'?walletProfile(p):type==='documento'?documentProfile(p):organizationProfile(p,type);
+ const profile=type==='dica'?{tags:(p.Tags?.multi_select??[]).map(tag=>tag.name),featured:p.Destaques?.checkbox===true}:type==='colaborador'?collaboratorProfile(p):type==='equipamento'?equipmentProfile(p):type==='pop'?popProfile(p):type==='ocorrencia'||type==='tarefa'?operationProfile(p,type):type==='plano'?planProfile(p):type==='carteira'?walletProfile(p):type==='documento'?documentProfile(p):organizationProfile(p,type);
  return {notion_id:page.id,name:text(p[conf.title].title),
-  subtitle:type==='colaborador'?(p.Cargo?.multi_select??[]).map(x=>x.name).join(' · '):type==='departamento'||type==='tarefa'?text(p['Descrição']?.rich_text):type==='ocorrencia'?p.Tipo?.select?.name??'':'',
+  subtitle:type==='colaborador'?(p.Cargo?.multi_select??[]).map(x=>x.name).join(' · '):type==='departamento'||type==='tarefa'||type==='dica'?text(p['Descrição']?.rich_text):type==='ocorrencia'?p.Tipo?.select?.name??'':'',
   code:text(p['Código']?.rich_text)||null,status:p.Status?.status?.name??null,
   notion_url:page.url,notion_edited_at:page.last_edited_time,profile};
 }
@@ -112,7 +113,7 @@ export async function directoryHandler(req,env,fetcher=fetch){
  if(!env.WORKOS_SYNC_TOKEN)return Response.json({error:'WORKOS_SYNC_TOKEN não configurado'},{status:503});
  if(req.headers.get('x-workos-key')!==env.WORKOS_SYNC_TOKEN)return Response.json({error:'Falha na autenticação'},{status:401});
  let body;try{body=await req.json();}catch{return Response.json({error:'Envie um JSON com o tipo de diretório.'},{status:400});}
- if(!body||!Object.hasOwn(TYPES,body.type))return Response.json({error:'Tipo inválido. Use colaborador, setor, departamento, equipamento, pop, ocorrencia, tarefa, plano, carteira ou documento.'},{status:400});
+ if(!body||!Object.hasOwn(TYPES,body.type))return Response.json({error:'Tipo inválido. Use colaborador, setor, departamento, equipamento, pop, ocorrencia, tarefa, plano, carteira, documento ou dica.'},{status:400});
  try{return Response.json(await syncDirectory(body.type,env,fetcher));}catch(error){console.error('Directory sync:',error instanceof Error?error.message:'Unknown error');return Response.json({status:'failed',error:error instanceof Error?error.message:'Unknown error',previous_data_preserved:true},{status:502});}
 }
 if(typeof Deno!=='undefined')Deno.serve(req=>directoryHandler(req,{
