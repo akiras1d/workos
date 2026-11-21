@@ -3,22 +3,29 @@
   margin: 0 auto;
 }
 
-.attendance-procedure-header {
+.attendance-procedure-page > .attendance-procedure-header {
   height: auto;
   min-height: 0;
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 28px;
-  padding: 0 0 24px;
-  margin: 0 0 10px;
-  background: transparent;
-  border: 0;
+  padding: clamp(18px, 3vw, 34px);
+  margin: 0 0 24px;
+  background: linear-gradient(120deg, var(--identity-soft), transparent);
+  border: 1px solid var(--identity-border);
+  border-radius: 12px;
+}
+
+html[data-theme="dark"] .attendance-procedure-page > .attendance-procedure-header {
+  background: linear-gradient(120deg, var(--identity-soft), var(--surface-panel));
+  border-color: var(--identity-border);
 }
 
 .attendance-procedure-heading {
   min-width: 0;
   max-width: 780px;
+  overflow-wrap: anywhere;
 }
 
 .attendance-procedure-heading > .eyebrow {
@@ -74,7 +81,7 @@
 
 .attendance-procedure-updated {
   display: block;
-  margin: 0 0 28px;
+  margin: 14px 0 0;
   color: var(--muted, #64748b);
   font-size: 11px;
 }
@@ -353,10 +360,10 @@
     min-width: 0;
   }
 
-  .attendance-procedure-header {
+  .attendance-procedure-page > .attendance-procedure-header {
     flex-direction: column;
     gap: 18px;
-    padding-bottom: 18px;
+    padding: 18px;
   }
 
   .attendance-procedure-actions {
