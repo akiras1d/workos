@@ -479,3 +479,25 @@ html[data-theme="dark"] .attendance-procedure-page > .attendance-procedure-heade
   }
 }
 
+
+/* Use the Support identity for the curated tips page. */
+.useful-tips-page > .page-heading {
+  align-items: flex-start;
+  padding: clamp(18px, 3vw, 34px);
+  background: linear-gradient(120deg, var(--identity-soft), transparent);
+  border: 1px solid var(--identity-border);
+  border-radius: 12px;
+  margin-bottom: 14px;
+}
+
+html[data-theme="dark"] .useful-tips-page > .page-heading {
+  background: linear-gradient(120deg, var(--identity-soft), var(--surface-panel));
+}
+
+.useful-tips-page > .page-heading .eyebrow {
+  color: var(--identity-text);
+}
+
+.useful-tips-page > .article-layout {
+  align-items: start;
+}
