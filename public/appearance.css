@@ -330,3 +330,15 @@ html[data-theme="dark"] :is(.header-label,.quiet,.breadcrumbs,.page-heading p,.d
 html[data-theme="dark"][data-accent="neutral"] :is(.search-box,.module-search,.collaborators-search){
  border-color:var(--surface-line);
 }
+
+/* Keep yellow module surfaces charcoal in the dark theme. */
+html[data-theme="dark"] :is(.card,.module-destination)[data-module-hover="yellow"]{
+ --module-hover-saturation:0%;
+ --module-hover-level:18%;
+}
+html[data-theme="dark"] .documentation-sector-card[data-accent="yellow"]{
+ --identity-solid:#292929;
+ --identity-soft:#202020;
+ --identity-border:#555;
+ --identity-text:#e5e5e5;
+}
