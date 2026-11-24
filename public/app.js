@@ -32,7 +32,7 @@ async function syncFromNotion(button){
  let syncKey=window.prompt('Digite a senha de sincronização do WorkOS. Ela será usada apenas nesta execução e não ficará salva.');
  if(syncKey===null)return;
  if(!syncKey.trim()){window.alert('Informe a senha de sincronização.');return;}
- button.disabled=true;button.dataset.syncing='true';window.WorkOSAppearance?.setSyncStatus('Iniciando sincronização com o Notion.');
+ button.disabled=true;button.dataset.syncing='true';button.title='Sincronizando com o Notion…';button.setAttribute('aria-label','Sincronizando com o Notion');window.WorkOSAppearance?.setSyncStatus('Iniciando sincronização com o Notion.');
  try{
   for(let attempt=0;attempt<1000;attempt++){
    const state=await request('/functions/v1/workos-sync',{method:'POST',body:'{}',headers:{'x-workos-key':syncKey}},true,110000);
