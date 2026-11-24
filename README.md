@@ -8,7 +8,7 @@ Hospedagem de destino: Cloudflare Pages. A criação e a primeira publicação n
 
 ## Estrutura
 
-- `public/`: site estático, login, módulos, busca e temas claro/azul escuro.
+- `public/`: site estático, login, módulos, busca, temas e controle flutuante de sincronização.
 - `supabase/`: migrações SQL, permissões e sincronização do diretório de Pessoas.
 - `sync/src/edge-batches.mjs`: sincronizador de Navegação em lotes, usado pela Edge Function workos-sync.
 - `sync/`: alternativa de sincronização em Node e testes do importador.
@@ -26,7 +26,7 @@ Crie um projeto Pages com integração GitHub e selecione `akiras1d/workos`.
 | Build output directory | `public` |
 | Root directory | Raiz do repositório |
 
-O painel é estático. Não adicione NOTION_TOKEN, WORKOS_SYNC_TOKEN ou service_role à Cloudflare: a sincronização e os secrets permanecem no Supabase. O login atual usa e-mail/senha diretamente no Supabase, sem callback de hospedagem. Ao adicionar futuramente links de confirmação, recuperação de senha ou OAuth, configure os URLs de redirecionamento no Supabase para o domínio novo.
+O painel é estático. Não configure NOTION_TOKEN, WORKOS_SYNC_TOKEN ou service_role na Cloudflare: esses secrets permanecem no Supabase. O botão flutuante pede a senha de sincronização no momento da ação, envia-a somente no cabeçalho da chamada HTTPS à Edge Function e não a persiste no navegador. O login atual usa e-mail/senha diretamente no Supabase, sem callback de hospedagem. Ao adicionar futuramente links de confirmação, recuperação de senha ou OAuth, configure os URLs de redirecionamento no Supabase para o domínio novo.
 
 Após publicar, valide login, áreas, páginas, temas e filtro. Mudanças na main serão publicadas pela integração Git. Não exclua o projeto anterior antes de verificar o novo endereço. O domínio netlify.app não pode ser levado à Cloudflare; use o domínio pages.dev fornecido ou um domínio próprio.
 
@@ -44,7 +44,9 @@ Com Node.js 22 ou superior, execute `npm test`. Os testes não exigem dependênc
 
 Consulte `ATIVAR.md` para as permissões do portal, `ATIVAR_BUSCA_PESSOAS.md` para o diretório de pessoas e `sync/ATIVAR_LOTES.md` para o importador. O SQL de sincronização de páginas fica em `supabase/001_workos.sql` e `supabase/002_batches.sql`.
 
-Mantenha NOTION_TOKEN, WORKOS_SYNC_TOKEN e a chave service_role apenas no servidor. A chave publishable do projeto, usada pelo navegador, não concede leitura sem as políticas de acesso do Supabase. Nenhum segredo deve ser adicionado a este repositório.
+Depois do login, **Sincronizar com o Notion** inicia a Edge Function `workos-sync` e continua lote a lote até a publicação completa; em seguida, o portal recarrega a cópia do Supabase. A função deve estar atualizada com `sync/src/edge-batches.mjs` e manter **Verify JWT** habilitado.
+
+Mantenha NOTION_TOKEN, WORKOS_SYNC_TOKEN e a chave service_role fora do código versionado e dos bundles estáticos. NOTION_TOKEN e service_role são usados apenas no servidor; WORKOS_SYNC_TOKEN permanece configurado como secret da Edge Function e é solicitado ao operador para iniciar uma sincronização. A chave publishable do projeto, usada pelo navegador, não concede leitura sem as políticas de acesso do Supabase.
 
 ## Estado e limites
 

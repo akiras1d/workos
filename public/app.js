@@ -21,13 +21,43 @@ const BASE='https://mavwaulkfeppjwftiohj.supabase.co',KEY='sb_publishable_JIuXJS
 const $=s=>document.querySelector(s),E=(tag,text,cls)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n;};
 let session=null,tree=hierarchy([]),cache=new Map(),directoryCache=null,epoch=0;
 try{session=JSON.parse(sessionStorage.getItem('workos-session')||'null');}catch{}
+window.WorkOSAppearance?.setSyncAction?.(syncFromNotion);
 const saveSession=s=>{session=s;if(s)sessionStorage.setItem('workos-session',JSON.stringify(s));else sessionStorage.removeItem('workos-session');};
-async function request(path,options={},auth=true){
+async function request(path,options={},auth=true,timeout=20000){
  if(auth&&session&&session.expires_at*1000<Date.now()+30000){const next=await request('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:JSON.stringify({refresh_token:session.refresh_token})},false);saveSession({...next,expires_at:Math.floor(Date.now()/1000)+next.expires_in});}
- const r=await fetch(BASE+path,{...options,signal:AbortSignal.timeout(20000),headers:{apikey:KEY,'Content-Type':'application/json',...(auth&&session?{Authorization:'Bearer '+session.access_token}:{}),...options.headers}});
- const d=await r.json().catch(()=>null);if(!r.ok){if(r.status===401&&auth){signOut();throw Error('Sua sessão expirou. Entre novamente.');}if(r.status===400&&path.includes('/token'))throw Error('Confira seu e-mail e sua senha.');if(d?.code==='PGRST205'||d?.code==='42P01')throw Error('A busca de registros ainda não foi ativada.');if(r.status===403||d?.code==='42501')throw Error('Seu acesso ao conteúdo ainda precisa ser liberado pelo responsável.');throw Error('Não foi possível concluir a consulta. Tente novamente.');}return d;
+ const r=await fetch(BASE+path,{...options,signal:AbortSignal.timeout(timeout),headers:{apikey:KEY,'Content-Type':'application/json',...(auth&&session?{Authorization:'Bearer '+session.access_token}:{}),...options.headers}});
+ const d=await r.json().catch(()=>null);if(!r.ok){if(r.status===401&&auth&&!path.startsWith('/functions/v1/')){signOut();throw Error('Sua sessão expirou. Entre novamente.');}if(r.status===400&&path.includes('/token'))throw Error('Confira seu e-mail e sua senha.');if(d?.code==='PGRST205'||d?.code==='42P01')throw Error('A busca de registros ainda não foi ativada.');if(r.status===403||d?.code==='42501')throw Error('Seu acesso ao conteúdo ainda precisa ser liberado pelo responsável.');throw Error(d?.error||d?.message||'Não foi possível concluir a consulta. Tente novamente.');}return d;
 }
-function signOut(){epoch++;saveSession(null);cache.clear();directoryCache=null;tree=hierarchy([]);window.WorkOSAppearance?.setContext(null);$('#view').replaceChildren();$('#areas').replaceChildren();$('#portal').hidden=true;$('#login').hidden=false;$('#password').value='';}
+async function syncFromNotion(button){
+ let syncKey=window.prompt('Digite a senha de sincronização do WorkOS. Ela será usada apenas nesta execução e não ficará salva.');
+ if(syncKey===null)return;
+ if(!syncKey.trim()){window.alert('Informe a senha de sincronização.');return;}
+ button.disabled=true;button.dataset.syncing='true';window.WorkOSAppearance?.setSyncStatus('Iniciando sincronização com o Notion.');
+ try{
+  for(let attempt=0;attempt<1000;attempt++){
+   const state=await request('/functions/v1/workos-sync',{method:'POST',body:'{}',headers:{'x-workos-key':syncKey}},true,110000);
+   if(state?.status==='success'&&state.snapshot_published){
+    window.WorkOSAppearance?.setSyncStatus('Sincronização com o Notion concluída. Atualizando o WorkOS.');
+    button.title='Sincronização concluída';
+    directoryCache=null;cache.clear();
+    await load();
+    return;
+   }
+   if(state?.status!=='in_progress'||state.needs_next_call!==true)throw Error('A sincronização retornou um estado inesperado.');
+   const progress='Sincronizando Notion: '+state.pages_read+' de '+state.total_pages+' páginas.';
+   button.title=progress;button.setAttribute('aria-label',progress);window.WorkOSAppearance?.setSyncStatus(progress);
+  }
+  throw Error('A sincronização excedeu o limite de lotes desta execução. Você pode clicar novamente para continuar.');
+ }catch(error){
+  const message=error.message||'Não foi possível sincronizar com o Notion.';
+  button.title='Falha na sincronização. Clique para tentar novamente.';button.setAttribute('aria-label','Falha na sincronização com o Notion. Tentar novamente');
+  window.WorkOSAppearance?.setSyncStatus('Falha na sincronização com o Notion: '+message);window.alert(message);
+ }finally{
+  syncKey='';button.disabled=false;delete button.dataset.syncing;
+  if(button.title==='Sincronização concluída'){button.setAttribute('aria-label','Sincronização concluída com o Notion');setTimeout(()=>{button.title='Sincronizar com o Notion';button.setAttribute('aria-label','Sincronizar com o Notion')},3500);}
+ }
+}
+function signOut(){epoch++;saveSession(null);cache.clear();directoryCache=null;tree=hierarchy([]);window.WorkOSAppearance?.setSyncAvailable(false);window.WorkOSAppearance?.setContext(null);$('#view').replaceChildren();$('#areas').replaceChildren();$('#portal').hidden=true;$('#login').hidden=false;$('#password').value='';}
 $('#logout').onclick=()=>{const token=session?.access_token;signOut();if(token)fetch(BASE+'/auth/v1/logout',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+token}}).catch(()=>{});};
 $('#login-form').onsubmit=async e=>{e.preventDefault();const button=$('#enter');button.disabled=true;$('#login-message').textContent='Entrando…';try{const d=await request('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email:$('#email').value.trim(),password:$('#password').value})},false);saveSession({...d,expires_at:Math.floor(Date.now()/1000)+d.expires_in});$('#password').value='';$('#login-message').textContent='';await load();}catch(error){$('#login-message').textContent=error.message;}finally{button.disabled=false;}};
 const icons={Pessoas:'♧','Operações':'▦',Infraestrutura:'⌘',Comercial:'↗',Financeiro:'◷','Configurações':'⚙','Documentação':'▤'};
@@ -35,7 +65,7 @@ const moduleAccentHues={red:0,blue:235,green:145,yellow:45,purple:270,orange:25,
 const descriptions={Pessoas:'Equipes, departamentos e setores.','Operações':'Atendimentos e rotinas da operação.',Infraestrutura:'Equipamentos e estrutura da rede.',Comercial:'Planos e referências comerciais.',Financeiro:'Informações e rotinas financeiras.','Configurações':'Recursos, categorias e ferramentas.','Documentação':'Guias e procedimentos para o dia a dia.'};
 async function load(){const turn=++epoch;$('#login').hidden=true;$('#portal').hidden=false;$('#view').replaceChildren(E('p','Carregando seu espaço…','loading'));try{
  const verifiedUser=await request('/auth/v1/user');if(turn!==epoch)return;
- const memberships=await request('/rest/v1/workos_members?select=user_id&limit=1');if(!memberships?.length)throw Error('Sua conta ainda não está autorizada no WorkOS. Solicite a liberação ao responsável.');
+ const memberships=await request('/rest/v1/workos_members?select=user_id&limit=1');if(!memberships?.length)throw Error('Sua conta ainda não está autorizada no WorkOS. Solicite a liberação ao responsável.');window.WorkOSAppearance?.setSyncAvailable(true);
  const rows=[];for(let offset=0;;offset+=500){const chunk=await request('/rest/v1/workos_pages?source_id=eq.'+SOURCE+'&missing_from_source=eq.false&status=eq.Publicada&select=notion_id,title,notion_url,area,sort_order,color,parent_ids,synced_at,notion_edited_at&order=notion_id&offset='+offset+'&limit=500');rows.push(...chunk);if(chunk.length<500)break;}
  if(turn!==epoch)return;tree=hierarchy(visiblePages(rows,verifiedUser.email));cache.clear();directoryCache=null;const dates=rows.map(r=>r.synced_at).filter(Boolean).sort();$('#sync-time').textContent=dates.length?'Última cópia: '+formatDate(dates.at(-1)):'Nenhuma página publicada.';buildNav();route();
  }catch(error){if(turn!==epoch)return;$('#view').replaceChildren(E('div',error.message,'empty error-state'));}}

@@ -103,17 +103,28 @@ export async function runBatch(env, fetcher = fetch) {
 }
 
 export async function handler(req, env, fetcher = fetch) {
- if (req.method !== 'POST') return Response.json({error: 'Method not allowed'}, {status: 405});
+ const corsHeaders = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Headers': 'authorization, apikey, content-type, x-client-info, x-workos-key',
+  'Access-Control-Allow-Methods': 'POST, OPTIONS',
+  'Vary': 'Origin'
+ };
+ const json = (body, status = 200) => new Response(JSON.stringify(body), {
+  status,
+  headers: {...corsHeaders, 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store'}
+ });
+ if (req.method === 'OPTIONS') return new Response(null, {status: 204, headers: corsHeaders});
+ if (req.method !== 'POST') return json({error: 'Method not allowed'}, 405);
  const expected = env.WORKOS_SYNC_TOKEN;
- if (!expected) return Response.json({error: 'WORKOS_SYNC_TOKEN não configurado'}, {status: 503});
+ if (!expected) return json({error: 'WORKOS_SYNC_TOKEN não configurado'}, 503);
  if (req.headers.get('x-workos-key') !== expected) {
-  return Response.json({error: 'Senha de sincronização diferente da configurada'}, {status: 401});
+  return json({error: 'Senha de sincronização diferente da configurada'}, 401);
  }
- try { return Response.json(await runBatch(env, fetcher)); }
+ try { return json(await runBatch(env, fetcher)); }
  catch (error) {
   const message = error instanceof Error ? error.message : 'Unknown sync error';
   console.error('WorkOS sync:', message);
-  return Response.json({status: 'failed', error: message, previous_data_preserved: true}, {status: 502});
+  return json({status: 'failed', error: message, previous_data_preserved: true}, 502);
  }
 }
 

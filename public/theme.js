@@ -1,7 +1,7 @@
 (()=>{
  const key='workos-theme',accentKey='workos-interface-accent',overridesKey='workos-module-accents';
  const palettes={red:{name:'Vermelho',hue:0,lightness:44},blue:{name:'Azul',hue:235,lightness:55},green:{name:'Verde',hue:145,lightness:28},yellow:{name:'Amarelo',hue:45,lightness:48},purple:{name:'Roxo',hue:270,lightness:45},orange:{name:'Laranja',hue:25,lightness:39},pink:{name:'Rosa',hue:330,lightness:43},cream:{name:'Creme',hue:42,lightness:90},brown:{name:'Marrom',hue:28,lightness:32},gray:{name:'Cinza',hue:220,lightness:35}};
- let accent='blue',context=null,overrides=Object.create(null);
+ let accent='blue',context=null,overrides=Object.create(null),syncButton=null,syncStatus=null,syncAction=()=>{},syncAvailable=false;
  const valid=value=>typeof value==='string'&&Object.hasOwn(palettes,value);
  try{const saved=JSON.parse(localStorage.getItem(overridesKey)||'{}');if(saved&&typeof saved==='object'&&!Array.isArray(saved))for(const [id,value]of Object.entries(saved))if(valid(value))overrides[id]=value}catch{}
  const saveOverrides=()=>{try{localStorage.setItem(overridesKey,JSON.stringify(overrides))}catch{}};
@@ -30,6 +30,9 @@
  };
  const restoreAccent=()=>{if(context){delete overrides[context.id];saveOverrides();applyAccent(context.color)}};
  window.WorkOSAppearance={
+  setSyncAction(action){syncAction=typeof action==='function'?action:()=>{}},
+  setSyncAvailable(value){syncAvailable=!!value;if(syncButton)syncButton.hidden=!syncAvailable},
+  setSyncStatus(value){if(syncStatus)syncStatus.textContent=String(value||'')},
   setModuleHover(element,module){
    if(!module)return;
    const value=moduleAccent(module);
@@ -42,9 +45,11 @@
   setContext(value){context=value&&typeof value.id==='string'&&valid(value.color)?{id:value.id,color:value.color,label:String(value.label||'Módulo')}:null;applyAccent(currentAccent())}};
  apply(selected);applyAccent(currentAccent());
  document.addEventListener('DOMContentLoaded',()=>{
+  syncButton=document.createElement('button');syncButton.type='button';syncButton.className='notion-sync-control';syncButton.id='notion-sync';syncButton.hidden=!syncAvailable;syncButton.setAttribute('aria-label','Sincronizar com o Notion');syncButton.title='Sincronizar com o Notion';syncButton.innerHTML='<span class="notion-sync-mark" aria-hidden="true">N</span><span class="notion-sync-arrows" aria-hidden="true">↻</span>';syncButton.addEventListener('click',()=>syncAction(syncButton));
+  syncStatus=document.createElement('span');syncStatus.id='notion-sync-status';syncStatus.className='appearance-sr';syncStatus.setAttribute('role','status');syncStatus.setAttribute('aria-live','polite');
   const group=document.createElement('div');group.className='theme-control';group.setAttribute('role','group');group.setAttribute('aria-label','Aparência da interface');
   group.innerHTML='<button type="button" id="identity-restore" hidden aria-label="Restaurar cor do módulo" title="Restaurar cor do módulo"><span aria-hidden="true">↶</span></button><button type="button" data-theme-choice="light" aria-label="Usar tema claro"><span aria-hidden="true">☀</span> Claro</button><button type="button" data-theme-choice="dark" aria-label="Usar tema escuro"><span aria-hidden="true">☾</span> Escuro</button><button type="button" id="identity-toggle" aria-expanded="false" aria-controls="identity-panel" title="Cor da identidade visual"><span class="identity-current" aria-hidden="true"></span><span class="identity-toggle-label">Cores</span></button><div id="identity-panel" class="identity-panel" hidden><h3>Cor da identidade visual</h3><p>Escolha a cor dos botões e destaques.</p><div class="identity-swatches" role="group" aria-label="Cores disponíveis">'+Object.entries(palettes).map(([id,palette])=>'<button type="button" data-accent-choice="'+id+'" aria-label="Usar identidade '+palette.name.toLowerCase()+'"><span class="identity-swatch" style="--swatch-hue:'+palette.hue+';--swatch-level:'+palette.lightness+'%" aria-hidden="true"></span><span class="palette-label">'+palette.name+'</span></button>').join('')+'</div></div><span id="identity-status" class="appearance-sr" aria-live="polite"></span>';
-  document.body.append(group);
+  document.body.append(syncButton,syncStatus,group);
   const panel=document.getElementById('identity-panel'),toggle=document.getElementById('identity-toggle');
   const close=()=>{panel.hidden=true;toggle.setAttribute('aria-expanded','false')};
   group.addEventListener('click',event=>{
