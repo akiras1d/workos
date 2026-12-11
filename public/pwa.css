@@ -6,11 +6,11 @@
 #pwa-install-dialog h2{font-size:23px;letter-spacing:-.7px;margin-bottom:10px}#pwa-install-dialog p{font-size:12px;line-height:1.7;color:var(--muted)}
 .pwa-instructions{margin:22px 0}.pwa-instructions h3{font-size:12px;margin:18px 0 6px}.pwa-instructions p{margin:0}#pwa-close{width:auto;min-width:110px;justify-content:center;margin-left:auto}
 
-/* Browser: original sidebar with a stronger identity-colored current page. */
-html:not(.pwa-mode) #sidebar :is(.nav-home.active,nav button.active){background:var(--identity-solid);color:var(--identity-on);box-shadow:0 3px 12px var(--identity-glow)}
-html:not(.pwa-mode) #sidebar :is(.nav-home.active,nav button.active):hover{background:var(--identity-hover);color:var(--identity-on)}
-html[data-theme]:not(.pwa-mode) #sidebar nav button[data-module-accent]:not(.active):hover{background:hsl(var(--nav-module-hue) 48% 34%);color:hsl(var(--nav-module-hue) 65% 92%);box-shadow:0 4px 12px hsl(var(--nav-module-hue) 48% 42% / .16)}
-html[data-theme] #sidebar nav button[data-module-accent="gray"]:not(.active):hover{background:hsl(215 8% 33%);color:#f0f2f4;box-shadow:0 4px 12px hsl(215 8% 55% / .16)}
+/* Browser mobile drawer retains its current-page treatment. */
+@media(max-width:750px){
+ html:not(.pwa-mode) #sidebar :is(.nav-home.active,nav button.active){background:var(--identity-solid);color:var(--identity-on);box-shadow:0 3px 12px var(--identity-glow)}
+ html:not(.pwa-mode) #sidebar :is(.nav-home.active,nav button.active):hover{background:var(--identity-hover);color:var(--identity-on)}
+}
 
 /* Installed PWA: one glass surface per theme, shared by the dock and mobile menu. */
 .pwa-mode .portal{padding-bottom:calc(94px + env(safe-area-inset-bottom,0px))}
