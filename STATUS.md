@@ -18,7 +18,7 @@ Os itens abaixo são **decisões de design para implementação futura**, não a
 - **Aplicação inicial:** subpágina **Infraestrutura → Equipamentos**; considerar outras subpáginas com filtros independentes ao implementar.
 - **Referência:** ![Estudo da barra de busca em neumorfismo](docs/visual-concepts/busca-neumorfismo.png)
 
-**Implementação web (2026-12-11):** Barras com `data-filter-search="true"` recebem superfície elevada e botão “Filtros” em todas as larguras do navegador. O dropdown e o estado selecionado seguem o relevo dos temas claro e escuro. A busca e os critérios independentes de Equipamentos continuam com o comportamento existente. O PWA conserva a aparência atual nesta etapa.
+**Implementação web (2026-12-11):** Barras com `data-filter-search="true"` usam a composição elevada do estudo em todas as larguras do navegador: lupa e campo dentro da cápsula, botão “Filtros” à direita e dropdown alinhado ao botão. Em Equipamentos, a categoria de filtro selecionada e os critérios ativos aparecem em cápsulas removíveis abaixo da barra. O CSS vítreo antigo dos filtros fica restrito ao PWA.
 
 ### Planejado: buscas principais sem filtros
 
