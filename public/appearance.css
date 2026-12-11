@@ -259,3 +259,7 @@ html[data-theme] :is(.module-search,.collaborators-search)>button:not([hidden]):
 .cards > .card:is([data-module-hover="yellow"],[data-module-hover="cream"]):hover {
  --identity-on: #111b32;
 }
+
+/* Center the filter glyph within the shared search control. */
+:is(.module-search,.collaborators-search) .search-filters>.filter-trigger{position:relative;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+:is(.module-search,.collaborators-search) .search-filters>.filter-trigger::before{position:static;margin:0;flex:none}
