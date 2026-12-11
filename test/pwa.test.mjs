@@ -32,6 +32,9 @@ test('small browser uses a neumorphic menu while standalone mode uses glass navi
  assert.match(css,/\.pwa-mode #menu\{display:none\}/);
  assert.match(html,/id="home"[^>]+aria-label="Visão geral"/);
  assert.match(html,/id="menu"[^>]+aria-label="Abrir navegação"/);
+ assert.match(html,/id="menu"[^>]+aria-expanded="false"><span class="pwa-nav-toggle-icon"/);
+ assert.match(css,/:is\(\.pwa-nav-toggle,#menu\)\[aria-expanded="true"\] \.pwa-nav-toggle-icon::before/);
+ assert.match(app,/setAttribute\('aria-label',open\?'Fechar navegação':'Abrir navegação'\)/);
  assert.match(app,/setAttribute\('aria-label',n\.title\)/);
  assert.match(app,/b\.title=n\.title/);
  assert.match(pwa,/display-mode: standalone/);

@@ -70,6 +70,8 @@ Os itens abaixo são **decisões de design para implementação futura**, não a
 
 **Experimento de navegação web em telas pequenas (2026-12-11):** O menu do navegador até 750 px usa botão e dropdown neumórficos, com itens elevados e destino ativo em baixo-relevo. Os temas claro e escuro acompanham a identidade visual. Em telas maiores, a barra web continua neumórfica; o menu móvel do PWA conserva o vidro.
 
+**Ícone do menu móvel (2026-12-11):** Nos menus do navegador e do PWA até 750 px, o botão alterna visualmente entre hambúrguer e “X” conforme `aria-expanded`. O rótulo acessível acompanha o estado; ao navegar, o botão volta ao estado fechado.
+
 **Atualização da implementação (2026-12-11):** `public/pwa.css` aplica vidro claro e vidro fumê ao menu superior em telas de até 750 px e ao dock inferior em telas maiores. O destaque do destino ativo continua ligado à identidade visual atual. `test/pwa.test.mjs` passou (3/3); a conferência programática em Chromium confirmou as superfícies e posições nos temas claro e escuro, em 390 px e 1280 px. A suíte completa manteve a falha já conhecida em `test/modules.test.mjs` (87 passaram, 1 falhou). Próximo passo: revisar visualmente com conteúdo autenticado e implementar os demais estudos em tarefas separadas.
 
 **Correção posterior (2026-12-11):** As capturas do PWA instalado mostraram o dock escuro também no tema claro. A causa foi a precedência das regras antigas de `#sidebar` para o navegador sobre a nova superfície vítrea. A navegação do PWA foi consolidada em `public/pwa.css`; as regras de tema da barra lateral web em `public/appearance.css` e `public/style.css` agora excluem `.pwa-mode`. O destaque ativo continua usando a cor da identidade visual. Conferir novamente no PWA instalado após o deploy.

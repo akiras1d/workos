@@ -39,8 +39,8 @@ html[data-theme="dark"].pwa-mode #sidebar :is(.nav-home,nav button):not(.active)
  .pwa-nav-toggle-icon::before,.pwa-nav-toggle-icon::after{position:absolute;left:0;width:22px;height:2px;border-radius:2px;background:currentColor;content:"";transition:transform .18s ease,top .18s ease}
  .pwa-nav-toggle-icon::before{top:3px}
  .pwa-nav-toggle-icon::after{top:11px}
- .pwa-nav-toggle[aria-expanded="true"] .pwa-nav-toggle-icon::before{top:7px;transform:rotate(45deg)}
- .pwa-nav-toggle[aria-expanded="true"] .pwa-nav-toggle-icon::after{top:7px;transform:rotate(-45deg)}
+ :is(.pwa-nav-toggle,#menu)[aria-expanded="true"] .pwa-nav-toggle-icon::before{top:7px;transform:rotate(45deg)}
+ :is(.pwa-nav-toggle,#menu)[aria-expanded="true"] .pwa-nav-toggle-icon::after{top:7px;transform:rotate(-45deg)}
  .pwa-mode #sidebar{inset:calc(132px + env(safe-area-inset-top,0px)) 16px auto auto;left:auto;right:16px;bottom:auto;transform:translateY(-7px) scale(.98);transform-origin:top right;z-index:85;width:min(290px,calc(100vw - 32px));max-width:none;min-height:0;max-height:min(70dvh,460px);padding:10px;flex-direction:column;align-items:stretch;gap:4px;overflow-x:hidden;overflow-y:auto;border-radius:16px;opacity:0;visibility:hidden;pointer-events:none;transition:transform .16s ease,opacity .16s ease,visibility .16s ease}
  .pwa-mode #sidebar.pwa-nav-open{transform:translateY(0) scale(1);opacity:1;visibility:visible;pointer-events:auto}
  .pwa-mode #sidebar nav{display:flex;flex-direction:column;gap:3px}
