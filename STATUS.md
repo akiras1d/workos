@@ -30,6 +30,8 @@ Os itens abaixo são **decisões de design para implementação futura**, não a
 - **Aplicação:** seletor de tema e identidade visual no cabeçalho das páginas.
 - **Referência:** ![Estudo do seletor de aparência vítreo](docs/visual-concepts/seletor-aparencia-vidro.png)
 
+**Ajuste de identidade visual (2026-12-11):** Na interface web, o seletor de temas e cores e o painel de cores adotam neumorfismo nos temas claro e escuro, em todas as larguras, acompanhando a navegação. No PWA em telas pequenas, permanece a versão vítrea do estudo.
+
 ### Planejado: ícones do site e do PWA
 
 - **Estilo:** modelo 4, **Módulos**, com marca `W` de três partes. Criar favicon claro e escuro; selecionar o favicon conforme o tema do ambiente web. Gerar o ícone do PWA apenas na versão escura, nos tamanhos exigidos pelo manifest, incluindo a versão maskable e o ícone Apple.
