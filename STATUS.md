@@ -68,7 +68,7 @@ Os itens abaixo são **decisões de design para implementação futura**, não a
 
 **Correção de precedência (2026-12-11):** As definições antigas de superfície, hover e item ativo da barra web foram removidas de `public/style.css` e `public/appearance.css`. A aparência neumórfica em telas maiores passa a ter uma única fonte em `public/appearance.css`; o menu móvel do navegador conserva sua regra específica em `public/pwa.css`.
 
-**Navegação web em telas pequenas (2026-12-11):** O menu do navegador até 750 px passa a seguir a aparência do menu móvel do PWA: botão flutuante e dropdown em vidro claro no tema claro ou vidro fumê matizado pela identidade visual no tema escuro. O destino ativo mantém a cápsula colorida. Em telas maiores, a barra web continua neumórfica.
+**Experimento de navegação web em telas pequenas (2026-12-11):** O menu do navegador até 750 px usa botão e dropdown neumórficos, com itens elevados e destino ativo em baixo-relevo. Os temas claro e escuro acompanham a identidade visual. Em telas maiores, a barra web continua neumórfica; o menu móvel do PWA conserva o vidro.
 
 **Atualização da implementação (2026-12-11):** `public/pwa.css` aplica vidro claro e vidro fumê ao menu superior em telas de até 750 px e ao dock inferior em telas maiores. O destaque do destino ativo continua ligado à identidade visual atual. `test/pwa.test.mjs` passou (3/3); a conferência programática em Chromium confirmou as superfícies e posições nos temas claro e escuro, em 390 px e 1280 px. A suíte completa manteve a falha já conhecida em `test/modules.test.mjs` (87 passaram, 1 falhou). Próximo passo: revisar visualmente com conteúdo autenticado e implementar os demais estudos em tarefas separadas.
 

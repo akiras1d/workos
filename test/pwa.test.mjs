@@ -21,9 +21,10 @@ test('manifest and document expose an installable standalone WorkOS',()=>{
  assert.match(html,/href="pwa\.css"/);
 });
 
-test('browser keeps the sidebar and only standalone mode uses floating navigation',()=>{
+test('small browser uses a neumorphic menu while standalone mode uses glass navigation',()=>{
  const css=read('pwa.css'),html=read('index.html'),app=read('app.js'),pwa=read('pwa.js');
- assert.match(css,/html:not\(\.pwa-mode\) #sidebar .*\.active/);
+ assert.match(css,/html\[data-theme="light"\]:not\(\.pwa-mode\) #sidebar :is\(\.nav-home,nav button\)\.active\{background:color-mix/);
+ assert.match(css,/html\[data-theme="dark"\]:not\(\.pwa-mode\) #sidebar :is\(\.nav-home,nav button\)\.active\{background:hsl/);
  assert.match(css,/\.pwa-mode #sidebar\{position:fixed/);
  assert.match(css,/#sidebar :is\(\.nav-home,nav button\)>span:nth-child\(2\).*display:none/);
  assert.match(css,/\.active>span:nth-child\(2\)\{display:block/);
