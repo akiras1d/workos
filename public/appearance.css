@@ -25,7 +25,6 @@ html[data-theme="dark"][data-accent]{--identity-text:hsl(var(--identity-hue) 75%
 .header-actions{margin-right:235px}.login-panel{padding-top:90px}
 html[data-theme="dark"] .theme-control{background:#111c2d;border-color:#2d3e57;box-shadow:0 3px 12px #0002}html[data-theme="dark"] .theme-control button{color:#b8c3d2}html[data-theme="dark"] .theme-control>button[aria-pressed="true"]{background:var(--identity-soft);color:var(--identity-text)}html[data-theme="dark"] .theme-control button:hover{background:#1b2a40}
 html[data-accent] .primary{background:var(--identity-solid);color:var(--identity-on);border-color:var(--identity-solid);box-shadow:0 5px 16px var(--identity-glow)}html[data-accent] .primary:hover{background:var(--identity-hover);color:var(--identity-on)}
-html[data-accent] :is(nav button.active,.nav-home.active){background:var(--identity-solid);color:var(--identity-on)}html[data-accent] :is(nav button:hover,.nav-home:hover){background:var(--identity-hover);color:var(--identity-on)}
 html[data-accent] :is(.hero,.module-banner){background:var(--identity-soft);border-color:var(--identity-border)}html[data-accent] :is(.module-banner h2,.module-banner p,.module-banner .eyebrow,.hero h2,.hero p){color:var(--identity-text)}
 html[data-accent] :is(.module-symbol,.destination-icon,.card-icon,.hero-mark,.module-banner-art,.directory-status){background:var(--identity-soft);color:var(--identity-text);border-color:var(--identity-border)}
 html[data-accent] .module-guide button{background:var(--identity-solid);color:var(--identity-on)}html[data-accent] .module-guide button:hover{background:var(--identity-hover)}
@@ -61,27 +60,9 @@ html[data-theme="light"] :is(.card,.page-row,.module-overview,.module-destinatio
 html[data-theme="light"] :is(.header-label,.quiet,.breadcrumbs,.page-heading p,.date-badge,.section-title>span,.module-section-title>span,.login-help,.secure-note,footer,footer span,.loading){color:#59636b}
 html[data-theme="light"] :is(.module-identity h1,.page-heading h1,.section-title h2,.module-section-title h2,.login-card h2){color:#243039}
 html[data-theme="light"] .hero .eyebrow{color:var(--identity-text)}
-#sidebar{background:#20242b;color:#d0d3d9;border-right:1px solid #414650}
-#sidebar .sidebar-label{color:#a5acb8}
-#sidebar .sidebar-bottom{border-top-color:#414650}
-#sidebar .sidebar-bottom p{color:#a5acb8}
-html[data-theme="dark"]:not(.pwa-mode) #sidebar{background:#14181f;color:#d0d3d9;border-right-color:#303640}
-html[data-theme="dark"]:not(.pwa-mode) #sidebar .sidebar-bottom{border-top-color:#303640}
 .intro{background:#20242b}.intro-copy p{color:#c1c5cc}.intro-tags span{color:#d0d3d9}.intro-foot{color:#a5acb8}
 html[data-theme="dark"] .intro{background:#14181f;border-color:#303640}
 
-/* Accent-responsive sidebar, deliberately limited to light mode. */
-html[data-theme="light"]:not(.pwa-mode) #sidebar{background:var(--identity-soft);border-right:1px solid var(--identity-border);color:#45505b;transition:background-color .18s ease,border-color .18s ease}
-html[data-theme="light"]:not(.pwa-mode) #sidebar .brand{color:#243039}
-html[data-theme="light"]:not(.pwa-mode) #sidebar .sidebar-label{color:var(--identity-text)}
-html[data-theme="light"]:not(.pwa-mode) #sidebar .sidebar-bottom{color:#45505b;border-top-color:var(--identity-border)}
-html[data-theme="light"]:not(.pwa-mode) #sidebar .sidebar-bottom p{color:#59636b}
-html[data-theme="light"]:not(.pwa-mode) #sidebar .status-dot{background:var(--identity-solid)}
-html[data-theme="light"]:not(.pwa-mode) #sidebar nav button:not(.active)>span:first-child{color:var(--identity-text)}
-html[data-theme="light"]:not(.pwa-mode) #sidebar :is(.nav-home:not(.active),nav button:not(.active)):hover{background:var(--identity-border);color:var(--identity-text)}
-html[data-theme="light"]:not(.pwa-mode) #sidebar :is(.nav-home.active,nav button.active){background:var(--identity-solid);color:var(--identity-on);box-shadow:0 3px 12px var(--identity-glow)}
-html[data-theme="light"]:not(.pwa-mode) #sidebar :is(.nav-home.active,nav button.active):hover{background:var(--identity-hover)}
-html[data-theme="light"]:not(.pwa-mode) #sidebar :is(.nav-home,nav button){transition:background-color .15s ease,color .15s ease,box-shadow .15s ease}
 
 /* Light surfaces vary only in hue; each surface keeps fixed HSL saturation/lightness. */
 html[data-theme="light"]{
@@ -96,17 +77,7 @@ html[data-theme="light"]{
 html[data-theme="light"] :is(body,.workspace,.login-panel){background:var(--surface-canvas)}
 html[data-theme="light"] header{background:var(--surface-header);border-color:var(--surface-line)}
 html[data-theme="light"] :is(.card,.page-row,.module-overview,.module-destination,.module-resources,.module-recent-item,.module-search-item,.directory-result,.article details){border-color:var(--surface-line)}
-html[data-theme="light"]:not(.pwa-mode) #sidebar{background:var(--surface-sidebar);border-right-color:var(--surface-sidebar-line)}
-html[data-theme="light"]:not(.pwa-mode) #sidebar .sidebar-bottom{border-top-color:var(--surface-sidebar-line)}
 
-/* Keep the dark sidebar's saturation/lightness stable; only its hue follows the accent. */
-html[data-theme="light"]:not(.pwa-mode) #sidebar{color:#d0d3d9}
-html[data-theme="light"]:not(.pwa-mode) #sidebar .brand{color:#fff}
-html[data-theme="light"]:not(.pwa-mode) #sidebar .sidebar-label{color:hsl(var(--identity-hue) 30% 78%)}
-html[data-theme="light"]:not(.pwa-mode) #sidebar .sidebar-bottom{color:#d0d3d9}
-html[data-theme="light"]:not(.pwa-mode) #sidebar .sidebar-bottom p{color:#afb6c2}
-html[data-theme="light"]:not(.pwa-mode) #sidebar nav button:not(.active)>span:first-child{color:var(--identity-pale)}
-html[data-theme="light"]:not(.pwa-mode) #sidebar :is(.nav-home:not(.active),nav button:not(.active)):hover{background:hsl(var(--identity-hue) 16% 24%);color:var(--identity-pale)}
 .brand-wordmark{display:inline-flex;gap:0;white-space:nowrap}
 .brand .brand-work{color:#fff}
 .brand .brand-os{color:var(--identity-pale);transition:color .15s ease}
@@ -125,8 +96,6 @@ html[data-theme="dark"]{
 }
 html[data-theme="dark"] :is(body,.workspace){background:var(--surface-canvas)}
 html[data-theme="dark"] :is(header,.login-panel){background:var(--surface-header);border-color:var(--surface-line)}
-html[data-theme="dark"]:not(.pwa-mode) #sidebar{background:var(--surface-sidebar);border-right-color:var(--surface-sidebar-line)}
-html[data-theme="dark"]:not(.pwa-mode) #sidebar .sidebar-bottom{border-top-color:var(--surface-sidebar-line)}
 html[data-theme="dark"] .intro{background:var(--surface-sidebar);border-color:var(--surface-sidebar-line)}
 html[data-theme="dark"] :is(input,.card,.page-row,.module-overview,.module-destination,.module-resources,.module-recent-item,.module-search-item,.directory-result,.article details,.search-filter-popup,.module-source,.theme-control,.identity-panel){background:var(--surface-panel);border-color:var(--surface-line)}
 html[data-theme="dark"] .featured-destination{background:linear-gradient(140deg,var(--surface-panel),var(--surface-header))}
@@ -138,7 +107,6 @@ html[data-theme="dark"] .module-search .search-filter-popup .search-filter-optio
 html[data-theme="dark"] .search-filter-popup .clear-search-filter{border-color:var(--surface-line)}
 html[data-theme="dark"] .search-filter-popup .clear-search-filter:hover{background:var(--surface-hover)}
 html[data-theme="dark"] .theme-control button:hover{background:var(--surface-hover)}
-html[data-theme="dark"]:not(.pwa-mode) #sidebar :is(.nav-home:not(.active),nav button:not(.active)):hover{background:var(--surface-hover);color:var(--identity-pale)}
 html[data-theme="dark"] :is(.article pre,.module-guide){background:var(--surface-sidebar);border-color:var(--surface-line)}
 
 /* Unified, identity-tinted glass search bars. */
@@ -286,6 +254,8 @@ html[data-theme="light"] :is(.module-search,.collaborators-search) .search-filte
   box-shadow:inset -5px 0 12px rgb(36 48 57 / .06);
  }
  html[data-theme="light"]:not(.pwa-mode) #sidebar .brand{color:#243039}
+ html[data-theme="light"]:not(.pwa-mode) #sidebar .brand-work{color:#243039}
+ html[data-theme="light"]:not(.pwa-mode) #sidebar .status-dot{background:var(--identity-solid)}
  html[data-theme="light"]:not(.pwa-mode) #sidebar .sidebar-label{color:#596577}
  html[data-theme="light"]:not(.pwa-mode) #sidebar .sidebar-bottom{color:#596577;border-top-color:hsl(var(--identity-hue) 15% 79%)}
  html[data-theme="light"]:not(.pwa-mode) #sidebar .sidebar-bottom p{color:#657183}
