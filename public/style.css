@@ -25,7 +25,7 @@
 html[data-theme="dark"]{color-scheme:dark;--muted:#9db7ce;--line:#29364b;background:#070e1a;color:#dfedfa}
 html[data-theme="dark"] body{background:#070e1a;color:#dfedfa}
 html[data-theme="dark"] :is(.login-panel,header){background:#0b1423}
-html[data-theme="dark"] #sidebar,html[data-theme="dark"] .intro{background:#050b14}
+html[data-theme="dark"]:not(.pwa-mode) #sidebar,html[data-theme="dark"] .intro{background:#050b14}
 html[data-theme="dark"] :is(input,.card,.page-row,.module-overview,.module-destination,.module-resources,.module-recent-item,.module-search-item,.directory-result,.article details,.search-filter-popup,.module-source){background:#111c2d;border-color:#29364b;color:#dfedfa}
 html[data-theme="dark"] input::placeholder{color:#a1adbc}
 html[data-theme="dark"] :is(.module-banner,.hero){background:linear-gradient(110deg,#152236,#111c2d);border-color:#30415b}
