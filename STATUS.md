@@ -44,13 +44,13 @@ Os itens abaixo são **decisões de design para implementação futura**, não a
 
 **Próximo passo destas propostas:** criar os componentes e ativos vetoriais em uma branch de trabalho, conferir os estados claro/escuro e mobile no portal real, testar os ícones em tamanho de favicon e PWA e então revisar antes de publicar.
 
-### Planejado: navegação flutuante do PWA em telas pequenas
+### Implementado nesta branch: navegação flutuante do PWA em telas pequenas
 
 - **Estilo:** morfismo vítreo no botão superior e no painel vertical que se abre abaixo dele. Usar vidro claro com texto escuro no tema claro e vidro fumê com texto claro no escuro. A página ativa recebe um destaque na cor da identidade; preservar tamanho confortável para toque e a rolagem da lista quando necessário.
 - **Aplicação:** navegação do PWA em telas pequenas, mantendo o menu atual acionado no canto superior.
 - **Referência:** ![Estudo do menu flutuante móvel em vidro claro e fumê](docs/visual-concepts/navegacao-pwa-mobile-vidro.png)
 
-### Planejado: barra inferior flutuante do PWA em telas maiores
+### Implementado nesta branch: barra inferior flutuante do PWA em telas maiores
 
 - **Estilo:** dock horizontal compacto, centralizado na parte inferior, em morfismo vítreo. A estrutura e a ordem dos destinos permanecem iguais nos dois temas: vidro claro com ícones escuros no tema claro; vidro fumê com ícones claros no tema escuro. O destino ativo ganha uma cápsula mais larga com ícone e nome, na cor da identidade visual.
 - **Aplicação:** PWA em tablet, notebook e desktop. A imagem é referência de aparência e proporção; não define o conteúdo das páginas ao fundo.
@@ -62,4 +62,6 @@ Os itens abaixo são **decisões de design para implementação futura**, não a
 - **Aplicação:** navegação lateral da interface web em telas maiores.
 - **Referência:** ![Estudo da navegação lateral web em neumorfismo claro e escuro](docs/visual-concepts/navegacao-web-lateral-neumorfismo.png)
 
-**Próximo passo dos estudos de navegação:** conferir os componentes sobre o layout real, definir os pontos de mudança entre menu móvel e dock, e validar seleção, foco, contraste, rolagem e áreas de toque antes de implementar.
+**Próximo passo dos estudos de navegação:** revisar visualmente o menu móvel e o dock com conteúdo autenticado, incluindo foco, contraste, rolagem e áreas de toque; a navegação lateral web segue planejada.
+
+**Atualização da implementação (2026-12-11):** `public/pwa.css` aplica vidro claro e vidro fumê ao menu superior em telas de até 750 px e ao dock inferior em telas maiores. O destaque do destino ativo continua ligado à identidade visual atual. `test/pwa.test.mjs` passou (3/3); a conferência programática em Chromium confirmou as superfícies e posições nos temas claro e escuro, em 390 px e 1280 px. A suíte completa manteve a falha já conhecida em `test/modules.test.mjs` (87 passaram, 1 falhou). Próximo passo: revisar visualmente com conteúdo autenticado e implementar os demais estudos em tarefas separadas.
