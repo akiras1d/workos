@@ -47,6 +47,7 @@ html[data-theme] #sidebar nav button[data-module-accent="gray"]:not(.active):hov
  .pwa-mode #sidebar .nav-home{margin-bottom:0}
 }
 @media(max-width:360px){.pwa-mode #sidebar{gap:2px}.pwa-mode #sidebar :is(.nav-home,nav button){flex-basis:38px;min-width:38px;font-size:10px;gap:5px}}
+
 @media print{.pwa-mode #sidebar,.pwa-install-trigger,#pwa-install-dialog{display:none!important}.pwa-mode .portal{padding-bottom:0}}
 
 /* Mobile drawers and their controls use the same identity-tinted glass. */
@@ -74,4 +75,43 @@ html[data-theme] #sidebar nav button[data-module-accent="gray"]:not(.active):hov
  }
  html:not(.pwa-mode) #menu{width:42px;height:42px;padding:0}
  .pwa-mode .pwa-nav-toggle[aria-expanded="true"]{background:var(--identity-solid);border-color:var(--identity-solid);color:var(--identity-on,#fff);box-shadow:0 4px 15px var(--identity-glow)}
+}
+
+/* The installed app uses the same glass navigation in both layouts. */
+.pwa-mode #sidebar{
+ background:rgb(248 250 255 / .76);
+ border:1px solid rgb(255 255 255 / .88);
+ color:#17263d;
+ box-shadow:0 14px 34px rgb(31 48 73 / .18),inset 0 1px rgb(255 255 255 / .92);
+ -webkit-backdrop-filter:blur(24px) saturate(145%);
+ backdrop-filter:blur(24px) saturate(145%);
+}
+.pwa-mode #sidebar :is(.nav-home,nav button):not(.active){color:#26364f}
+.pwa-mode #sidebar :is(.nav-home,nav button):not(.active):hover{background:rgb(60 87 132 / .12);color:#17263d}
+.pwa-mode #sidebar :is(.nav-home,nav button).active{background:var(--identity-solid);color:var(--identity-on,#fff)}
+html[data-theme="dark"].pwa-mode #sidebar{
+ background:rgb(23 35 56 / .78);
+ border-color:rgb(206 225 255 / .28);
+ color:#f2f6ff;
+ box-shadow:0 16px 38px rgb(0 5 16 / .4),inset 0 1px rgb(255 255 255 / .16);
+}
+html[data-theme="dark"].pwa-mode #sidebar :is(.nav-home,nav button):not(.active){color:#e2eaf7}
+html[data-theme="dark"].pwa-mode #sidebar :is(.nav-home,nav button):not(.active):hover{background:rgb(222 235 255 / .13);color:#fff}
+@media(max-width:750px){
+ .pwa-mode .pwa-nav-toggle{
+  background:rgb(248 250 255 / .78);
+  border-color:rgb(255 255 255 / .9);
+  color:#17263d;
+  box-shadow:0 8px 22px rgb(31 48 73 / .18),inset 0 1px rgb(255 255 255 / .9);
+  -webkit-backdrop-filter:blur(24px) saturate(145%);
+  backdrop-filter:blur(24px) saturate(145%);
+ }
+ .pwa-mode .pwa-nav-toggle:hover{background:rgb(248 250 255 / .9)}
+ .pwa-mode #sidebar.pwa-nav-open{background:rgb(248 250 255 / .82);border-color:rgb(255 255 255 / .9)}
+ .pwa-mode #sidebar :is(.nav-home,nav button){min-height:44px}
+ html[data-theme="dark"].pwa-mode .pwa-nav-toggle,
+ html[data-theme="dark"].pwa-mode #sidebar.pwa-nav-open{background:rgb(23 35 56 / .82);border-color:rgb(206 225 255 / .28);color:#f2f6ff}
+ html[data-theme="dark"].pwa-mode .pwa-nav-toggle:hover{background:rgb(40 56 82 / .9)}
+ .pwa-mode .pwa-nav-toggle[aria-expanded="true"],
+ html[data-theme="dark"].pwa-mode .pwa-nav-toggle[aria-expanded="true"]{background:var(--identity-solid);border-color:var(--identity-solid);color:var(--identity-on,#fff)}
 }
