@@ -266,13 +266,13 @@ html[data-theme] :is(.module-search,.collaborators-search)>button:not([hidden]):
 :is(.module-search,.collaborators-search) .search-filters{left:12px;right:auto}
 @media(max-width:750px){:is(.module-search,.collaborators-search) .search-filters{left:10px;right:auto}}
 
-/* Keep the filter glyph and menu readable in both color themes. */
+/* Lower the filter glyph and keep the light-theme menu readable. */
 :is(.module-search,.collaborators-search) .search-filters>.filter-trigger::before{transform:translateY(3px)}
 :is(.module-search,.collaborators-search) .search-filters[data-open="true"]>.filter-trigger::before{transform:translateY(3px) rotate(90deg)}
-html[data-theme] :is(.module-search,.collaborators-search) .search-filter-popup{background:#fff;border-color:var(--identity-solid);color:var(--identity-text)}
-html[data-theme] :is(.module-search,.collaborators-search) .search-filter-popup :is(legend,.filter-hint){color:var(--identity-text)}
-html[data-theme] :is(.module-search,.collaborators-search) .search-filter-popup .search-filter-option{background:#fff;color:var(--identity-text)}
-html[data-theme] :is(.module-search,.collaborators-search) .search-filter-popup .search-filter-option:is(:hover,:focus-within){background:var(--identity-solid);color:#fff}
-html[data-theme] :is(.module-search,.collaborators-search) .search-filter-popup .search-filter-option[aria-checked="true"]{background:var(--identity-soft);color:var(--identity-text)}
-html[data-theme] :is(.module-search,.collaborators-search) .search-filter-popup .search-filter-option[aria-checked="true"]:is(:hover,:focus-within){background:var(--identity-solid);color:#fff}
-html[data-theme] :is(.module-search,.collaborators-search) .search-filter-popup .clear-search-filter{border-top-color:var(--identity-soft);color:var(--identity-text)}
+html[data-theme="light"] :is(.module-search,.collaborators-search) .search-filter-popup{background:#fff;border-color:var(--identity-solid);color:var(--identity-text)}
+html[data-theme="light"] :is(.module-search,.collaborators-search) .search-filter-popup :is(legend,.filter-hint){color:var(--identity-text)}
+html[data-theme="light"] :is(.module-search,.collaborators-search) .search-filter-popup .search-filter-option{background:#fff;color:var(--identity-text)}
+html[data-theme="light"] :is(.module-search,.collaborators-search) .search-filter-popup .search-filter-option:is(:hover,:focus-within){background:var(--identity-solid);color:#fff}
+html[data-theme="light"] :is(.module-search,.collaborators-search) .search-filter-popup .search-filter-option[aria-checked="true"]{background:var(--identity-soft);color:var(--identity-text)}
+html[data-theme="light"] :is(.module-search,.collaborators-search) .search-filter-popup .search-filter-option[aria-checked="true"]:is(:hover,:focus-within){background:var(--identity-solid);color:#fff}
+html[data-theme="light"] :is(.module-search,.collaborators-search) .search-filter-popup .clear-search-filter{border-top-color:var(--identity-soft);color:var(--identity-text)}
