@@ -265,3 +265,14 @@ html[data-theme] :is(.module-search,.collaborators-search)>button:not([hidden]):
 :is(.module-search,.collaborators-search) .search-filters>.filter-trigger::before{position:static;margin:0;flex:none}
 :is(.module-search,.collaborators-search) .search-filters{left:12px;right:auto}
 @media(max-width:750px){:is(.module-search,.collaborators-search) .search-filters{left:10px;right:auto}}
+
+/* Keep the filter glyph and menu readable in both color themes. */
+:is(.module-search,.collaborators-search) .search-filters>.filter-trigger::before{transform:translateY(3px)}
+:is(.module-search,.collaborators-search) .search-filters[data-open="true"]>.filter-trigger::before{transform:translateY(3px) rotate(90deg)}
+html[data-theme] :is(.module-search,.collaborators-search) .search-filter-popup{background:#fff;border-color:#cbdfee;color:#235b88}
+html[data-theme] :is(.module-search,.collaborators-search) .search-filter-popup :is(legend,.filter-hint){color:#235b88}
+html[data-theme] :is(.module-search,.collaborators-search) .search-filter-popup .search-filter-option{background:#fff;color:#235b88}
+html[data-theme] :is(.module-search,.collaborators-search) .search-filter-popup .search-filter-option:is(:hover,:focus-within){background:#3d51e6;color:#fff}
+html[data-theme] :is(.module-search,.collaborators-search) .search-filter-popup .search-filter-option[aria-checked="true"]{background:#e1eaff;color:#235b88}
+html[data-theme] :is(.module-search,.collaborators-search) .search-filter-popup .search-filter-option[aria-checked="true"]:is(:hover,:focus-within){background:#3d51e6;color:#fff}
+html[data-theme] :is(.module-search,.collaborators-search) .search-filter-popup .clear-search-filter{border-top-color:#d7e6f3;color:#235b88}
