@@ -41,7 +41,7 @@ Este arquivo é a referência compartilhada para agentes e ferramentas de desenv
 ## Regras de negócio e restrições
 
 - O portal exige login por e-mail/senha no Supabase e associação em `public.workos_members`. Criar usuário apenas no Auth não libera acesso. A política de `supabase/003_portal_access.sql` permite ler somente páginas publicadas, presentes na fonte Navegação, para membros autorizados.
-- A sincronização Notion → Supabase preserva IDs e publica snapshots completos; falhas ou relações incompletas não devem substituir dados válidos. Diretórios têm migrações específicas em `supabase/004` a `011`.
+- A sincronização Notion → Supabase preserva IDs e publica snapshots completos; falhas ou relações incompletas não devem substituir dados válidos. Diretórios têm migrações específicas em `supabase/004` a `012`.
 - Não versionar `.env`, tokens do Notion, `WORKOS_SYNC_TOKEN` ou chave `SUPABASE_SERVICE_ROLE_KEY`; não enviar esses valores ao frontend ou ao Pages. A chave publishable presente no navegador não substitui a RLS.
 - O conteúdo do portal corresponde à última sincronização concluída; atualizar a página não força sincronização com o Notion. Links de imagens do Notion podem expirar.
 - Preserve a separação entre preview e produção. Não faça merge ou deploy em `main` apenas para testar uma alteração visual.
