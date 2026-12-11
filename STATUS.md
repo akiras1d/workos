@@ -56,13 +56,15 @@ Os itens abaixo são **decisões de design para implementação futura**, não a
 - **Aplicação:** PWA em tablet, notebook e desktop. A imagem é referência de aparência e proporção; não define o conteúdo das páginas ao fundo.
 - **Referência:** ![Estudo da barra inferior do PWA em vidro claro e fumê](docs/visual-concepts/navegacao-pwa-dock-vidro.png)
 
-### Planejado: navegação lateral da interface web
+### Implementado nesta branch: navegação lateral da interface web
 
 - **Estilo:** neumorfismo na barra fixa à esquerda. Itens inativos levemente elevados e item ativo em baixo-relevo, com destaque da identidade visual e contraste legível. Aplicar relevo suave no tema claro e relevo mais contido sobre a superfície escura; manter a marca, as seções e o indicador de conteúdo do Notion.
 - **Aplicação:** navegação lateral da interface web em telas maiores.
 - **Referência:** ![Estudo da navegação lateral web em neumorfismo claro e escuro](docs/visual-concepts/navegacao-web-lateral-neumorfismo.png)
 
-**Próximo passo dos estudos de navegação:** revisar visualmente o menu móvel e o dock com conteúdo autenticado, incluindo foco, contraste, rolagem e áreas de toque; a navegação lateral web segue planejada.
+**Próximo passo dos estudos de navegação:** revisar visualmente o menu móvel e o dock com conteúdo autenticado, incluindo foco, contraste, rolagem e áreas de toque.
+
+**Implementação da navegação web (2026-12-11):** `public/appearance.css` aplica relevo aos itens inativos e baixo-relevo ao destino ativo, com superfícies próprias para os temas claro e escuro e acento vinculado à identidade visual. O efeito se limita à barra lateral web em telas maiores. `public/pwa.css` deixa de definir o hover dos itens do navegador, evitando a disputa de precedência com a nova aparência.
 
 **Atualização da implementação (2026-12-11):** `public/pwa.css` aplica vidro claro e vidro fumê ao menu superior em telas de até 750 px e ao dock inferior em telas maiores. O destaque do destino ativo continua ligado à identidade visual atual. `test/pwa.test.mjs` passou (3/3); a conferência programática em Chromium confirmou as superfícies e posições nos temas claro e escuro, em 390 px e 1280 px. A suíte completa manteve a falha já conhecida em `test/modules.test.mjs` (87 passaram, 1 falhou). Próximo passo: revisar visualmente com conteúdo autenticado e implementar os demais estudos em tarefas separadas.
 
