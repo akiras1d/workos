@@ -12,11 +12,13 @@
 
 Os itens abaixo são **decisões de design para implementação futura**, não alterações já publicadas. As imagens são estudos de composição: seus fundos e demais elementos ilustrativos não definem o fundo final do portal. Ao implementar, validar no layout real, em ambos os temas e em telas móveis.
 
-### Planejado: buscas das subpáginas com filtros
+### Implementado nesta branch: buscas das subpáginas com filtros na interface web
 
 - **Estilo:** neumorfismo. Usar uma barra elevada, com campo de busca e botão **Filtros**. O botão abre um menu dropdown para escolher filtros. Exibir cada filtro ativo em uma etiqueta independente abaixo da barra, por exemplo `Fabricante: Huawei ×`; o `×` remove somente aquele filtro. Busca e filtros atuam em conjunto.
 - **Aplicação inicial:** subpágina **Infraestrutura → Equipamentos**; considerar outras subpáginas com filtros independentes ao implementar.
 - **Referência:** ![Estudo da barra de busca em neumorfismo](docs/visual-concepts/busca-neumorfismo.png)
+
+**Implementação web (2026-12-11):** Barras com `data-filter-search="true"` recebem superfície elevada e botão “Filtros” em todas as larguras do navegador. O dropdown e o estado selecionado seguem o relevo dos temas claro e escuro. A busca e os critérios independentes de Equipamentos continuam com o comportamento existente. O PWA conserva a aparência atual nesta etapa.
 
 ### Planejado: buscas principais sem filtros
 
