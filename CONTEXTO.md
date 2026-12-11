@@ -1,0 +1,52 @@
+# Contexto do Projeto: WorkOS
+
+Este arquivo é a referência compartilhada para agentes e ferramentas de desenvolvimento. Consulte `STATUS.md` para o estado de curto prazo; confirme fatos operacionais no código e no Git antes de agir.
+
+## Visão geral e arquitetura
+
+- Repositório: `akiras1d/workos`. Portal interno estático de operações, publicado pelo Cloudflare Pages a partir de `public/`.
+- O Notion é a fonte editorial. Sincronizadores copiam páginas e diretórios para o Supabase; a interface lê essa cópia por APIs Auth e PostgREST. O navegador não executa a sincronização.
+- A branch `main` atende à produção. Outras branches podem gerar previews do Pages; confirme a configuração de deploy antes de tratar uma branch como produção.
+- O README contém instruções históricas de ativação e hospedagem; valide-as com a configuração e os deploys atuais antes de reutilizar afirmações de estado.
+
+## Tech Stack exata
+
+- Frontend: HTML, CSS e JavaScript nativo com ES modules; PWA com manifest e service worker. Não há framework de interface, bundler nem dependências npm de produção neste checkout.
+- Runtime de desenvolvimento e sincronização: Node.js 22 ou superior, sem pacotes externos declarados. Testes usam `node:test`.
+- Dados, autenticação e autorização: Supabase Auth, PostgREST e PostgreSQL com RLS. Integração editorial: API do Notion.
+- Hospedagem: Cloudflare Pages serve `public/` diretamente, sem build. `netlify.toml` mantém a configuração da hospedagem anterior.
+
+## Estrutura de pastas
+
+- `public/`: entrada `index.html`, `app.js`, módulos por domínio (`equipment.js`, `finance.js`, `documentation.js`, etc.), modelos, CSS, temas, PWA e recursos estáticos.
+- `supabase/`: migrações SQL numeradas e código da Edge Function `workos-directory-sync.mjs` para diretórios.
+- `sync/src/`: sincronizador Node de páginas e lógica de lotes; `sync/.env.example` documenta variáveis necessárias.
+- `test/` e `sync/test/`: testes automatizados do portal e da sincronização.
+- `scripts/`: geração de ícones PWA; `docs/` e arquivos `ATIVAR*.md`: instruções de configuração e operação.
+
+## Padrões e convenções de código
+
+- Preserve a arquitetura sem compilação e os ES modules existentes. Mantenha modelos, renderização e estilos nas áreas correspondentes; siga os padrões dos módulos vizinhos ao adicionar páginas.
+- Trate dados do Notion e do Supabase como entrada externa. Use criação segura de nós DOM e validação de URLs; evite inserir conteúdo não confiável via `innerHTML`.
+- Respeite `data-theme`, variáveis `--identity-*`, cores de módulo e estados de interação ao alterar CSS. Verifique claro, escuro e larguras móveis.
+- Atualize ou acrescente testes quando mudar regras de acesso, modelos, sincronização ou comportamento significativo. Use os comandos existentes, sem adicionar dependências por conveniência.
+
+## Comandos de build, teste e execução
+
+- Na raiz: `npm test` executa `test/*.test.mjs`, `test/*.test.cjs` e `sync/test/*.test.mjs`.
+- Em `sync/`: `npm test` executa seus testes; `npm run sync` lê `sync/.env` e executa `src/sync.mjs`. `sync/.env.example` é o modelo, sem credenciais.
+- Build: não existe comando de build. Para desenvolvimento visual, sirva `public/` por HTTP; abrir `index.html` via `file://` não reproduz o funcionamento normal.
+- Cloudflare Pages: raiz do repositório, sem comando de build, diretório de saída `public`. A publicação de Edge Functions e mudanças no Supabase é separada do deploy do site.
+
+## Regras de negócio e restrições
+
+- O portal exige login por e-mail/senha no Supabase e associação em `public.workos_members`. Criar usuário apenas no Auth não libera acesso. A política de `supabase/003_portal_access.sql` permite ler somente páginas publicadas, presentes na fonte Navegação, para membros autorizados.
+- A sincronização Notion → Supabase preserva IDs e publica snapshots completos; falhas ou relações incompletas não devem substituir dados válidos. Diretórios têm migrações específicas em `supabase/004` a `011`.
+- Não versionar `.env`, tokens do Notion, `WORKOS_SYNC_TOKEN` ou chave `SUPABASE_SERVICE_ROLE_KEY`; não enviar esses valores ao frontend ou ao Pages. A chave publishable presente no navegador não substitui a RLS.
+- O conteúdo do portal corresponde à última sincronização concluída; atualizar a página não força sincronização com o Notion. Links de imagens do Notion podem expirar.
+- Preserve a separação entre preview e produção. Não faça merge ou deploy em `main` apenas para testar uma alteração visual.
+
+## Fluxo de trabalho entre agentes
+
+- Leia este arquivo e `STATUS.md` no início da tarefa. Ao concluí-la, atualize `STATUS.md` com o que foi feito, arquivos alterados e o próximo passo imediato.
+- Antes de publicar, confira a branch, `git status`, os testes relevantes e o destino do deploy. Registre limitações de validação de forma explícita.
