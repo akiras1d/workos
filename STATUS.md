@@ -4,7 +4,7 @@
 
 - **Última Atualização:** 2026-12-11
 - **Resumo do Estado Atual:** Portal estático com módulos, login e acesso via Supabase, sincronização do Notion e temas claro/escuro. A `main` inclui o catálogo autenticado de Dicas Úteis, o ajuste do filtro de busca e os arquivos de contexto para agentes. `preview` é a branch estável de testes.
-- **Últimas Alterações Realizadas:** Este arquivo recebeu o changelog de propostas visuais e as imagens de referência em `docs/visual-concepts/`; nenhuma interface foi implementada. Anteriormente, `468fc20` mesclou o PR #32 (filtro de busca e contexto multi-ferramenta); `50d27bd` mesclou o PR #30 (catálogo de Dicas Úteis); `ccf1a33` criou `CONTEXTO.md`, `STATUS.md` e os links de ferramentas; `7e664fb` restringiu as regras escuras do filtro ao tema escuro; `061a0da` limitou o painel branco ao tema claro.
+- **Últimas Alterações Realizadas:** O changelog de propostas visuais agora inclui os três estudos de navegação, com imagens em `docs/visual-concepts/`; nenhuma interface foi implementada. Anteriormente, `468fc20` mesclou o PR #32 (filtro de busca e contexto multi-ferramenta); `50d27bd` mesclou o PR #30 (catálogo de Dicas Úteis); `ccf1a33` criou `CONTEXTO.md`, `STATUS.md` e os links de ferramentas; `7e664fb` restringiu as regras escuras do filtro ao tema escuro; `061a0da` limitou o painel branco ao tema claro.
 - **Próximo Passo Imediato (Next Action):** Validar visualmente o menu de filtros autenticado nos temas claro e escuro, incluindo Equipamentos; para ativar o catálogo de Dicas Úteis, conferir a migração `supabase/012_useful_tips.sql`, publicar a Edge Function atualizada e executar a sincronização do tipo `dica`.
 - **Pontos de Atenção / Bugs Conhecidos:** A validação visual autenticada do menu não foi possível no navegador de teste sem login. O README ainda contém afirmações históricas sobre a primeira publicação no Cloudflare, embora o preview atual esteja ativo. `npm test` em 2026-12-11: 87 passaram e 1 falhou (`test/modules.test.mjs` procura uma barra de busca ausente no módulo atual da `main`).
 
@@ -43,3 +43,23 @@ Os itens abaixo são **decisões de design para implementação futura**, não a
 - **Referência:** ![Estudo da marca Fita para o cabeçalho](docs/visual-concepts/marca-fita.png)
 
 **Próximo passo destas propostas:** criar os componentes e ativos vetoriais em uma branch de trabalho, conferir os estados claro/escuro e mobile no portal real, testar os ícones em tamanho de favicon e PWA e então revisar antes de publicar.
+
+### Planejado: navegação flutuante do PWA em telas pequenas
+
+- **Estilo:** morfismo vítreo no botão superior e no painel vertical que se abre abaixo dele. Usar vidro claro com texto escuro no tema claro e vidro fumê com texto claro no escuro. A página ativa recebe um destaque na cor da identidade; preservar tamanho confortável para toque e a rolagem da lista quando necessário.
+- **Aplicação:** navegação do PWA em telas pequenas, mantendo o menu atual acionado no canto superior.
+- **Referência:** ![Estudo do menu flutuante móvel em vidro claro e fumê](docs/visual-concepts/navegacao-pwa-mobile-vidro.png)
+
+### Planejado: barra inferior flutuante do PWA em telas maiores
+
+- **Estilo:** dock horizontal compacto, centralizado na parte inferior, em morfismo vítreo. A estrutura e a ordem dos destinos permanecem iguais nos dois temas: vidro claro com ícones escuros no tema claro; vidro fumê com ícones claros no tema escuro. O destino ativo ganha uma cápsula mais larga com ícone e nome, na cor da identidade visual.
+- **Aplicação:** PWA em tablet, notebook e desktop. A imagem é referência de aparência e proporção; não define o conteúdo das páginas ao fundo.
+- **Referência:** ![Estudo da barra inferior do PWA em vidro claro e fumê](docs/visual-concepts/navegacao-pwa-dock-vidro.png)
+
+### Planejado: navegação lateral da interface web
+
+- **Estilo:** neumorfismo na barra fixa à esquerda. Itens inativos levemente elevados e item ativo em baixo-relevo, com destaque da identidade visual e contraste legível. Aplicar relevo suave no tema claro e relevo mais contido sobre a superfície escura; manter a marca, as seções e o indicador de conteúdo do Notion.
+- **Aplicação:** navegação lateral da interface web em telas maiores.
+- **Referência:** ![Estudo da navegação lateral web em neumorfismo claro e escuro](docs/visual-concepts/navegacao-web-lateral-neumorfismo.png)
+
+**Próximo passo dos estudos de navegação:** conferir os componentes sobre o layout real, definir os pontos de mudança entre menu móvel e dock, e validar seleção, foco, contraste, rolagem e áreas de toque antes de implementar.
