@@ -31,6 +31,7 @@ Os itens abaixo são **decisões de design para implementação futura**, não a
 - **Referência:** ![Estudo do seletor de aparência vítreo](docs/visual-concepts/seletor-aparencia-vidro.png)
 
 **Ajuste de identidade visual (2026-12-11):** Na interface web, o seletor de temas e cores e o painel de cores adotam neumorfismo nos temas claro e escuro, em todas as larguras, acompanhando a navegação. No PWA em telas pequenas, permanece a versão vítrea do estudo.
+**Ampliação no PWA (2026-12-11):** O seletor e o painel de cores do PWA passam a usar vidro claro ou fumê em todas as larguras. As antigas superfícies sólidas compartilhadas foram removidas para evitar conflito com o vidro; a interface web continua neumórfica.
 
 ### Planejado: ícones do site e do PWA
 
