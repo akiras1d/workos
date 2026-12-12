@@ -31,7 +31,7 @@ Os itens abaixo são **decisões de design para implementação futura**, não a
 - **Referência:** ![Estudo da cápsula vítrea nos temas claro e escuro](docs/visual-concepts/busca-vidro-claro-escuro.png)
 
 **Implementação (2026-12-12):** As buscas principais sem filtros usam a cápsula minimalista em vidro claro com texto escuro ou vidro fumê com texto claro na web e no PWA, em todas as larguras. A superfície acompanha sutilmente a cor da identidade visual, sem mostrar o atalho `⌘ K`. As buscas de subpáginas com critérios preservam o neumorfismo.
-**Ajuste visual (2026-12-12):** a marca Fita foi redesenhada com um traço contínuo e curvas arredondadas para preservar o formato do W no tamanho reduzido do cabeçalho.
+**Ajuste visual (2026-12-12):** a marca Fita foi redesenhada com um traço contínuo e curvas arredondadas; as duas pontas têm a mesma altura. A marca isolada do cabeçalho do portal foi removida para evitar duplicidade com a marca antes de WorkOS na navegação.
 
 **Correção de sobreposição (2026-12-12):** As regras antigas de fundo sólido para campos de busca foram removidas de `public/style.css`, e a regra geral de entradas do tema escuro passou a excluir `type=search`. Assim, o campo fica transparente dentro da cápsula vítrea nos dois temas; campos de formulário comuns conservam sua aparência.
 
@@ -56,7 +56,7 @@ Os itens abaixo são **decisões de design para implementação futura**, não a
 - **Aplicação:** marca no cabeçalho do site e do aplicativo PWA. A imagem abaixo é apenas o estudo de forma; deve ser redesenhada com contornos limpos antes de virar o SVG final.
 - **Referência:** ![Estudo da marca Fita para o cabeçalho](docs/visual-concepts/marca-fita.png)
 
-**Implementação (2026-12-12):** o favicon agora possui arquivos `.ico` claro e escuro, trocados pelo seletor de tema. O PWA usa somente o ícone escuro em 180, 192 e 512 px, com versão maskable de área segura. A marca Fita foi redesenhada como SVG transparente e aplicada como máscara CSS na área de login, na navegação lateral e no cabeçalho do portal; sua cor acompanha `--identity-solid` quando o módulo ou a identidade visual muda. Os ativos de instalação foram atualizados no cache offline. Revisão visual no portal e no PWA instalado ainda depende de publicação.
+**Implementação (2026-12-12):** o favicon agora possui arquivos `.ico` claro e escuro, trocados pelo seletor de tema. O PWA usa somente o ícone escuro em 180, 192 e 512 px, com versão maskable de área segura. A marca Fita foi redesenhada como SVG transparente e aplicada como máscara CSS na área de login e na navegação lateral, sempre antes da escrita WorkOS; sua cor acompanha `--identity-solid` quando o módulo ou a identidade visual muda. Os ativos de instalação foram atualizados no cache offline. Revisão visual no portal e no PWA instalado ainda depende de publicação.
 
 ### Implementado nesta branch: navegação flutuante do PWA em telas pequenas
 

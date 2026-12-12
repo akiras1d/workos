@@ -1,4 +1,4 @@
-const CACHE='workos-install-v3';
+const CACHE='workos-install-v4';
 const OFFLINE='/offline.html';
 const PUBLIC_ASSETS=[OFFLINE,'/manifest.webmanifest','/workos-ribbon.svg','/favicon-light.ico','/favicon-dark.ico','/icons/icon-192.png','/icons/icon-512.png','/icons/icon-maskable-512.png','/icons/apple-touch-icon.png'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(PUBLIC_ASSETS)).then(()=>self.skipWaiting())));
