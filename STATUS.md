@@ -12,11 +12,15 @@
 
 Os itens abaixo são **decisões de design para implementação futura**, não alterações já publicadas. As imagens são estudos de composição: seus fundos e demais elementos ilustrativos não definem o fundo final do portal. Ao implementar, validar no layout real, em ambos os temas e em telas móveis.
 
-### Planejado: buscas das subpáginas com filtros
+### Implementado nesta branch: buscas das subpáginas com filtros na interface web
 
 - **Estilo:** neumorfismo. Usar uma barra elevada, com campo de busca e botão **Filtros**. O botão abre um menu dropdown para escolher filtros. Exibir cada filtro ativo em uma etiqueta independente abaixo da barra, por exemplo `Fabricante: Huawei ×`; o `×` remove somente aquele filtro. Busca e filtros atuam em conjunto.
 - **Aplicação inicial:** subpágina **Infraestrutura → Equipamentos**; considerar outras subpáginas com filtros independentes ao implementar.
 - **Referência:** ![Estudo da barra de busca em neumorfismo](docs/visual-concepts/busca-neumorfismo.png)
+
+**Implementação web (2026-12-11):** Barras com `data-filter-search="true"` usam a composição elevada do estudo em todas as larguras do navegador: lupa e campo dentro da cápsula, botão “Filtros” à direita e dropdown alinhado ao botão. Em Equipamentos, a categoria de filtro selecionada e os critérios ativos aparecem em cápsulas removíveis abaixo da barra. O CSS vítreo antigo dos filtros fica restrito ao PWA.
+
+**Padronização entre subpáginas (2026-12-12):** Planos, Documentação técnica e Carteiras agora marcam suas buscas com dropdown como filtradas, como já ocorria em Equipamentos, Pessoas e Operações. As buscas de Colaboradores, Setores e Departamentos, que têm critérios em cápsulas mas não dropdown, usam a mesma superfície elevada com botão de busca. Dicas Úteis conserva seu seletor nativo de tags dentro da mesma composição elevada. A aparência foi conferida nos temas claro e escuro em 390 px e 1280 px; as buscas principais dos módulos continuam reservadas ao estudo vítreo.
 
 ### Planejado: buscas principais sem filtros
 
