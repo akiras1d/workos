@@ -31,6 +31,7 @@ Os itens abaixo são **decisões de design para implementação futura**, não a
 - **Referência:** ![Estudo da cápsula vítrea nos temas claro e escuro](docs/visual-concepts/busca-vidro-claro-escuro.png)
 
 **Implementação (2026-12-12):** As buscas principais sem filtros usam a cápsula minimalista em vidro claro com texto escuro ou vidro fumê com texto claro na web e no PWA, em todas as larguras. A superfície acompanha sutilmente a cor da identidade visual, sem mostrar o atalho `⌘ K`. As buscas de subpáginas com critérios preservam o neumorfismo.
+**Ajuste visual (2026-12-12):** a marca Fita foi redesenhada com um traço contínuo e curvas arredondadas para preservar o formato do W no tamanho reduzido do cabeçalho.
 
 **Correção de sobreposição (2026-12-12):** As regras antigas de fundo sólido para campos de busca foram removidas de `public/style.css`, e a regra geral de entradas do tema escuro passou a excluir `type=search`. Assim, o campo fica transparente dentro da cápsula vítrea nos dois temas; campos de formulário comuns conservam sua aparência.
 
