@@ -2,7 +2,7 @@
 
 # Status do WorkOS
 
-- **Última Atualização:** 2026-12-11
+- **Última Atualização:** 2026-12-12
 - **Resumo do Estado Atual:** Portal estático com módulos, login e acesso via Supabase, sincronização do Notion e temas claro/escuro. A `main` inclui o catálogo autenticado de Dicas Úteis, o ajuste do filtro de busca e os arquivos de contexto para agentes. `preview` é a branch estável de testes.
 - **Últimas Alterações Realizadas:** O changelog de propostas visuais agora inclui os três estudos de navegação, com imagens em `docs/visual-concepts/`; nenhuma interface foi implementada. Anteriormente, `468fc20` mesclou o PR #32 (filtro de busca e contexto multi-ferramenta); `50d27bd` mesclou o PR #30 (catálogo de Dicas Úteis); `ccf1a33` criou `CONTEXTO.md`, `STATUS.md` e os links de ferramentas; `7e664fb` restringiu as regras escuras do filtro ao tema escuro; `061a0da` limitou o painel branco ao tema claro.
 - **Próximo Passo Imediato (Next Action):** Validar visualmente o menu de filtros autenticado nos temas claro e escuro, incluindo Equipamentos; para ativar o catálogo de Dicas Úteis, conferir a migração `supabase/012_useful_tips.sql`, publicar a Edge Function atualizada e executar a sincronização do tipo `dica`.
@@ -11,6 +11,17 @@
 ## Changelog planejado — identidade visual (2026-12-11)
 
 Os itens abaixo são **decisões de design para implementação futura**, não alterações já publicadas. As imagens são estudos de composição: seus fundos e demais elementos ilustrativos não definem o fundo final do portal. Ao implementar, validar no layout real, em ambos os temas e em telas móveis.
+
+### Planejado: formulários de login e cadastro (2026-12-12)
+
+- **Regra por ambiente:** interface web com neumorfismo em todas as larguras; PWA com morfismo vítreo em todas as larguras. O estilo acompanha o ambiente, sem alterar a estrutura ou a função dos formulários.
+- **Regra por tema no PWA:** vidro claro e texto escuro no tema claro; vidro fumê e texto claro no tema escuro. Os fundos coloridos das imagens apenas demonstram a transparência, não definem o fundo do sistema.
+- **Layout 1 — login externo:** superfície única, elevada e ampla, com campos discretamente escavados e ação principal independente na web. No PWA, manter a mesma organização simples em um painel vítreo suspenso. Adaptar os campos reais de autenticação; o conteúdo ilustrativo das imagens não especifica os campos do login.
+- **Layout 2 — cadastros internos:** campos agrupados em módulos esculpidos, seleção de estado destacada quando aplicável e ação integrada ao rodapé. No PWA, usar a mesma hierarquia em camadas translúcidas. O cadastro de equipamentos é o exemplo inicial; aplicar a outros formulários internos conforme seus campos e ações reais.
+- **Responsividade:** campos em colunas quando houver espaço e em uma coluna em telas estreitas, com alvos confortáveis para toque, rótulos legíveis e foco visível.
+- **Referências:** ![Estudo de formulários neumórficos para web](docs/visual-concepts/formularios-neumorfismo.png) ![Estudo de formulários vítreos para PWA](docs/visual-concepts/formularios-vidro.png)
+
+**Estado:** estudo visual aprovado para implementação futura; nenhuma regra de formulário foi alterada nesta atualização.
 
 ### Implementado nesta branch: buscas das subpáginas com filtros na interface web
 
