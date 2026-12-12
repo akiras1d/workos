@@ -1,6 +1,6 @@
-const CACHE='workos-install-v1';
+const CACHE='workos-install-v4';
 const OFFLINE='/offline.html';
-const PUBLIC_ASSETS=[OFFLINE,'/manifest.webmanifest','/workos-logo.svg','/icons/icon-192.png','/icons/icon-512.png','/icons/icon-maskable-512.png','/icons/apple-touch-icon.png'];
+const PUBLIC_ASSETS=[OFFLINE,'/manifest.webmanifest','/workos-ribbon.svg','/favicon-light.ico','/favicon-dark.ico','/icons/icon-192.png','/icons/icon-512.png','/icons/icon-maskable-512.png','/icons/apple-touch-icon.png'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(PUBLIC_ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('workos-install-')&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{

@@ -367,3 +367,9 @@ html[data-theme="light"] .useful-tips-controls>select{background:hsl(var(--ident
 html[data-theme="dark"] .useful-tips-controls>select{background:hsl(var(--identity-hue) 20% 14%);border:1px solid hsl(var(--identity-hue) 17% 23%);box-shadow:3px 3px 7px rgb(0 0 0 / .35),-3px -3px 7px hsl(var(--identity-hue) 19% 22% / .5)}
 html .useful-tips-controls:focus-within{outline:2px solid var(--identity-solid);outline-offset:3px}
 @media(max-width:750px){html .useful-tips-controls{min-height:56px;padding:5px 6px 5px 10px;gap:5px}html .useful-tips-controls::before{left:19px;width:18px;height:18px}html .useful-tips-controls>input[type=search]{height:44px;padding-left:36px;font-size:12px}html .useful-tips-controls>select{height:44px;max-width:40%;padding:0 7px;font-size:11px}}
+
+/* Transparent ribbon mark follows the active page identity in web and PWA headers. */
+.brand-ribbon{display:block;flex:none;background:var(--identity-solid);-webkit-mask:url("workos-ribbon.svg") center/contain no-repeat;mask:url("workos-ribbon.svg") center/contain no-repeat}
+.brand-logo.brand-ribbon{width:38px;height:32px}
+.intro>.brand .brand-ribbon{background:var(--identity-pale)}
+@media(max-width:750px){.intro>.brand .brand-logo.brand-ribbon{width:30px;height:25px}}
