@@ -21,7 +21,9 @@ Os itens abaixo são **decisões de design para implementação futura**, não a
 - **Responsividade:** campos em colunas quando houver espaço e em uma coluna em telas estreitas, com alvos confortáveis para toque, rótulos legíveis e foco visível.
 - **Referências:** ![Estudo de formulários neumórficos para web](docs/visual-concepts/formularios-neumorfismo.png) ![Estudo de formulários vítreos para PWA](docs/visual-concepts/formularios-vidro.png)
 
-**Estado:** estudo visual aprovado para implementação futura; nenhuma regra de formulário foi alterada nesta atualização.
+**Implementação inicial (2026-12-12):** O login existente usa superfície elevada neumórfica na web e vidro claro ou fumê no PWA, conforme o tema, em todas as larguras. `public/forms.css` também define a composição modular de campos, grupos e ações para futuros formulários internos. O projeto ainda não oferece um formulário de cadastro de equipamentos nem outro fluxo interno de criação; portanto, essa parte visual entrará em uso quando o formulário real for desenvolvido. A autenticação e as buscas existentes não foram modificadas. Conferência visual no PWA instalado e no navegador permanece pendente.
+**Correção de navegação (2026-12-12):** O botão hambúrguer flutuante do PWA foi colocado dentro do portal autenticado e permanece oculto no login. A navegação web já pertence ao portal; ao sair, ambos os menus são recolhidos antes da próxima sessão.
+**Ajuste do botão de login (2026-12-12):** “Entrar no WorkOS” ganhou relevo destacado na web, com gradiente, borda e sombra de base. No PWA, o botão usa superfície translúcida com reflexo suave, clara ou fumê conforme o tema. As regras valem em todas as larguras e preservam contraste, foco e estados de interação.
 
 ### Implementado nesta branch: buscas das subpáginas com filtros na interface web
 
