@@ -22,6 +22,7 @@ Os itens abaixo são **decisões de design para implementação futura**, não a
 - **Referências:** ![Estudo de formulários neumórficos para web](docs/visual-concepts/formularios-neumorfismo.png) ![Estudo de formulários vítreos para PWA](docs/visual-concepts/formularios-vidro.png)
 
 **Implementação inicial (2026-12-12):** O login existente usa superfície elevada neumórfica na web e vidro claro ou fumê no PWA, conforme o tema, em todas as larguras. `public/forms.css` também define a composição modular de campos, grupos e ações para futuros formulários internos. O projeto ainda não oferece um formulário de cadastro de equipamentos nem outro fluxo interno de criação; portanto, essa parte visual entrará em uso quando o formulário real for desenvolvido. A autenticação e as buscas existentes não foram modificadas. Conferência visual no PWA instalado e no navegador permanece pendente.
+**Correção de navegação (2026-12-12):** O botão hambúrguer flutuante do PWA foi colocado dentro do portal autenticado e permanece oculto no login. A navegação web já pertence ao portal; ao sair, ambos os menus são recolhidos antes da próxima sessão.
 
 ### Implementado nesta branch: buscas das subpáginas com filtros na interface web
 

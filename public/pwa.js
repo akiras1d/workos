@@ -4,7 +4,7 @@
  const applyMode=()=>document.documentElement.classList.toggle('pwa-mode',standalone());
  const setup=()=>{
   applyMode();
-  const navToggle=document.createElement('button');navToggle.type='button';navToggle.className='pwa-nav-toggle';navToggle.setAttribute('aria-label','Abrir navegação');navToggle.setAttribute('aria-controls','sidebar');navToggle.setAttribute('aria-expanded','false');navToggle.innerHTML='<span class="pwa-nav-toggle-icon" aria-hidden="true"></span>';document.body.append(navToggle);
+  const navToggle=document.createElement('button');navToggle.type='button';navToggle.className='pwa-nav-toggle';navToggle.setAttribute('aria-label','Abrir navegação');navToggle.setAttribute('aria-controls','sidebar');navToggle.setAttribute('aria-expanded','false');navToggle.innerHTML='<span class="pwa-nav-toggle-icon" aria-hidden="true"></span>';document.getElementById('portal').append(navToggle);
   const sidebar=document.getElementById('sidebar');
   const closeNav=()=>{sidebar?.classList.remove('pwa-nav-open');navToggle.setAttribute('aria-expanded','false');navToggle.setAttribute('aria-label','Abrir navegação');};
   navToggle.onclick=()=>{const open=navToggle.getAttribute('aria-expanded')!=='true';sidebar?.classList.toggle('pwa-nav-open',open);navToggle.setAttribute('aria-expanded',String(open));navToggle.setAttribute('aria-label',open?'Fechar navegação':'Abrir navegação');};
