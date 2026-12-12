@@ -24,11 +24,13 @@ Os itens abaixo são **decisões de design para implementação futura**, não a
 
 **Ampliação ao PWA (2026-12-12):** A mesma barra neumórfica de busca das subpáginas, com botão de filtros e cápsulas de critérios quando disponíveis, agora vale no PWA em todas as larguras. O bloco antigo de estilo vítreo dos filtros foi removido; as buscas principais dos módulos continuam separadas.
 
-### Planejado: buscas principais sem filtros
+### Implementado nesta branch: buscas principais sem filtros
 
 - **Estilo:** cápsula minimalista em morfismo vítreo. A mesma estrutura terá vidro claro e texto escuro no tema claro, e vidro fumê e texto claro no tema escuro. Usar apenas lupa e campo de busca; remover a indicação de atalho `⌘ K`, pois essa função não existe.
 - **Aplicação:** barras de busca principais dos módulos que não possuem filtros.
 - **Referência:** ![Estudo da cápsula vítrea nos temas claro e escuro](docs/visual-concepts/busca-vidro-claro-escuro.png)
+
+**Implementação (2026-12-12):** As buscas principais sem filtros usam a cápsula minimalista em vidro claro com texto escuro ou vidro fumê com texto claro na web e no PWA, em todas as larguras. A superfície acompanha sutilmente a cor da identidade visual, sem mostrar o atalho `⌘ K`. As buscas de subpáginas com critérios preservam o neumorfismo.
 
 ### Planejado: seletor de aparência
 
