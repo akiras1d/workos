@@ -49,7 +49,7 @@ test('service worker caches only public installation assets and falls back offli
  const context=vm.createContext({self,URL,Response,caches:{async open(){return cache},async match(path){return cache.match(path)},async keys(){return ['workos-install-v0','unrelated']},async delete(key){deleted.push(key)}},async fetch(){if(!online)throw Error('offline');return new Response('ONLINE')}});
  vm.runInContext(read('sw.js'),context);
  let task;listeners.install({waitUntil(promise){task=promise}});await task;
- assert.deepEqual(cached,['/offline.html','/manifest.webmanifest','/workos-logo.svg','/icons/icon-192.png','/icons/icon-512.png','/icons/icon-maskable-512.png','/icons/apple-touch-icon.png']);
+ assert.deepEqual(cached,['/offline.html','/manifest.webmanifest','/workos-ribbon.svg','/favicon-light.ico','/favicon-dark.ico','/icons/icon-192.png','/icons/icon-512.png','/icons/icon-maskable-512.png','/icons/apple-touch-icon.png']);
  assert.ok(!cached.includes('/app.js'));
  listeners.activate({waitUntil(promise){task=promise}});await task;
  assert.equal(claimed,true);assert.deepEqual(deleted,['workos-install-v0']);
