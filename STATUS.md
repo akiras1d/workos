@@ -20,6 +20,8 @@ Os itens abaixo são **decisões de design para implementação futura**, não a
 
 **Implementação web (2026-12-11):** Barras com `data-filter-search="true"` usam a composição elevada do estudo em todas as larguras do navegador: lupa e campo dentro da cápsula, botão “Filtros” à direita e dropdown alinhado ao botão. Em Equipamentos, a categoria de filtro selecionada e os critérios ativos aparecem em cápsulas removíveis abaixo da barra. O CSS vítreo antigo dos filtros fica restrito ao PWA.
 
+**Padronização entre subpáginas (2026-12-12):** Planos, Documentação técnica e Carteiras agora marcam suas buscas com dropdown como filtradas, como já ocorria em Equipamentos, Pessoas e Operações. As buscas de Colaboradores, Setores e Departamentos, que têm critérios em cápsulas mas não dropdown, usam a mesma superfície elevada com botão de busca. Dicas Úteis conserva seu seletor nativo de tags dentro da mesma composição elevada. A aparência foi conferida nos temas claro e escuro em 390 px e 1280 px; as buscas principais dos módulos continuam reservadas ao estudo vítreo.
+
 ### Planejado: buscas principais sem filtros
 
 - **Estilo:** cápsula minimalista em morfismo vítreo. A mesma estrutura terá vidro claro e texto escuro no tema claro, e vidro fumê e texto claro no tema escuro. Usar apenas lupa e campo de busca; remover a indicação de atalho `⌘ K`, pois essa função não existe.
