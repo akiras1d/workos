@@ -32,6 +32,8 @@ Os itens abaixo são **decisões de design para implementação futura**, não a
 
 **Implementação (2026-12-12):** As buscas principais sem filtros usam a cápsula minimalista em vidro claro com texto escuro ou vidro fumê com texto claro na web e no PWA, em todas as larguras. A superfície acompanha sutilmente a cor da identidade visual, sem mostrar o atalho `⌘ K`. As buscas de subpáginas com critérios preservam o neumorfismo.
 
+**Correção de sobreposição (2026-12-12):** As regras antigas de fundo sólido para campos de busca foram removidas de `public/style.css`, e a regra geral de entradas do tema escuro passou a excluir `type=search`. Assim, o campo fica transparente dentro da cápsula vítrea nos dois temas; campos de formulário comuns conservam sua aparência.
+
 ### Planejado: seletor de aparência
 
 - **Estilo:** morfismo vítreo no controle e no painel de cores. Vidro claro com texto escuro no tema claro; vidro fumê com texto claro no tema escuro. Preservar as ações **Claro**, **Escuro**, **Cores** e restaurar cor, com indicação legível do tema e da cor selecionados.

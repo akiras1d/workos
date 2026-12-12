@@ -97,7 +97,7 @@ html[data-theme="dark"]{
 html[data-theme="dark"] :is(body,.workspace){background:var(--surface-canvas)}
 html[data-theme="dark"] :is(header,.login-panel){background:var(--surface-header);border-color:var(--surface-line)}
 html[data-theme="dark"] .intro{background:var(--surface-sidebar);border-color:var(--surface-sidebar-line)}
-html[data-theme="dark"] :is(input,.card,.page-row,.module-overview,.module-destination,.module-resources,.module-recent-item,.module-search-item,.directory-result,.article details,.search-filter-popup,.module-source){background:var(--surface-panel);border-color:var(--surface-line)}
+html[data-theme="dark"] :is(input:not([type=search]),.card,.page-row,.module-overview,.module-destination,.module-resources,.module-recent-item,.module-search-item,.directory-result,.article details,.search-filter-popup,.module-source){background:var(--surface-panel);border-color:var(--surface-line)}
 html[data-theme="dark"] .featured-destination{background:linear-gradient(140deg,var(--surface-panel),var(--surface-header))}
 html[data-theme="dark"] :is(.module-destination:hover,.module-recent-item:hover,.module-search-item:hover,.page-row:hover,.card:hover){background:var(--surface-hover)}
 html[data-theme="dark"] :is(.destination-action,.card-bottom,.module-reference,.module-overview>div,.module-overview .module-updated){border-color:var(--surface-line)}
