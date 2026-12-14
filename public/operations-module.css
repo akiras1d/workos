@@ -40,7 +40,46 @@ html.pwa-mode[data-theme="dark"] .operations-module{
 .operations-module :is(.module-banner p,.people-metric>small,.people-metrics-note){color:var(--operations-muted)}
 .operations-module :is(.module-banner .eyebrow,.people-metric>span){color:var(--identity-text)}
 .operations-module .people-metric{border-radius:16px;min-height:136px}
+/* Subpáginas de Operações: a superfície acompanha o modo e a identidade atual. */
+.operations-module .module-destination{
+  background:var(--operations-surface);
+  border:1px solid var(--operations-border);
+  border-radius:16px;
+  box-shadow:var(--operations-shadow);
+  color:var(--operations-ink);
+  transition:background-color .16s,border-color .16s,box-shadow .16s;
+}
+.operations-module .module-destination:hover{transform:none}
+.operations-module .module-destination .destination-copy h3{color:var(--operations-ink)}
+.operations-module .module-destination .destination-copy p{color:var(--operations-muted)}
+.operations-module .module-destination .destination-action{
+  color:var(--operations-ink);
+  border-top-color:color-mix(in srgb,var(--operations-ink) 15%,transparent);
+}
+.operations-module .module-destination .destination-icon{
+  background:var(--identity-soft);
+  color:var(--identity-text);
+  border:1px solid var(--identity-border);
+}
+html[data-theme="light"]:not(.pwa-mode) .operations-module .module-destination:hover{
+  background:hsl(var(--identity-hue) 20% 90%);
+  border-color:hsl(var(--identity-hue) 18% 85%);
+}
+html[data-theme="dark"]:not(.pwa-mode) .operations-module .module-destination:hover{
+  background:hsl(var(--identity-hue) 22% 20%);
+  border-color:hsl(var(--identity-hue) 20% 29%);
+}
+html[data-theme="light"].pwa-mode .operations-module .module-destination:hover{
+  background:hsl(var(--identity-hue) 25% 89% / .84);
+}
+html[data-theme="dark"].pwa-mode .operations-module .module-destination:hover{
+  background:hsl(var(--identity-hue) 27% 29% / .84);
+}
 html.pwa-mode .operations-module :is(.module-symbol,.module-source,.module-banner,.module-banner-art,.people-metric){
+  -webkit-backdrop-filter:blur(22px) saturate(145%);
+  backdrop-filter:blur(22px) saturate(145%);
+}
+html.pwa-mode .operations-module .module-destination{
   -webkit-backdrop-filter:blur(22px) saturate(145%);
   backdrop-filter:blur(22px) saturate(145%);
 }
