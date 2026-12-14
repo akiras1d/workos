@@ -4,7 +4,7 @@
   --operations-border:hsl(var(--identity-hue) 16% 88%);
   --operations-ink:#263447;
   --operations-muted:#536477;
-  --operations-shadow:7px 8px 19px hsl(var(--identity-hue) 22% 62% / .2),-5px -5px 15px rgb(255 255 255 / .8);
+  --operations-shadow:7px 8px 19px hsl(var(--identity-hue) 22% 62% / .2),-5px -5px 15px hsl(var(--identity-hue) 42% 96% / .8);
 }
 html[data-theme="dark"] .module-styled-header{
   --operations-surface:hsl(var(--identity-hue) 20% 14%);
