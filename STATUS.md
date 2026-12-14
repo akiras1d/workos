@@ -13,7 +13,7 @@
 - **Escopo:** apenas o card que abre a subpágina Equipamentos no módulo Infraestrutura; os demais cards de destino conservam o estilo atual.
 - **Estilo:** relevo neumórfico na web e vidro claro/fumê no PWA, ambos em todas as larguras e com contraste de texto ajustado ao tema.
 - **Arquivos:** `public/modules.js`, `public/infrastructure-card.css` e `public/index.html`.
-- **Hover (2026-12-14):** o card foi excluído das regras globais antigas de destaque. O novo hover altera somente a superfície e a sombra conforme o tema, mantendo texto e ícone legíveis; os demais destinos conservam o hover anterior.
+- **Hover (2026-12-14):** o destaque antigo foi removido de todos os cards de subpáginas. Equipamentos usa a nova regra, que altera superfície e sombra conforme o tema e mantém texto e ícone legíveis. Os demais cards aguardam seus estilos futuros sem o hover antigo.
 - **Verificação:** suíte local passou (95/95). Próximo passo: conferir visualmente a prévia nos temas claro e escuro, na web e no PWA.
 
 ## Changelog planejado — identidade visual (2026-12-11)
