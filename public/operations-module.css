@@ -1,0 +1,47 @@
+/* Operações: cabeçalho, visão do módulo e indicadores. */
+.operations-module{
+  --operations-surface:hsl(var(--identity-hue) 18% 95%);
+  --operations-border:hsl(var(--identity-hue) 16% 88%);
+  --operations-ink:#263447;
+  --operations-muted:#536477;
+  --operations-shadow:7px 8px 19px hsl(var(--identity-hue) 22% 62% / .2),-5px -5px 15px rgb(255 255 255 / .8);
+}
+html[data-theme="dark"] .operations-module{
+  --operations-surface:hsl(var(--identity-hue) 20% 14%);
+  --operations-border:hsl(var(--identity-hue) 18% 23%);
+  --operations-ink:#eef2fa;
+  --operations-muted:#b4c2d4;
+  --operations-shadow:8px 9px 20px rgb(0 0 0 / .34),-4px -4px 12px hsl(var(--identity-hue) 18% 27% / .35);
+}
+html.pwa-mode[data-theme="light"] .operations-module{
+  --operations-surface:rgb(249 252 255 / .72);
+  --operations-border:rgb(255 255 255 / .9);
+  --operations-ink:#1b2940;
+  --operations-muted:#52647c;
+  --operations-shadow:0 14px 30px rgb(31 48 73 / .16),inset 0 1px rgb(255 255 255 / .9);
+}
+html.pwa-mode[data-theme="dark"] .operations-module{
+  --operations-surface:color-mix(in srgb,hsl(var(--identity-hue) 43% 35% / .76) 28%,rgb(22 33 53 / .78));
+  --operations-border:color-mix(in srgb,var(--identity-pale) 24%,rgb(216 231 255 / .28));
+  --operations-ink:#f1f5fc;
+  --operations-muted:#c3cedd;
+  --operations-shadow:0 14px 30px rgb(0 4 14 / .36),inset 0 1px rgb(255 255 255 / .16);
+}
+.operations-module :is(.module-symbol,.module-source,.module-banner,.module-banner-art,.people-metric){
+  background:var(--operations-surface);
+  border:1px solid var(--operations-border);
+  box-shadow:var(--operations-shadow);
+  color:var(--operations-ink);
+}
+.operations-module .module-banner{border-radius:20px;overflow:hidden}
+.operations-module .module-source{border-radius:11px;color:var(--identity-text)}
+.operations-module .module-symbol,.operations-module .module-banner-art{color:var(--identity-text)}
+.operations-module :is(.module-identity h1,.module-banner h2,.people-metric>strong){color:var(--operations-ink)}
+.operations-module :is(.module-banner p,.people-metric>small,.people-metrics-note){color:var(--operations-muted)}
+.operations-module :is(.module-banner .eyebrow,.people-metric>span){color:var(--identity-text)}
+.operations-module .people-metric{border-radius:16px;min-height:136px}
+html.pwa-mode .operations-module :is(.module-symbol,.module-source,.module-banner,.module-banner-art,.people-metric){
+  -webkit-backdrop-filter:blur(22px) saturate(145%);
+  backdrop-filter:blur(22px) saturate(145%);
+}
+@media(max-width:600px){.operations-module .people-metric{min-height:0}}
