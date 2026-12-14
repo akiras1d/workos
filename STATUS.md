@@ -12,6 +12,17 @@
 
 Os itens abaixo são **decisões de design para implementação futura**, não alterações já publicadas. As imagens são estudos de composição: seus fundos e demais elementos ilustrativos não definem o fundo final do portal. Ao implementar, validar no layout real, em ambos os temas e em telas móveis.
 
+### Em implementação: card de equipamentos (2026-12-14)
+
+- **Layout escolhido:** opção 1, visão operacional compacta, em todas as larguras da web e do PWA. A hierarquia de nome, POP, status, tipo, modelo, clientes, IP e localização é a mesma nos dois ambientes.
+- **Estilo por ambiente:** relevo neumórfico na web; vidro claro ou fumê no PWA conforme o tema, mantendo a identidade visual da página.
+- **Informações adicionais:** o botão `(i)` abre um popover com MAC, porta HTTP, porta SSH e uma seção de credenciais bloqueada. Enquanto o popover estiver aberto, apenas o card selecionado fica nítido.
+- **Confirmação de identidade:** o olho das credenciais inicia um aviso breve e um formulário central de confirmação da senha de login. A janela recebe foco e o fundo fica desfocado. A opção **Manter acesso nesta sessão** dispensa novas confirmações até sair da conta; o logout remove a autorização. A senha do equipamento permanece coberta até o usuário tocar no olho.
+- **Aviso de sucesso:** toast no canto inferior direito por cerca de cinco segundos, com texto dependente da opção de permanência.
+- **Referência:** ![Estudo do fluxo de acesso no card de equipamentos](docs/visual-concepts/equipamentos-card-acesso.png)
+
+**Estado:** implementação em branch de trabalho. A interface e os testes locais foram concluídos; a ativação em produção depende da migrações `supabase/013_equipment_credentials.sql` e `supabase/014_restrict_equipment_credentials.sql`, além da função `supabase/functions/equipment-credentials`. Não publicar a interface antes da atualização do Supabase.
+
 ### Planejado: formulários de login e cadastro (2026-12-12)
 
 - **Regra por ambiente:** interface web com neumorfismo em todas as larguras; PWA com morfismo vítreo em todas as larguras. O estilo acompanha o ambiente, sem alterar a estrutura ou a função dos formulários.
