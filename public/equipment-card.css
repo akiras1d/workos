@@ -53,3 +53,9 @@ html[data-theme="dark"] .equipment-page .collaborators-metric[aria-pressed="true
 .equipment-secure h5{display:flex;align-items:center;gap:7px}
 .equipment-password-eye{display:grid;place-items:center}
 .equipment-info-button .equipment-glyph,.equipment-copy-button .equipment-glyph{width:19px;height:19px}
+.equipment-page .equipment-cities{margin:24px 0 30px}
+.equipment-page .equipment-cities .collaborators-section-title{margin-top:0}
+.equipment-page .equipment-city-metrics{grid-template-columns:repeat(4,minmax(0,1fr))}
+.equipment-page .equipment-cities .collaborators-note{margin:10px 0 0}
+@media(max-width:750px){.equipment-page .equipment-city-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.equipment-page .equipment-city-metrics{grid-template-columns:1fr}}

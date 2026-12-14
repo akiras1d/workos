@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {equipmentCard,equipmentClientsLabel,equipmentModelRule,equipmentRows,popLabel} from '../public/equipment.js';
+import {equipmentCard,equipmentCities,equipmentClientsLabel,equipmentInCity,equipmentModelRule,equipmentRows,popLabel} from '../public/equipment.js';
 import {normalizeRecord} from '../supabase/workos-directory-sync.mjs';
 
 test('POP names are resolved from the Notion relation and shortened for card subtitles',()=>{
@@ -17,6 +17,22 @@ test('POP names are resolved from the Notion relation and shortened for card sub
   assert.equal(sensitive.hasCredentials,true);assert.equal('password' in sensitive,false);assert.equal('login' in sensitive,false);
   assert.equal(equipmentRows({rows:[{kind:'equipamento',notion_id:'eq-3',name:'AP sem indicador',profile:{}}]})[0].hasCredentials,true);
   assert.equal(equipmentRows({rows:[{kind:'equipamento',notion_id:'eq-4',name:'AP sem credenciais',profile:{hasCredentials:false}}]})[0].hasCredentials,false);
+});
+
+test('city blocks derive equipment membership from related POP records',()=>{
+  assert.deepEqual(equipmentCities,['Valparaíso','Mirandópolis','Pereira Barreto','Guaraçaí','Lavínia','Flórida Paulista','Araçatuba']);
+  const rows=equipmentRows({rows:[
+    {kind:'pop',notion_id:'pop-1',name:'POP Centro',profile:{city:'Valparaíso'}},
+    {kind:'pop',notion_id:'pop-2',name:'POP Norte',profile:{city:'Araçatuba'}},
+    {kind:'pop',notion_id:'pop-3',name:'POP Sul',profile:{city:'Valparaíso'}},
+    {kind:'equipamento',notion_id:'eq-1',name:'AP 1',profile:{pop_ids:['pop-1','pop-2','pop-3'],status:'Em operação'}},
+    {kind:'equipamento',notion_id:'eq-2',name:'AP 2',profile:{pop_ids:['missing'],status:'Reserva'}}
+  ]});
+  assert.deepEqual(rows[0].cities,['Valparaíso','Araçatuba']);
+  assert.equal(equipmentInCity(rows[0],'valparaiso'),true);
+  assert.equal(equipmentInCity(rows[0],'Araçatuba'),true);
+  assert.equal(equipmentInCity(rows[1],'Valparaíso'),false);
+  assert.equal(rows.filter(row=>row.status==='Em operação'&&equipmentInCity(row,'Valparaíso')).length,1);
 });
 
 test('equipment import keeps its POP relation and POP records use the correct title',()=>{
@@ -65,4 +81,35 @@ test('AP models show their color and connected-client capacity',()=>{
     assert.match(text,/Ubiquiti NanoStation Loco M5/);
     assert.match(text,/0\/5 clientes/);
   }finally{globalThis.document=previous;}
+});
+
+test('city cards filter the gallery and combine with status',async()=>{
+ const previous=globalThis.document;
+ const make=tag=>({tag,className:'',children:[],dataset:{},style:{},textContent:'',value:'',attributes:{},append(...nodes){this.children.push(...nodes)},replaceChildren(...nodes){this.children=nodes},setAttribute(name,value){this.attributes[name]=value},getAttribute(name){return this.attributes[name]},querySelector(selector){return descendants(this).find(node=>node.tag===selector)},get firstChild(){return this.children[0]},get childNodes(){return this.children},focus(){}});
+ globalThis.document={createElement:make};
+ try{
+  const {renderEquipment}=await import('../public/equipment.js');
+  const root=renderEquipment({loadDirectory:async()=>({readyTypes:['equipamento','pop'],rows:[
+   {kind:'pop',notion_id:'pop-1',name:'POP A',profile:{city:'Valparaíso'}},
+   {kind:'pop',notion_id:'pop-2',name:'POP B',profile:{city:'Araçatuba'}},
+   {kind:'equipamento',notion_id:'eq-1',name:'AP A',profile:{pop_ids:['pop-1'],status:'Em operação'}},
+   {kind:'equipamento',notion_id:'eq-2',name:'AP B',profile:{pop_ids:['pop-2'],status:'Reserva'}}
+  ]})});
+  await new Promise(resolve=>setImmediate(resolve));
+  const find=cls=>descendants(root).find(node=>node.className?.split(' ').includes(cls));
+  const cityButtons=find('equipment-city-metrics').children;
+  const gallery=find('collaborators-gallery');
+  assert.equal(gallery.children.length,2);
+  cityButtons[0].onclick();
+  assert.equal(cityButtons[0].getAttribute('aria-pressed'),'true');
+  assert.equal(gallery.children.length,1);
+  assert.equal(descendants(gallery.children[0]).some(node=>node.tag==='h3'&&node.textContent==='AP A'),true);
+  const statusButtons=find('organization-metrics').children;
+  statusButtons[3].onclick();
+  assert.equal(gallery.children.length,1);
+  assert.equal(descendants(gallery.children[0]).some(node=>node.className==='empty'),true);
+  cityButtons[0].onclick();
+  assert.equal(cityButtons[0].getAttribute('aria-pressed'),'false');
+  assert.equal(descendants(gallery.children[0]).some(node=>node.tag==='h3'&&node.textContent==='AP B'),true);
+ }finally{globalThis.document=previous}
 });
