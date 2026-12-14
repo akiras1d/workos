@@ -3,8 +3,8 @@
   --occ-surface:hsl(var(--identity-hue) 18% 95%);
   --occ-border:hsl(var(--identity-hue) 16% 88%);
   --occ-ink:#263447;
-  --occ-shadow:7px 8px 19px hsl(var(--identity-hue) 22% 62% / .2),-5px -5px 15px rgb(255 255 255 / .8);
-  --occ-inset:inset 3px 3px 7px hsl(var(--identity-hue) 18% 68% / .18),inset -3px -3px 7px rgb(255 255 255 / .85);
+  --occ-shadow:7px 8px 19px hsl(var(--identity-hue) 22% 62% / .2),-5px -5px 15px hsl(var(--identity-hue) 42% 96% / .8);
+  --occ-inset:inset 3px 3px 7px hsl(var(--identity-hue) 18% 68% / .18),inset -3px -3px 7px hsl(var(--identity-hue) 42% 96% / .85);
 }
 html[data-theme="dark"] .operations-occurrences-page{
   --occ-surface:hsl(var(--identity-hue) 20% 14%);

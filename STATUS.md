@@ -139,3 +139,5 @@ Os itens abaixo são **decisões de design para implementação futura**, não a
 **Ajuste dos indicadores de Ocorrências (2026-12-14):** Removido o contorno dos cards de indicadores, inclusive do selecionado. A matiz própria de cada status permanece no fundo e o relevo continua diferenciando os estados. Ajuste restrito a `public/operations-occurrences.css` na PR #52.
 
 **Ocorrências — resumo do filtro (2026-12-14):** A linha textual redundante abaixo dos indicadores, como “Aberta · 1 registros.”, deixa de ser renderizada em Ocorrências. O estado selecionado continua visível no card e a contagem da lista permanece; Tarefas conserva seu comportamento atual. Ajuste em `public/operations.js` na PR #52.
+
+**Ocorrências — relevo claro por matiz (2026-12-14):** A luz externa e interna dos indicadores e do cabeçalho claro também passam a seguir `--identity-hue`, alinhando a PR #52 à regra global proposta na PR #54.
