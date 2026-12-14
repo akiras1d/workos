@@ -22,6 +22,7 @@ Os itens abaixo são **decisões de design para implementação futura**, não a
 - **Referência:** ![Estudo do fluxo de acesso no card de equipamentos](docs/visual-concepts/equipamentos-card-acesso.png)
 
 **Estado:** implementação em branch de trabalho. A interface e os testes locais foram concluídos; a ativação em produção depende da migrações `supabase/013_equipment_credentials.sql` e `supabase/014_restrict_equipment_credentials.sql`, além da função `supabase/functions/equipment-credentials`. Não publicar a interface antes da atualização do Supabase.
+**Correção de testes (2026-12-14):** `test/modules.test.mjs` separa agora o módulo Pessoas, que não possui busca de páginas, do módulo Documentação, cuja busca continua limitada às próprias páginas. A suíte completa passou (92/92).
 
 ### Planejado: formulários de login e cadastro (2026-12-12)
 
