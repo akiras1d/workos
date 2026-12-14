@@ -19,3 +19,16 @@ html .collaborators-page .equipment-card .equipment-info-button[aria-expanded="t
 html .collaborators-page .equipment-card:hover :is(h3,h4,.equipment-subtitle,.equipment-line,.equipment-line a,.equipment-actions){color:inherit}
 html .collaborators-page .equipment-card .equipment-popover{color:var(--equipment-ink)}
 html .collaborators-page .equipment-card .equipment-popover h4{color:var(--equipment-ink)}
+
+/* Equipment confirmation and metrics are intentionally scoped to this workflow. */
+.equipment-confirm{overflow:visible}
+.equipment-confirm .equipment-password-field input:focus,.equipment-confirm .equipment-password-field input:focus-visible{outline:none!important;box-shadow:none!important}
+.equipment-confirm .equipment-confirm-actions .primary{display:inline-flex;align-items:center;justify-content:center;line-height:1.2}
+.equipment-confirm .equipment-toast{position:fixed;right:20px;bottom:20px;z-index:1}
+html[data-theme="light"] .equipment-page .collaborators-metric{background:hsl(var(--identity-hue) 18% 95%);border-color:hsl(var(--identity-hue) 16% 88%);color:#203044;box-shadow:6px 7px 15px hsl(var(--identity-hue) 22% 62% / .2),-4px -4px 12px rgb(255 255 255 / .8)}
+html[data-theme="light"] .equipment-page .collaborators-metric[aria-pressed="true"]{background:hsl(var(--identity-hue) 20% 90%);border-color:hsl(var(--identity-hue) 18% 87%);color:#203044;box-shadow:inset 3px 3px 8px hsl(var(--identity-hue) 20% 65% / .28),inset -3px -3px 8px rgb(255 255 255 / .85)}
+html[data-theme="dark"] .equipment-page .collaborators-metric{background:hsl(var(--identity-hue) 20% 14%);border-color:hsl(var(--identity-hue) 18% 23%);color:#eef2fa;box-shadow:7px 8px 17px rgb(0 0 0 / .34),-3px -3px 10px hsl(var(--identity-hue) 18% 27% / .35)}
+html[data-theme="dark"] .equipment-page .collaborators-metric[aria-pressed="true"]{background:hsl(var(--identity-hue) 22% 20%);border-color:hsl(var(--identity-hue) 18% 23%);color:#eef2fa;box-shadow:inset 3px 3px 8px rgb(0 0 0 / .32),inset -3px -3px 8px hsl(var(--identity-hue) 18% 27% / .45)}
+.equipment-page .collaborators-metric[aria-pressed="true"]{padding:18px;gap:14px;border-radius:12px}
+.equipment-page .collaborators-metric[aria-pressed="true"] strong{font-size:28px;letter-spacing:normal;line-height:normal}
+@media(max-width:650px){.equipment-confirm .equipment-toast{right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px))}}

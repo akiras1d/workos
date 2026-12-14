@@ -2,14 +2,15 @@ export const eyeIcon=visible=>'<svg viewBox="0 0 24 24" width="18" height="18" f
 const E=(tag,text,cls)=>{const node=document.createElement(tag);if(text!=null)node.textContent=text;if(cls)node.className=cls;return node};
 
 export function createEquipmentAccess(verify){
- const grantKey='workos-equipment-unlock';let toastTimer=0,notice=null;
+ const grantKey='workos-equipment-unlock';let toastTimer=0,notice=null,toastHost=null;
  const toast=(message,kind='info',duration=5000)=>{
   clearTimeout(toastTimer);notice?.remove();notice=E('div',message,'equipment-toast equipment-toast--'+kind);
-  notice.setAttribute('role','status');document.body.append(notice);
+  notice.setAttribute('role','status');(toastHost||document.body).append(notice);
   toastTimer=setTimeout(()=>{notice?.remove();notice=null},duration);
  };
  const confirmPassword=()=>new Promise(resolve=>{
   const dialog=E('dialog',null,'equipment-confirm');
+  toastHost=dialog;if(notice)dialog.append(notice);
   const form=E('form',null,'equipment-confirm-form');form.method='dialog';
   const title=E('h2','Confirmar identidade'),help=E('p','Digite sua senha de login para consultar as credenciais deste equipamento.');
   const label=E('label','Senha de login');const field=E('div',null,'equipment-password-field'),input=E('input'),eye=E('button',null,'equipment-password-eye');eye.innerHTML=eyeIcon(false);
@@ -19,7 +20,7 @@ export function createEquipmentAccess(verify){
   const rememberLabel=E('label',null,'equipment-remember'),remember=E('input');remember.type='checkbox';rememberLabel.append(remember,E('span','Manter acesso nesta sessão'));
   const actions=E('div',null,'equipment-confirm-actions'),cancel=E('button','Cancelar'),submit=E('button','Confirmar','primary');cancel.type='button';submit.type='submit';
   actions.append(cancel,submit);form.append(title,help,label,field,rememberLabel,actions);dialog.append(form);document.body.append(dialog);
-  const finish=value=>{dialog.close();dialog.remove();resolve(value)};
+  const finish=value=>{toastHost=null;if(notice)document.body.append(notice);dialog.close();dialog.remove();resolve(value)};
   cancel.onclick=()=>finish(null);dialog.oncancel=event=>{event.preventDefault();finish(null)};
   form.onsubmit=event=>{event.preventDefault();finish({password:input.value,remember:remember.checked});input.value=''};
   dialog.showModal();input.focus();
@@ -29,7 +30,7 @@ export function createEquipmentAccess(verify){
   async reveal(equipmentId){
    const grant=sessionStorage.getItem(grantKey);
    if(grant){try{const data=await verify({unlockToken:grant,equipmentId});return data.credentials.find(item=>item.id===equipmentId)||null}catch{sessionStorage.removeItem(grantKey)}}
-   toast('Confirme sua senha para ver credenciais sensíveis.','info',1200);
+   toast('Confirme sua senha para ver credenciais sensíveis.','info',5000);
    await new Promise(resolve=>setTimeout(resolve,950));
    const confirmation=await confirmPassword();if(!confirmation)return null;
    try{
