@@ -23,6 +23,7 @@ Os itens abaixo são **decisões de design para implementação futura**, não a
 
 **Estado:** implementação em branch de trabalho. A interface e os testes locais foram concluídos; a ativação em produção depende da migrações `supabase/013_equipment_credentials.sql` e `supabase/014_restrict_equipment_credentials.sql`, além da função `supabase/functions/equipment-credentials`. Não publicar a interface antes da atualização do Supabase.
 **Correção de testes (2026-12-14):** `test/modules.test.mjs` separa agora o módulo Pessoas, que não possui busca de páginas, do módulo Documentação, cuja busca continua limitada às próprias páginas. A suíte completa passou (92/92).
+**Compatibilidade da prévia (2026-12-14):** antes de a migração 013 estar ativa, a prévia usa uma projeção explícita de campos não sensíveis do diretório. Isso permite carregar indicadores e cards sem solicitar login ou senha de equipamentos. O acesso às credenciais continua indisponível até a publicação da função protegida e das migrações; quando o RPC estiver disponível, a interface passa a usá-lo automaticamente.
 
 ### Planejado: formulários de login e cadastro (2026-12-12)
 
