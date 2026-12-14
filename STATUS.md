@@ -8,6 +8,14 @@
 - **Próximo Passo Imediato (Next Action):** Conferir periodicamente a permissão de leitura direta de `workos_directory` para o papel `authenticated` e manter a função protegida alinhada ao código versionado.
 - **Pontos de Atenção / Bugs Conhecidos:** A captura de teste enviada ao chat exibiu uma senha real; recomenda-se trocar a credencial exposta. O README contém afirmações históricas sobre a primeira publicação no Cloudflare.
 
+### Em teste: card de Equipamentos no módulo Infraestrutura (2026-12-14)
+
+- **Escopo:** apenas o card que abre a subpágina Equipamentos no módulo Infraestrutura; os demais cards de destino conservam o estilo atual.
+- **Estilo:** relevo neumórfico na web e vidro claro/fumê no PWA, ambos em todas as larguras e com contraste de texto ajustado ao tema.
+- **Arquivos:** `public/modules.js`, `public/infrastructure-card.css` e `public/index.html`.
+- **Hover (2026-12-14):** o destaque antigo foi removido de todos os cards de subpáginas. Equipamentos usa a nova regra, que altera superfície e sombra conforme o tema e mantém texto e ícone legíveis. Os demais cards aguardam seus estilos futuros sem o hover antigo.
+- **Verificação:** suíte local passou (95/95). Próximo passo: conferir visualmente a prévia nos temas claro e escuro, na web e no PWA.
+
 ## Changelog planejado — identidade visual (2026-12-11)
 
 Os itens abaixo são **decisões de design para implementação futura**, não alterações já publicadas. As imagens são estudos de composição: seus fundos e demais elementos ilustrativos não definem o fundo final do portal. Ao implementar, validar no layout real, em ambos os temas e em telas móveis.
