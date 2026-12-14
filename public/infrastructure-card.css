@@ -1,0 +1,60 @@
+/* Only the Equipamentos destination in the Infraestrutura module. */
+html[data-theme="light"]:not(.pwa-mode) .infrastructure-equipment-destination{
+  --infra-card-ink:#203044;
+  --infra-card-muted:#52667d;
+  background:hsl(var(--identity-hue) 18% 95%);
+  border-color:hsl(var(--identity-hue) 16% 88%);
+  color:var(--infra-card-ink);
+  box-shadow:7px 8px 19px hsl(var(--identity-hue) 22% 62% / .22),-5px -5px 15px rgb(255 255 255 / .8);
+}
+html[data-theme="light"]:not(.pwa-mode) .infrastructure-equipment-destination:hover{
+  background:hsl(var(--identity-hue) 20% 90%);
+  border-color:hsl(var(--identity-hue) 18% 85%);
+  color:var(--infra-card-ink);
+  box-shadow:9px 10px 21px hsl(var(--identity-hue) 22% 62% / .25),-5px -5px 15px rgb(255 255 255 / .8);
+}
+html[data-theme="dark"]:not(.pwa-mode) .infrastructure-equipment-destination{
+  --infra-card-ink:#eef2fa;
+  --infra-card-muted:#b4c2d4;
+  background:hsl(var(--identity-hue) 20% 14%);
+  border-color:hsl(var(--identity-hue) 18% 23%);
+  color:var(--infra-card-ink);
+  box-shadow:8px 9px 20px rgb(0 0 0 / .34),-4px -4px 12px hsl(var(--identity-hue) 18% 27% / .35);
+}
+html[data-theme="dark"]:not(.pwa-mode) .infrastructure-equipment-destination:hover{
+  background:hsl(var(--identity-hue) 22% 20%);
+  border-color:hsl(var(--identity-hue) 20% 29%);
+  color:var(--infra-card-ink);
+  box-shadow:10px 11px 22px rgb(0 0 0 / .36),-4px -4px 12px hsl(var(--identity-hue) 18% 27% / .4);
+}
+html[data-theme="light"].pwa-mode .infrastructure-equipment-destination{
+  --infra-card-ink:#1b2940;
+  --infra-card-muted:#51647b;
+  background:rgb(249 252 255 / .72);
+  border-color:rgb(255 255 255 / .9);
+  color:var(--infra-card-ink);
+  box-shadow:0 14px 30px rgb(31 48 73 / .16),inset 0 1px rgb(255 255 255 / .9);
+}
+html[data-theme="light"].pwa-mode .infrastructure-equipment-destination:hover{
+  background:hsl(var(--identity-hue) 25% 89% / .84);
+  color:var(--infra-card-ink);
+}
+html[data-theme="dark"].pwa-mode .infrastructure-equipment-destination{
+  --infra-card-ink:#f1f5fc;
+  --infra-card-muted:#bdcbe0;
+  background:color-mix(in srgb,hsl(var(--identity-hue) 43% 35% / .76) 28%,rgb(22 33 53 / .78));
+  border-color:color-mix(in srgb,var(--identity-pale) 24%,rgb(216 231 255 / .28));
+  color:var(--infra-card-ink);
+  box-shadow:0 14px 30px rgb(0 4 14 / .36),inset 0 1px rgb(255 255 255 / .16);
+}
+html[data-theme="dark"].pwa-mode .infrastructure-equipment-destination:hover{
+  background:hsl(var(--identity-hue) 27% 29% / .84);
+  color:var(--infra-card-ink);
+}
+html.pwa-mode .infrastructure-equipment-destination{
+  -webkit-backdrop-filter:blur(22px) saturate(145%);
+  backdrop-filter:blur(22px) saturate(145%);
+}
+html .infrastructure-equipment-destination .destination-copy p{color:var(--infra-card-muted)}
+html .infrastructure-equipment-destination .destination-action{color:var(--infra-card-ink);border-top-color:color-mix(in srgb,var(--infra-card-ink) 15%,transparent)}
+html .infrastructure-equipment-destination .destination-icon{background:var(--identity-soft);color:var(--identity-text)}
