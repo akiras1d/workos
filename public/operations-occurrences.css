@@ -41,17 +41,16 @@ html[data-theme="dark"].pwa-mode .operations-occurrences-page{
   min-height:136px;
   padding:20px;
   gap:10px;
-  border:1px solid var(--status-border,var(--occ-border));
+  border:0;
   border-radius:16px;
   background:var(--status-bg,var(--occ-surface));
   color:var(--status-ink,var(--occ-ink));
   box-shadow:var(--occ-shadow);
-  transition:background-color .16s,border-color .16s,box-shadow .16s;
+  transition:background-color .16s,box-shadow .16s;
 }
 .operations-occurrences-page .operations-metrics .collaborators-metric[aria-pressed="true"]{
   background:color-mix(in srgb,var(--status-bg,var(--identity-soft)) 82%,var(--status-solid,var(--identity-solid)));
   color:var(--status-ink,var(--identity-text));
-  border-color:var(--status-border,var(--identity-border));
   box-shadow:var(--occ-inset);
 }
 html[data-theme="dark"] .operations-occurrences-page .operations-metrics .collaborators-metric[aria-pressed="true"]{
