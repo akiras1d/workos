@@ -15,6 +15,8 @@ test('POP names are resolved from the Notion relation and shortened for card sub
   assert.equal(rows[0].pop,'POP - RUBIÁCEA');
   const sensitive=equipmentRows({rows:[{kind:'equipamento',notion_id:'eq-2',name:'AP',profile:{login:'admin',password:'secret',hasCredentials:true}}]})[0];
   assert.equal(sensitive.hasCredentials,true);assert.equal('password' in sensitive,false);assert.equal('login' in sensitive,false);
+  assert.equal(equipmentRows({rows:[{kind:'equipamento',notion_id:'eq-3',name:'AP sem indicador',profile:{}}]})[0].hasCredentials,true);
+  assert.equal(equipmentRows({rows:[{kind:'equipamento',notion_id:'eq-4',name:'AP sem credenciais',profile:{hasCredentials:false}}]})[0].hasCredentials,false);
 });
 
 test('equipment import keeps its POP relation and POP records use the correct title',()=>{
