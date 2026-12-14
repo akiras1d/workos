@@ -32,3 +32,24 @@ html[data-theme="dark"] .equipment-page .collaborators-metric[aria-pressed="true
 .equipment-page .collaborators-metric[aria-pressed="true"]{padding:18px;gap:14px;border-radius:12px}
 .equipment-page .collaborators-metric[aria-pressed="true"] strong{font-size:28px;letter-spacing:normal;line-height:normal}
 @media(max-width:650px){.equipment-confirm .equipment-toast{right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px))}}
+
+/* External SVG assets use the current theme color through masks. */
+.equipment-glyph{display:inline-block;flex:none;width:18px;height:18px;background:currentColor;mask:var(--equipment-glyph) center / contain no-repeat;-webkit-mask:var(--equipment-glyph) center / contain no-repeat}
+.equipment-glyph--device{--equipment-glyph:url("icons/equipment/device.svg")}
+.equipment-glyph--radio{--equipment-glyph:url("icons/equipment/radio.svg")}
+.equipment-glyph--model{--equipment-glyph:url("icons/equipment/model.svg")}
+.equipment-glyph--users{--equipment-glyph:url("icons/equipment/users.svg")}
+.equipment-glyph--globe{--equipment-glyph:url("icons/equipment/globe.svg")}
+.equipment-glyph--pin{--equipment-glyph:url("icons/equipment/pin.svg")}
+.equipment-glyph--info{--equipment-glyph:url("icons/equipment/info.svg")}
+.equipment-glyph--copy{--equipment-glyph:url("icons/equipment/copy.svg")}
+.equipment-glyph--lock{--equipment-glyph:url("icons/equipment/lock.svg")}
+.equipment-glyph--eye{--equipment-glyph:url("icons/equipment/eye.svg")}
+.equipment-glyph--eye-off{--equipment-glyph:url("icons/equipment/eye-off.svg")}
+.equipment-glyph--close{--equipment-glyph:url("icons/equipment/close.svg")}
+.equipment-symbol .equipment-glyph{width:25px;height:25px}
+.equipment-card .equipment-icon{width:17px;height:17px;color:var(--identity-text)}
+.equipment-model-tone--yellow{color:#e6a900!important}.equipment-model-tone--brown{color:#766456!important}.equipment-model-tone--black{color:#35343a!important}.equipment-model-tone--purple{color:#754dc1!important}.equipment-model-tone--red{color:#d65353!important}.equipment-model-tone--green{color:#38a86d!important}.equipment-model-tone--white{color:#b5bfcc!important}
+.equipment-secure h5{display:flex;align-items:center;gap:7px}
+.equipment-password-eye{display:grid;place-items:center}
+.equipment-info-button .equipment-glyph,.equipment-copy-button .equipment-glyph{width:19px;height:19px}

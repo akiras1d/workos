@@ -27,7 +27,7 @@ test('equipment import keeps its POP relation and POP records use the correct ti
   assert.deepEqual(pop.profile,{version:1,type:'POP',city:'Valparaíso'});
 });
 
-const fakeDocument=()=>({createElement:tag=>({tag,textContent:'',className:'',children:[],dataset:{},style:{},append(...nodes){this.children.push(...nodes)},get childNodes(){return this.children}})});
+const fakeDocument=()=>({createElement:tag=>({tag,textContent:'',className:'',children:[],dataset:{},style:{},setAttribute(name,value){this[name]=value},append(...nodes){this.children.push(...nodes)},get childNodes(){return this.children}})});
 const descendants=node=>[node,...node.children.flatMap(descendants)];
 
 test('equipment card keeps credentials hidden and groups operational details',()=>{

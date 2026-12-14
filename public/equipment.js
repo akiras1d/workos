@@ -1,5 +1,5 @@
 import {fold,idKey,ancestors} from './model.js';
-import {eyeIcon} from './equipment-access.js';
+import {eyeIcon,equipmentIcon} from './equipment-access.js';
 const E=(tag,text,cls)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n;};
 export function isEquipmentPage(node){return fold(node?.title??'').trim()==='equipamentos'&&ancestors(node).some(p=>fold(p.title??'')==='infraestrutura');}
 export function popLabel(value){let name=String(value??'').trim().replace(/^\d+\s*-\s*/,'').replace(/^F\s*NET\s*-\s*/i,'').replace(/^HS\s*-?\s*/i,'').replace(/^AGB\s+/i,'').replace(/\s*\([^)]*\b(?:CLIENTE\s+)?ID\s*\d+[^)]*\)/ig,'').replace(/\s*-\s*(?:POP\s+FIBRA|CAIXA\s+D.?[ÁA]GUA|TORRE|EM\s+CIMA\s+DA\s+CASA|CASA\s+DO\s+.+)$/i,'').replace(/^POP\s*-\s*/i,'').trim();if(fold(name)==='rubiacea')name='RUBIÁCEA';return name?'POP - '+name.toLocaleUpperCase('pt-BR'):'';}
@@ -10,9 +10,9 @@ export function equipmentCriteria(query,rows,field=''){let rest=fold(query).trim
  for(const field of Object.keys(labels)){const vals=[...new Set(rows.map(r=>r[field]).filter(Boolean).flatMap(v=>v.split(' · ')))].sort((a,b)=>b.length-a.length);for(const v of vals){const q=fold(v).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');take(new RegExp('\\b'+q+'\\b','g'),field+'-'+fold(v),labels[field]+' · '+v,r=>r[field].split(' · ').some(x=>fold(x)===fold(v)));}}
  rest=rest.replace(/\b(?:equipamentos?|nome|chamad[oa]s?|localizaca?o|locais?|local|cidade|municipio|modelo|marca|fabricante|status|situacao|estado|pops?|pontos?|que|com|em|de|do|da|dos|das|o|a|os|as|e|por)\b/g,' ').replace(/\s+/g,' ').trim();if(rest){const terms=rest.split(' ');out.push({key:'text',label:'Texto · '+rest,matches:r=>terms.every(t=>fold([r.name,r.code,r.status,r.type,r.manufacturer,r.model,r.location,r.pop,r.ip,r.mac,r.sector,r.department,r.responsible].join(' ')).includes(t))});}return out;}
 export const filterEquipment=(rows,c)=>rows.filter(r=>c.every(x=>x.matches(r)));
-const row=(icon,value)=>{if(!value)return null;const p=E('p',null,'equipment-line');p.append(E('span',icon,'equipment-icon'),E('span',value));return p;};
+const row=(icon,value,modelTone='')=>{if(!value)return null;const p=E('p',null,'equipment-line'),glyph=equipmentIcon(icon);glyph.className+=' equipment-icon';if(modelTone)glyph.className+=' equipment-model-tone--'+modelTone;p.append(glyph,E('span',value));return p;};
 const ipWithoutLink=new Set(['olt alianca 1','olt alianca 2','olt alianca 3','olt amandaba','olt tabajara']);
-const ipRow=r=>{if(!r.ip)return null;if(ipWithoutLink.has(fold(r.name).trim()))return row('🌐',r.ip);const p=E('p',null,'equipment-line'),a=E('a',r.ip,'equipment-ip-link'),target=/^https?:\/\/\S+$/i.test(r.link||'')?r.link:(/^https?:\/\//i.test(r.ip)?r.ip:'http://'+r.ip);a.href=target;a.target='_blank';a.rel='noopener noreferrer';a.title='Acessar '+r.name;p.append(E('span','🌐','equipment-icon'),a);return p;};
+const ipRow=r=>{if(!r.ip)return null;if(ipWithoutLink.has(fold(r.name).trim()))return row('globe',r.ip);const p=E('p',null,'equipment-line'),a=E('a',r.ip,'equipment-ip-link'),target=/^https?:\/\/\S+$/i.test(r.link||'')?r.link:(/^https?:\/\//i.test(r.ip)?r.ip:'http://'+r.ip);a.href=target;a.target='_blank';a.rel='noopener noreferrer';a.title='Acessar '+r.name;const glyph=equipmentIcon('globe');glyph.className+=' equipment-icon';p.append(glyph,a);return p;};
 const apModelRules=new Map([
  ['nanostation loco m5',{icon:'🟡',capacity:5}],['loco m5',{icon:'🟡',capacity:5}],
  ['litebeam m5',{icon:'🟤',capacity:5}],['airgrid m5 hp',{icon:'⚫',capacity:5}],
@@ -25,23 +25,23 @@ let closePopover=()=>{};
 export function closeEquipmentPopover(){closePopover()}
 export function equipmentCard(r,{revealCredentials}={}){
  const card=E('article',null,'equipment-card'),heading=E('div',null,'equipment-card-heading');
- const symbol=E('span','◉','equipment-symbol'),title=E('div',null,'equipment-card-title'),name=E('h3',r.name),subtitle=E('p',r.pop||r.code||'','equipment-subtitle');
- title.append(name,subtitle);const status=E('span',r.status||'Status não informado','equipment-status');
+ const symbol=E('span',null,'equipment-symbol'),title=E('div',null,'equipment-card-title'),name=E('h3',r.name),subtitle=E('p',r.pop||r.code||'','equipment-subtitle');
+ symbol.append(equipmentIcon('device'));title.append(name,subtitle);const status=E('span',r.status||'Status não informado','equipment-status');
  status.dataset.status=fold(r.status||'');heading.append(symbol,title,status);
- const facts=E('div',null,'equipment-facts'),modelRule=equipmentModelRule(r.model);
- for(const line of [row('●',r.type),row(modelRule.icon,[r.manufacturer,r.model].filter(Boolean).join(' ')),row('👤',equipmentClientsLabel(r.clients,r.model))])if(line)facts.append(line);
+ const facts=E('div',null,'equipment-facts'),modelRule=equipmentModelRule(r.model),modelTones={'🟡':'yellow','🟤':'brown','⚫':'black','🟣':'purple','🔴':'red','🟢':'green','⚪':'white'};
+ for(const line of [row('radio',r.type),row('model',[r.manufacturer,r.model].filter(Boolean).join(' '),modelTones[modelRule.icon]||'yellow'),row('users',equipmentClientsLabel(r.clients,r.model))])if(line)facts.append(line);
  const network=E('div',null,'equipment-network'),ip=ipRow(r);if(ip)network.append(ip);
- const info=E('button','ⓘ','equipment-info-button');info.type='button';info.title='Informações adicionais';info.ariaLabel='Abrir informações adicionais de '+r.name;info.ariaExpanded='false';
- const copy=E('button','▢','equipment-copy-button');copy.type='button';copy.title='Copiar IP';copy.ariaLabel='Copiar IP de '+r.name;copy.hidden=!r.ip;copy.onclick=async()=>{try{await navigator.clipboard.writeText(r.ip);copy.ariaLabel='IP copiado'}catch{copy.ariaLabel='Não foi possível copiar o IP'}};
+ const info=E('button',null,'equipment-info-button');info.append(equipmentIcon('info'));info.type='button';info.title='Informações adicionais';info.ariaLabel='Abrir informações adicionais de '+r.name;info.ariaExpanded='false';
+ const copy=E('button',null,'equipment-copy-button');copy.append(equipmentIcon('copy'));copy.type='button';copy.title='Copiar IP';copy.ariaLabel='Copiar IP de '+r.name;copy.hidden=!r.ip;copy.onclick=async()=>{try{await navigator.clipboard.writeText(r.ip);copy.ariaLabel='IP copiado'}catch{copy.ariaLabel='Não foi possível copiar o IP'}};
  network.append(info,copy);
- const location=r.location?row('📍',r.location):null;
+ const location=r.location?row('pin',r.location):null;
  const popover=E('section',null,'equipment-popover');popover.hidden=true;popover.ariaLabel='Informações adicionais de '+r.name;
- const popHead=E('div',null,'equipment-popover-heading'),popTitle=E('h4','Informações adicionais'),closeButton=E('button','×');closeButton.type='button';closeButton.ariaLabel='Fechar informações adicionais';popHead.append(popTitle,closeButton);popover.append(popHead);
+ const popHead=E('div',null,'equipment-popover-heading'),popTitle=E('h4','Informações adicionais'),closeButton=E('button',null);closeButton.append(equipmentIcon('close'));closeButton.type='button';closeButton.ariaLabel='Fechar informações adicionais';popHead.append(popTitle,closeButton);popover.append(popHead);
  const details=E('dl',null,'equipment-details');for(const [label,value] of [['MAC',r.mac],['HTTP',r.accessPort],['SSH',r.ssh]])if(value){details.append(E('dt',label),E('dd',value))}if(details.childNodes.length)popover.append(details);
  if(r.hasCredentials){
-  const secure=E('section',null,'equipment-secure'),caption=E('h5','🔒 Credenciais de acesso'),login=E('p','Login  ••••••'),password=E('p','Senha  ••••••'),reveal=E('button',null);reveal.innerHTML=eyeIcon(false)+'<span>Ver credenciais</span>';reveal.type='button';reveal.className='equipment-reveal';
+  const secure=E('section',null,'equipment-secure'),caption=E('h5',null),login=E('p','Login  ••••••'),password=E('p','Senha  ••••••'),reveal=E('button',null);caption.append(equipmentIcon('lock'),E('span','Credenciais de acesso'));reveal.append(eyeIcon(false),E('span','Ver credenciais'));reveal.type='button';reveal.className='equipment-reveal';
   secure.append(caption,login,password,reveal);popover.append(secure);
-  reveal.onclick=async()=>{if(!revealCredentials)return;reveal.disabled=true;const credentials=await revealCredentials(r.id);reveal.disabled=false;if(!credentials||popover.hidden)return;login.textContent='Login  '+(credentials.login||'—');password.textContent='Senha  ••••••';let visible=false;reveal.innerHTML=eyeIcon(false)+'<span>Mostrar senha</span>';reveal.onclick=()=>{visible=!visible;password.textContent='Senha  '+(visible?credentials.password||'—':'••••••');reveal.innerHTML=eyeIcon(visible)+'<span>'+(visible?'Ocultar senha':'Mostrar senha')+'</span>'};};
+  reveal.onclick=async()=>{if(!revealCredentials)return;reveal.disabled=true;const credentials=await revealCredentials(r.id);reveal.disabled=false;if(!credentials||popover.hidden)return;login.textContent='Login  '+(credentials.login||'—');password.textContent='Senha  ••••••';let visible=false;reveal.replaceChildren(eyeIcon(false),E('span','Mostrar senha'));reveal.onclick=()=>{visible=!visible;password.textContent='Senha  '+(visible?credentials.password||'—':'••••••');reveal.replaceChildren(eyeIcon(visible),E('span',visible?'Ocultar senha':'Mostrar senha'))};};
  }
  card.append(heading,facts,network);if(location)card.append(location);card.append(popover);
  const close=()=>{popover.hidden=true;info.ariaExpanded='false';card.classList.remove('equipment-card--active');document.querySelector('.equipment-overlay')?.remove();document.removeEventListener('keydown',escape);closePopover=()=>{};info.focus()};

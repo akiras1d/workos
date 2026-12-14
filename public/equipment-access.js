@@ -1,5 +1,6 @@
-export const eyeIcon=visible=>'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.5"/>'+(!visible?'<path d="M3 21 21 3"/>':'')+'</svg>';
 const E=(tag,text,cls)=>{const node=document.createElement(tag);if(text!=null)node.textContent=text;if(cls)node.className=cls;return node};
+export const equipmentIcon=name=>{const icon=E('span',null,'equipment-glyph equipment-glyph--'+name);icon.setAttribute('aria-hidden','true');return icon};
+export const eyeIcon=visible=>equipmentIcon(visible?'eye':'eye-off');
 
 export function createEquipmentAccess(verify){
  const grantKey='workos-equipment-unlock';let toastTimer=0,notice=null,toastHost=null;
@@ -13,9 +14,9 @@ export function createEquipmentAccess(verify){
   toastHost=dialog;if(notice)dialog.append(notice);
   const form=E('form',null,'equipment-confirm-form');form.method='dialog';
   const title=E('h2','Confirmar identidade'),help=E('p','Digite sua senha de login para consultar as credenciais deste equipamento.');
-  const label=E('label','Senha de login');const field=E('div',null,'equipment-password-field'),input=E('input'),eye=E('button',null,'equipment-password-eye');eye.innerHTML=eyeIcon(false);
+  const label=E('label','Senha de login');const field=E('div',null,'equipment-password-field'),input=E('input'),eye=E('button',null,'equipment-password-eye');eye.append(eyeIcon(false));
   input.type='password';input.required=true;input.autocomplete='current-password';label.htmlFor='equipment-confirm-password';input.id=label.htmlFor;
-  eye.type='button';eye.setAttribute('aria-label','Mostrar senha');eye.onclick=()=>{const shown=input.type==='password';input.type=shown?'text':'password';eye.innerHTML=eyeIcon(shown);eye.setAttribute('aria-label',shown?'Ocultar senha':'Mostrar senha')};
+  eye.type='button';eye.setAttribute('aria-label','Mostrar senha');eye.onclick=()=>{const shown=input.type==='password';input.type=shown?'text':'password';eye.replaceChildren(eyeIcon(shown));eye.setAttribute('aria-label',shown?'Ocultar senha':'Mostrar senha')};
   field.append(input,eye);
   const rememberLabel=E('label',null,'equipment-remember'),remember=E('input');remember.type='checkbox';rememberLabel.append(remember,E('span','Manter acesso nesta sessão'));
   const actions=E('div',null,'equipment-confirm-actions'),cancel=E('button','Cancelar'),submit=E('button','Confirmar','primary');cancel.type='button';submit.type='submit';
