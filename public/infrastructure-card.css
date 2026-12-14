@@ -1,4 +1,9 @@
 /* Only the Equipamentos destination in the Infraestrutura module. */
+.infrastructure-equipment-destination{
+  transition:background-color .16s,border-color .16s,color .16s,box-shadow .16s;
+}
+.infrastructure-equipment-destination:hover{transform:none}
+
 html[data-theme="light"]:not(.pwa-mode) .infrastructure-equipment-destination{
   --infra-card-ink:#203044;
   --infra-card-muted:#52667d;
