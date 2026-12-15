@@ -21,6 +21,35 @@ test('manifest and document expose an installable standalone WorkOS',()=>{
  assert.match(html,/href="pwa\.css"/);
 });
 
+test('Cloudflare branch previews use their own icons and install identity',async()=>{
+ const manifest=JSON.parse(read('manifest-preview.webmanifest'));
+ assert.equal(manifest.name,'WorkOS Prévia');
+ for(const icon of manifest.icons){const bytes=fs.readFileSync(new URL('../public'+icon.src,import.meta.url));assert.equal(bytes.readUInt32BE(16)+'x'+bytes.readUInt32BE(20),icon.sizes);}
+ const run=hostname=>{
+  const nodes=Object.fromEntries(['link[rel="manifest"]','link[rel="icon"]','link[rel="apple-touch-icon"]','meta[name="application-name"]','meta[name="apple-mobile-web-app-title"]'].map(key=>[key,{attributes:{},setAttribute(name,value){this.attributes[name]=value}}]));
+  const document={title:'WorkOS',querySelector:key=>nodes[key]};
+  const window={};vm.runInNewContext(read('preview.js'),{location:{hostname},document,window});
+  return{window,document,nodes};
+ };
+ const preview=run('pr-55.workos-system.pages.dev');
+ assert.equal(preview.window.WorkOSPreview,true);
+ assert.equal(preview.nodes['link[rel="manifest"]'].attributes.href,'manifest-preview.webmanifest');
+ assert.equal(preview.nodes['link[rel="icon"]'].attributes.href,'preview-favicon-light.svg');
+ assert.equal(preview.nodes['link[rel="apple-touch-icon"]'].attributes.href,'icons/preview-apple-touch-icon.png');
+ assert.match(preview.document.title,/Prévia/);
+ for(const hostname of ['workos-system.pages.dev','workos.example']){
+  const production=run(hostname);assert.equal(production.window.WorkOSPreview,false);assert.equal(production.nodes['link[rel="manifest"]'].attributes.href,undefined);
+ }
+ const listeners={},cached=[];
+ const self={location:{origin:'https://pr-55.workos-system.pages.dev'},addEventListener(type,fn){listeners[type]=fn},async skipWaiting(){}};
+ const caches={async open(){return{async addAll(paths){cached.push(...paths)}}}};
+ vm.runInNewContext(read('sw.js'),{self,URL,Response,caches});
+ let task;listeners.install({waitUntil(promise){task=promise}});await task;
+ assert.ok(cached.includes('/manifest-preview.webmanifest'));
+ assert.ok(cached.includes('/icons/preview-icon-192.png'));
+ assert.ok(!cached.includes('/manifest.webmanifest'));
+});
+
 test('small browser uses a neumorphic menu while standalone mode uses glass navigation',()=>{
  const css=read('pwa.css'),html=read('index.html'),app=read('app.js'),pwa=read('pwa.js');
  assert.match(css,/html\[data-theme="light"\]:not\(\.pwa-mode\) #sidebar :is\(\.nav-home,nav button\)\.active\{background:color-mix/);
