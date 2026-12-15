@@ -66,4 +66,23 @@ html.pwa-mode .operations-occurrences-page .operations-metrics .collaborators-me
 html.pwa-mode .operations-occurrences-page .operations-metrics .collaborators-metric[aria-pressed="true"]{
   background:color-mix(in srgb,var(--status-bg,var(--occ-surface)) 82%,transparent);
 }
+/* PWA glass keeps the status hue while giving each filter a clear depth state. */
+html[data-theme="light"].pwa-mode .operations-occurrences-page .operations-metrics .collaborators-metric{
+  box-shadow:9px 12px 22px color-mix(in srgb,var(--status-solid,var(--identity-solid)) 23%,transparent),
+             -5px -5px 13px hsl(var(--identity-hue) 42% 96% / .72),
+             inset 0 1px hsl(var(--identity-hue) 42% 96% / .86);
+}
+html[data-theme="light"].pwa-mode .operations-occurrences-page .operations-metrics .collaborators-metric[aria-pressed="true"]{
+  box-shadow:inset 5px 6px 11px color-mix(in srgb,var(--status-solid,var(--identity-solid)) 31%,transparent),
+             inset -4px -4px 9px hsl(var(--identity-hue) 42% 96% / .78);
+}
+html[data-theme="dark"].pwa-mode .operations-occurrences-page .operations-metrics .collaborators-metric{
+  box-shadow:0 14px 26px rgb(0 0 0 / .4),
+             -3px -3px 11px color-mix(in srgb,var(--status-solid,var(--identity-solid)) 24%,transparent),
+             inset 0 1px rgb(255 255 255 / .14);
+}
+html[data-theme="dark"].pwa-mode .operations-occurrences-page .operations-metrics .collaborators-metric[aria-pressed="true"]{
+  box-shadow:inset 5px 6px 12px rgb(0 0 0 / .52),
+             inset -3px -3px 9px color-mix(in srgb,var(--status-solid,var(--identity-solid)) 27%,transparent);
+}
 @media(max-width:650px){.operations-occurrences-page .collaborators-heading{padding:20px}}
