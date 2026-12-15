@@ -141,3 +141,4 @@ Os itens abaixo são **decisões de design para implementação futura**, não a
 **Ocorrências — resumo do filtro (2026-12-14):** A linha textual redundante abaixo dos indicadores, como “Aberta · 1 registros.”, deixa de ser renderizada em Ocorrências. O estado selecionado continua visível no card e a contagem da lista permanece; Tarefas conserva seu comportamento atual. Ajuste em `public/operations.js` na PR #52.
 
 **Ocorrências — relevo claro por matiz (2026-12-14):** A luz externa e interna dos indicadores e do cabeçalho claro também passam a seguir `--identity-hue`, alinhando a PR #52 à regra global proposta na PR #54.
+**Infraestrutura — remoção do resumo redundante (2026-12-14):** A página inicial deixa de renderizar o bloco com “Acessos principais” e “Última cópia disponível”. A condição em `public/modules.js` afeta somente Infraestrutura; cabeçalho e destinos permanecem no lugar. Próximo passo: conferir a prévia antes de mesclar.
