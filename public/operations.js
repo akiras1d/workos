@@ -8,7 +8,8 @@ function openOperation(article,button,panel,kind){
  closeOperationOverlay();
  const overlay=E('div',null,'operation-focus-overlay');overlay.onclick=closeOperationOverlay;document.body.append(overlay);
  if(panel){const source=getComputedStyle(article);for(const name of ['--operation-card-surface','--operation-card-edge','--operation-card-ink','--operation-card-muted','--operation-card-light','--operation-card-shade','--operation-card-line'])panel.style.setProperty(name,source.getPropertyValue(name));(kind==='popover'?article:document.body).append(panel);}
- article.classList.add('operation-card--active');button.setAttribute('aria-pressed','true');
+ if(kind!=='peek')article.classList.add('operation-card--active');
+ button.setAttribute('aria-pressed','true');
  const escape=event=>{if(event.key==='Escape')closeOperationOverlay();};document.addEventListener('keydown',escape);activeOperation={overlay,panel,article,button,escape};
  if(kind==='popover'){
   const card=article.getBoundingClientRect(),trigger=button.getBoundingClientRect(),width=Math.min(380,card.width,window.innerWidth-24);
