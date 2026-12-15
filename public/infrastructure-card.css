@@ -35,10 +35,10 @@ html[data-theme="dark"]:not(.pwa-mode) .infrastructure-equipment-destination:hov
 html[data-theme="light"].pwa-mode .infrastructure-equipment-destination{
   --infra-card-ink:#1b2940;
   --infra-card-muted:#51647b;
-  background:hsl(var(--identity-hue) 32% 91% / .72);
-  border-color:hsl(var(--identity-hue) 42% 96% / .9);
+  background:rgb(249 252 255 / .72);
+  border-color:rgb(255 255 255 / .9);
   color:var(--infra-card-ink);
-  box-shadow:0 14px 30px hsl(var(--identity-hue) 28% 51% / .16),inset 0 1px hsl(var(--identity-hue) 42% 96% / .9);
+  box-shadow:0 14px 30px rgb(31 48 73 / .16),inset 0 1px rgb(255 255 255 / .9);
 }
 html[data-theme="light"].pwa-mode .infrastructure-equipment-destination:hover{
   background:hsl(var(--identity-hue) 25% 89% / .84);
