@@ -1,0 +1,69 @@
+/* Página Ocorrências: superfícies do cabeçalho e indicadores apenas. */
+.operations-occurrences-page{
+  --occ-surface:hsl(var(--identity-hue) 18% 95%);
+  --occ-border:hsl(var(--identity-hue) 16% 88%);
+  --occ-ink:#263447;
+  --occ-shadow:7px 8px 19px hsl(var(--identity-hue) 22% 62% / .2),-5px -5px 15px hsl(var(--identity-hue) 42% 96% / .8);
+  --occ-inset:inset 3px 3px 7px hsl(var(--identity-hue) 18% 68% / .18),inset -3px -3px 7px hsl(var(--identity-hue) 42% 96% / .85);
+}
+html[data-theme="dark"] .operations-occurrences-page{
+  --occ-surface:hsl(var(--identity-hue) 20% 14%);
+  --occ-border:hsl(var(--identity-hue) 18% 23%);
+  --occ-ink:#eef2fa;
+  --occ-shadow:8px 9px 20px rgb(0 0 0 / .34),-4px -4px 12px hsl(var(--identity-hue) 18% 27% / .35);
+  --occ-inset:inset 3px 3px 7px rgb(0 0 0 / .28),inset -3px -3px 7px hsl(var(--identity-hue) 18% 25% / .34);
+}
+html[data-theme="light"].pwa-mode .operations-occurrences-page{
+  --occ-surface:rgb(249 252 255 / .72);
+  --occ-border:rgb(255 255 255 / .9);
+  --occ-ink:#1b2940;
+  --occ-shadow:0 14px 30px rgb(31 48 73 / .16),inset 0 1px rgb(255 255 255 / .9);
+  --occ-inset:inset 0 1px 3px rgb(31 48 73 / .14);
+}
+html[data-theme="dark"].pwa-mode .operations-occurrences-page{
+  --occ-surface:color-mix(in srgb,hsl(var(--identity-hue) 43% 35% / .76) 28%,rgb(22 33 53 / .78));
+  --occ-border:color-mix(in srgb,var(--identity-pale) 24%,rgb(216 231 255 / .28));
+  --occ-ink:#f1f5fc;
+  --occ-shadow:0 14px 30px rgb(0 4 14 / .36),inset 0 1px rgb(255 255 255 / .16);
+  --occ-inset:inset 0 1px 3px rgb(0 0 0 / .22);
+}
+.operations-occurrences-page .collaborators-heading{
+  padding:24px 28px;
+  border:1px solid var(--occ-border);
+  border-radius:20px;
+  background:var(--occ-surface);
+  box-shadow:var(--occ-shadow);
+  color:var(--occ-ink);
+}
+.operations-occurrences-page .collaborators-heading h1{color:var(--occ-ink)}
+.operations-occurrences-page .collaborators-heading .eyebrow{color:var(--identity-text)}
+.operations-occurrences-page .operations-metrics .collaborators-metric{
+  min-height:136px;
+  padding:20px;
+  gap:10px;
+  border:0;
+  border-radius:16px;
+  background:var(--status-bg,var(--occ-surface));
+  color:var(--status-ink,var(--occ-ink));
+  box-shadow:var(--occ-shadow);
+  transition:background-color .16s,box-shadow .16s;
+}
+.operations-occurrences-page .operations-metrics .collaborators-metric[aria-pressed="true"]{
+  background:color-mix(in srgb,var(--status-bg,var(--identity-soft)) 82%,var(--status-solid,var(--identity-solid)));
+  color:var(--status-ink,var(--identity-text));
+  box-shadow:var(--occ-inset);
+}
+html[data-theme="dark"] .operations-occurrences-page .operations-metrics .collaborators-metric[aria-pressed="true"]{
+  background:color-mix(in srgb,var(--status-bg,var(--occ-surface)) 80%,var(--status-solid,var(--identity-solid)));
+}
+html.pwa-mode .operations-occurrences-page :is(.collaborators-heading,.operations-metrics .collaborators-metric){
+  -webkit-backdrop-filter:blur(22px) saturate(145%);
+  backdrop-filter:blur(22px) saturate(145%);
+}
+html.pwa-mode .operations-occurrences-page .operations-metrics .collaborators-metric{
+  background:color-mix(in srgb,var(--status-bg,var(--occ-surface)) 70%,transparent);
+}
+html.pwa-mode .operations-occurrences-page .operations-metrics .collaborators-metric[aria-pressed="true"]{
+  background:color-mix(in srgb,var(--status-bg,var(--occ-surface)) 82%,transparent);
+}
+@media(max-width:650px){.operations-occurrences-page .collaborators-heading{padding:20px}}

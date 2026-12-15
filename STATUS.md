@@ -134,4 +134,11 @@ Os itens abaixo são **decisões de design para implementação futura**, não a
 
 **Infraestrutura — cabeçalho (2026-12-14):** O ícone, o link da fonte e o painel “Visão do módulo” usam agora as mesmas regras de superfície do cabeçalho de Operações: relevo neumórfico na web e vidro claro/fumê no PWA, em todas as larguras. `public/modules.js` marca apenas esses dois módulos com `module-styled-header`; `public/operations-module.css` compartilha as regras do cabeçalho e mantém os indicadores e destinos restritos a Operações. Próximo passo: conferir a prévia de Infraestrutura antes de mesclar.
 
+**Ocorrências — cabeçalho e indicadores (2026-12-14):** A subpágina de Ocorrências recebeu cabeçalho com relevo na web e vidro claro/fumê no PWA. Os indicadores interativos preservam as cores próprias de cada status, com alto relevo inativo e baixo relevo selecionado na web, além de superfícies translúcidas no PWA. As regras ficam restritas a `.operations-occurrences-page` em `public/operations-occurrences.css`; busca, cartões da lista e subpágina Tarefas não foram alterados. Próximo passo: conferir a prévia antes de mesclar.
+
+**Ajuste dos indicadores de Ocorrências (2026-12-14):** Removido o contorno dos cards de indicadores, inclusive do selecionado. A matiz própria de cada status permanece no fundo e o relevo continua diferenciando os estados. Ajuste restrito a `public/operations-occurrences.css` na PR #52.
+
+**Ocorrências — resumo do filtro (2026-12-14):** A linha textual redundante abaixo dos indicadores, como “Aberta · 1 registros.”, deixa de ser renderizada em Ocorrências. O estado selecionado continua visível no card e a contagem da lista permanece; Tarefas conserva seu comportamento atual. Ajuste em `public/operations.js` na PR #52.
+
+**Ocorrências — relevo claro por matiz (2026-12-14):** A luz externa e interna dos indicadores e do cabeçalho claro também passam a seguir `--identity-hue`, alinhando a PR #52 à regra global proposta na PR #54.
 **Infraestrutura — remoção do resumo redundante (2026-12-14):** A página inicial deixa de renderizar o bloco com “Acessos principais” e “Última cópia disponível”. A condição em `public/modules.js` afeta somente Infraestrutura; cabeçalho e destinos permanecem no lugar. Próximo passo: conferir a prévia antes de mesclar.
