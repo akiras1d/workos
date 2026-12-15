@@ -14,11 +14,11 @@ html[data-theme="dark"] .operations-occurrences-page{
   --occ-inset:inset 3px 3px 7px rgb(0 0 0 / .28),inset -3px -3px 7px hsl(var(--identity-hue) 18% 25% / .34);
 }
 html[data-theme="light"].pwa-mode .operations-occurrences-page{
-  --occ-surface:rgb(249 252 255 / .72);
-  --occ-border:rgb(255 255 255 / .9);
+  --occ-surface:hsl(var(--identity-hue) 32% 91% / .72);
+  --occ-border:hsl(var(--identity-hue) 42% 96% / .9);
   --occ-ink:#1b2940;
-  --occ-shadow:0 14px 30px rgb(31 48 73 / .16),inset 0 1px rgb(255 255 255 / .9);
-  --occ-inset:inset 0 1px 3px rgb(31 48 73 / .14);
+  --occ-shadow:0 14px 30px hsl(var(--identity-hue) 28% 51% / .16),inset 0 1px hsl(var(--identity-hue) 42% 96% / .9);
+  --occ-inset:inset 0 1px 3px hsl(var(--identity-hue) 28% 51% / .14);
 }
 html[data-theme="dark"].pwa-mode .operations-occurrences-page{
   --occ-surface:color-mix(in srgb,hsl(var(--identity-hue) 43% 35% / .76) 28%,rgb(22 33 53 / .78));
