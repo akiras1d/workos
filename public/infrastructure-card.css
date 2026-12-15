@@ -10,13 +10,13 @@ html[data-theme="light"]:not(.pwa-mode) .infrastructure-equipment-destination{
   background:hsl(var(--identity-hue) 18% 95%);
   border-color:hsl(var(--identity-hue) 16% 88%);
   color:var(--infra-card-ink);
-  box-shadow:7px 8px 19px hsl(var(--identity-hue) 22% 62% / .22),-5px -5px 15px rgb(255 255 255 / .8);
+  box-shadow:7px 8px 19px hsl(var(--identity-hue) 22% 62% / .22),-5px -5px 15px hsl(var(--identity-hue) 42% 96% / .8);
 }
 html[data-theme="light"]:not(.pwa-mode) .infrastructure-equipment-destination:hover{
   background:hsl(var(--identity-hue) 20% 90%);
   border-color:hsl(var(--identity-hue) 18% 85%);
   color:var(--infra-card-ink);
-  box-shadow:9px 10px 21px hsl(var(--identity-hue) 22% 62% / .25),-5px -5px 15px rgb(255 255 255 / .8);
+  box-shadow:9px 10px 21px hsl(var(--identity-hue) 22% 62% / .25),-5px -5px 15px hsl(var(--identity-hue) 42% 96% / .8);
 }
 html[data-theme="dark"]:not(.pwa-mode) .infrastructure-equipment-destination{
   --infra-card-ink:#eef2fa;

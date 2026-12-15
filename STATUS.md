@@ -142,3 +142,7 @@ Os itens abaixo são **decisões de design para implementação futura**, não a
 
 **Ocorrências — relevo claro por matiz (2026-12-14):** A luz externa e interna dos indicadores e do cabeçalho claro também passam a seguir `--identity-hue`, alinhando a PR #52 à regra global proposta na PR #54.
 **Infraestrutura — remoção do resumo redundante (2026-12-14):** A página inicial deixa de renderizar o bloco com “Acessos principais” e “Última cópia disponível”. A condição em `public/modules.js` afeta somente Infraestrutura; cabeçalho e destinos permanecem no lugar. Próximo passo: conferir a prévia antes de mesclar.
+
+**Tema claro — fundo global (2026-12-14):** A superfície da página passou de `hsl(--identity-hue 20% 95%)` para `hsl(--identity-hue 30% 87%)`, reduzindo o aspecto quase branco do fundo tingido e diferenciando melhor a página dos cards claros. A mudança é global para o tema claro na web e no PWA; a regra do tema escuro não mudou. Próximo passo: conferir a prévia com as cores disponíveis antes de mesclar.
+
+**Tema claro — cabeçalho e relevo por matiz (2026-12-14):** O cabeçalho superior passa a usar a mesma superfície tingida da página. Luzes e sombras dos componentes neumórficos da web — navegação, seletor de tema, busca com filtros, formulários, cards de módulo e equipamentos — agora derivam de `--identity-hue` em vez de branco e cinza fixos. As superfícies vítreas do PWA e o tema escuro mantêm suas regras próprias. Ajuste na PR #54, pendente de conferência visual antes de mesclar.
