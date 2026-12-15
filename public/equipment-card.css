@@ -53,6 +53,9 @@ html[data-theme="dark"] .equipment-page .collaborators-metric[aria-pressed="true
 .equipment-secure h5{display:flex;align-items:center;gap:7px}
 .equipment-password-eye{display:grid;place-items:center}
 .equipment-info-button .equipment-glyph,.equipment-copy-button .equipment-glyph{width:19px;height:19px}
+html .collaborators-page .equipment-card .equipment-copy-button{box-shadow:var(--equipment-inset);transform:translateY(0);transition:box-shadow .2s ease,transform .2s ease,background-color .2s ease}
+html .collaborators-page .equipment-card .equipment-copy-button--clicked{box-shadow:var(--equipment-shadow);transform:translateY(-2px);background:var(--identity-soft)}
+@media(prefers-reduced-motion:reduce){html .collaborators-page .equipment-card .equipment-copy-button{transition:none}html .collaborators-page .equipment-card .equipment-copy-button--clicked{transform:none}}
 .equipment-page .equipment-cities{margin:24px 0 30px}
 .equipment-page .equipment-cities .collaborators-section-title{margin-top:0}
 .equipment-page .equipment-city-metrics{grid-template-columns:repeat(4,minmax(0,1fr))}

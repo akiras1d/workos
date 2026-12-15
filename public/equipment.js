@@ -24,6 +24,13 @@ const apModelRules=new Map([
 export function equipmentModelRule(model){return apModelRules.get(fold(model).trim())??{icon:'🟡',capacity:null};}
 export function equipmentClientsLabel(clients,model){const value=String(clients??'').trim();if(!value)return '';if(/\/\s*\d+/.test(value)||/\bclientes?\b/i.test(value))return value;const {capacity}=equipmentModelRule(model);return capacity?value+'/'+capacity+' clientes':value+' clientes';}
 let closePopover=()=>{};
+let copyToast=null,copyToastTimer=0;
+function showCopyToast(message,kind){
+ clearTimeout(copyToastTimer);copyToast?.remove();
+ copyToast=E('div',message,'equipment-toast equipment-toast--'+kind);
+ copyToast.setAttribute('role','status');document.body.append(copyToast);
+ copyToastTimer=setTimeout(()=>{copyToast?.remove();copyToast=null},5000);
+}
 export function closeEquipmentPopover(){closePopover()}
 export function equipmentCard(r,{revealCredentials}={}){
  const card=E('article',null,'equipment-card'),heading=E('div',null,'equipment-card-heading');
@@ -34,7 +41,7 @@ export function equipmentCard(r,{revealCredentials}={}){
  for(const line of [row('radio',r.type),row('model',[r.manufacturer,r.model].filter(Boolean).join(' '),modelTones[modelRule.icon]||'yellow'),row('users',equipmentClientsLabel(r.clients,r.model))])if(line)facts.append(line);
  const network=E('div',null,'equipment-network'),ip=ipRow(r);if(ip)network.append(ip);
  const info=E('button',null,'equipment-info-button');info.append(equipmentIcon('info'));info.type='button';info.title='Informações adicionais';info.ariaLabel='Abrir informações adicionais de '+r.name;info.ariaExpanded='false';
- const copy=E('button',null,'equipment-copy-button');copy.append(equipmentIcon('copy'));copy.type='button';copy.title='Copiar IP';copy.ariaLabel='Copiar IP de '+r.name;copy.hidden=!r.ip;copy.onclick=async()=>{try{await navigator.clipboard.writeText(r.ip);copy.ariaLabel='IP copiado'}catch{copy.ariaLabel='Não foi possível copiar o IP'}};
+ const copy=E('button',null,'equipment-copy-button');copy.append(equipmentIcon('copy'));copy.type='button';copy.title='Copiar IP';copy.ariaLabel='Copiar IP de '+r.name;copy.hidden=!r.ip;let copyAnimationTimer=0;copy.onclick=async()=>{clearTimeout(copyAnimationTimer);copy.classList.remove('equipment-copy-button--clicked');void copy.offsetWidth;copy.classList.add('equipment-copy-button--clicked');copyAnimationTimer=setTimeout(()=>copy.classList.remove('equipment-copy-button--clicked'),900);try{await navigator.clipboard.writeText(r.ip);copy.ariaLabel='IP copiado';showCopyToast('IP copiado para a área de transferência.','success')}catch{copy.ariaLabel='Não foi possível copiar o IP';showCopyToast('Não foi possível copiar o IP. Tente novamente.','error')}};
  network.append(info,copy);
  const location=r.location?row('pin',r.location):null;
  const popover=E('section',null,'equipment-popover');popover.hidden=true;popover.ariaLabel='Informações adicionais de '+r.name;
