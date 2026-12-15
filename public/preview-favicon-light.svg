@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="15" fill="#fff1d7"/>
+  <g fill="#9b3c13"><path d="M9 17h13l9 18-4.5 12c-1 2.5-4.3 2.5-5.5 0z"/><path d="M42 17h13L43 47c-1.2 2.5-4.5 2.5-5.7 0l-3-10z"/></g>
+  <circle cx="52" cy="52" r="10" fill="#9b3c13" stroke="#fff1d7" stroke-width="2"/>
+  <text x="52" y="57" fill="#fff1d7" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="bold">P</text>
+</svg>
