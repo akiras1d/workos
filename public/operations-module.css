@@ -14,11 +14,11 @@ html[data-theme="dark"] .module-styled-header{
   --operations-shadow:8px 9px 20px rgb(0 0 0 / .34),-4px -4px 12px hsl(var(--identity-hue) 18% 27% / .35);
 }
 html.pwa-mode[data-theme="light"] .module-styled-header{
-  --operations-surface:rgb(249 252 255 / .72);
-  --operations-border:rgb(255 255 255 / .9);
+  --operations-surface:hsl(var(--identity-hue) 32% 91% / .72);
+  --operations-border:hsl(var(--identity-hue) 42% 96% / .9);
   --operations-ink:#1b2940;
   --operations-muted:#52647c;
-  --operations-shadow:0 14px 30px rgb(31 48 73 / .16),inset 0 1px rgb(255 255 255 / .9);
+  --operations-shadow:0 14px 30px hsl(var(--identity-hue) 28% 51% / .16),inset 0 1px hsl(var(--identity-hue) 42% 96% / .9);
 }
 html.pwa-mode[data-theme="dark"] .module-styled-header{
   --operations-surface:color-mix(in srgb,hsl(var(--identity-hue) 43% 35% / .76) 28%,rgb(22 33 53 / .78));
