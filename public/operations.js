@@ -2,15 +2,23 @@ import {OPERATION_PAGES,operationRows,operationCriteria,filterOperations} from '
 const E=(tag,text,cls)=>{const node=document.createElement(tag);if(text!=null)node.textContent=text;if(cls)node.className=cls;return node;};
 const fmt=value=>{if(!value)return'';const date=new Date(value);return Number.isNaN(+date)?value:date.toLocaleDateString('pt-BR',{timeZone:'America/Sao_Paulo'});};
 let activeOperation=null;
-export function closeOperationOverlay(){if(!activeOperation)return;const {overlay,panel,article,button,escape}=activeOperation;document.removeEventListener('keydown',escape);overlay.remove();panel?.remove();article.classList.remove('operation-card--active');article.dispatchEvent(new Event('operation-close'));button?.setAttribute('aria-pressed','false');activeOperation=null;}
+export function closeOperationOverlay(immediate=false){
+ if(!activeOperation)return;
+ immediate=immediate===true;
+ const current=activeOperation;
+ const finish=()=>{const {overlay,panel,article,button,escape}=current;document.removeEventListener('keydown',escape);overlay.remove();panel?.remove();article.classList.remove('operation-card--active');article.dispatchEvent(new Event('operation-close'));button?.setAttribute('aria-pressed','false');if(activeOperation===current)activeOperation=null;};
+ if(current.timer){if(!immediate)return;clearTimeout(current.timer);finish();return;}
+ if(current.kind==='dropdown'&&!immediate){current.article.querySelector('.operation-summary-details')?.classList.remove('is-open');current.timer=setTimeout(finish,280);return;}
+ finish();
+}
 function actionButton(name,label){const button=E('button',null,'operation-action operation-action--'+name);button.type='button';button.setAttribute('aria-label',label);button.setAttribute('aria-pressed','false');button.append(E('span',null,'operation-action-icon'));return button;}
 function openOperation(article,button,panel,kind){
- closeOperationOverlay();
+ closeOperationOverlay(true);
  const overlay=E('div',null,'operation-focus-overlay');overlay.onclick=closeOperationOverlay;document.body.append(overlay);
  if(panel){const source=getComputedStyle(article);for(const name of ['--operation-card-surface','--operation-card-edge','--operation-card-ink','--operation-card-muted','--operation-card-light','--operation-card-shade','--operation-card-line'])panel.style.setProperty(name,source.getPropertyValue(name));(kind==='popover'?article:document.body).append(panel);}
  if(kind!=='peek')article.classList.add('operation-card--active');
  button.setAttribute('aria-pressed','true');
- const escape=event=>{if(event.key==='Escape')closeOperationOverlay();};document.addEventListener('keydown',escape);activeOperation={overlay,panel,article,button,escape};
+ const escape=event=>{if(event.key==='Escape')closeOperationOverlay();};document.addEventListener('keydown',escape);activeOperation={overlay,panel,article,button,escape,kind};
  if(kind==='popover'){
   const card=article.getBoundingClientRect(),trigger=button.getBoundingClientRect(),width=Math.min(380,card.width,window.innerWidth-24);
   const left=Math.max(0,Math.min(card.width-width,trigger.left+trigger.width/2-card.left-width/2));
@@ -42,7 +50,7 @@ function occurrenceSummaryCard(row){
  if(row.opened){const date=E('span',null,'operation-summary-date'),icon=E('span',null,'operation-fact-icon operation-fact-icon--calendar');icon.setAttribute('aria-hidden','true');date.append(icon,E('span','Aberta em '+fmt(row.opened)));footer.append(date);}
  if(footer.childElementCount)article.append(footer);
  const actions=E('div',null,'operation-summary-actions'),wrench=actionButton('wrench','Abrir ocorrência'),tasks=actionButton('tasks','Ver tarefas relacionadas'),info=actionButton('info','Mais informações');wrench.onclick=()=>occurrencePeek(row,article,wrench);tasks.onclick=()=>taskPopover(row,article,tasks);actions.append(wrench,tasks,info);article.append(actions);
- const details=E('div',null,'operation-summary-details');details.hidden=true;const list=E('dl');for(const [label,value]of extra){const line=E('div');line.append(E('dt',label),E('dd',value));list.append(line);}details.append(extra.length?list:E('p','Nenhuma informação adicional.'));article.append(details);info.onclick=()=>{if(!details.hidden){closeOperationOverlay();return;}openOperation(article,info,null,'dropdown');details.hidden=false;};article.addEventListener('operation-close',()=>{details.hidden=true;});
+ const details=E('div',null,'operation-summary-details'),detailsBody=E('div',null,'operation-summary-details-body'),list=E('dl');for(const [label,value]of extra){const line=E('div');line.append(E('dt',label),E('dd',value));list.append(line);}detailsBody.append(extra.length?list:E('p','Nenhuma informação adicional.'));details.append(detailsBody);article.append(details);info.onclick=()=>{if(details.classList.contains('is-open')){closeOperationOverlay();return;}openOperation(article,info,null,'dropdown');details.classList.add('is-open');};article.addEventListener('operation-close',()=>{details.classList.remove('is-open');});
  return article;
 }
 function card(row,kind){if(kind==='ocorrencia'&&!document.documentElement.classList.contains('pwa-mode'))return occurrenceSummaryCard(row);const article=E('article',null,'collaborator-card operation-card'),heading=E('div',null,'collaborator-card-heading');heading.append(E('h3',row.name));article.append(heading);const fields=E('dl'),lines=[['Descrição',row.description],['Tipo',row.category],['Prioridade',row.priority],['Impacto',row.impact],['Origem',row.origin],['Responsável',row.responsible.join(' · ')],['Departamento',row.departments.join(' · ')],['Setor',row.sectors.join(' · ')],['Equipamento',row.equipment.join(' · ')],[kind==='tarefa'?'Ocorrência':'Tarefas',kind==='tarefa'?row.occurrences.join(' · '):row.tasks.join(' · ')],['Abertura',fmt(row.opened)],['Conclusão',fmt(row.completed)]];for(const [label,value]of lines)if(value){const line=E('div');line.append(E('dt',label),E('dd',value));fields.append(line);}article.append(fields);if(row.status){const status=E('span',row.status,'collaborator-status');status.dataset.status=row.status;article.append(status);}return article;}
