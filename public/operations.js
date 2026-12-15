@@ -16,11 +16,26 @@ function actionButton(name,label){const button=E('button',null,'operation-action
 function openOperation(article,button,panel,kind){
  closeOperationOverlay(true);
  const overlay=E('div',null,'operation-focus-overlay');overlay.onclick=closeOperationOverlay;document.body.append(overlay);
- if(panel){const source=getComputedStyle(article);for(const name of ['--operation-card-surface','--operation-card-edge','--operation-card-ink','--operation-card-muted','--operation-card-light','--operation-card-shade','--operation-card-line'])panel.style.setProperty(name,source.getPropertyValue(name));(kind==='popover'?article:document.body).append(panel);}
+ if(panel){const source=getComputedStyle(article);for(const name of ['--operation-card-surface','--operation-card-edge','--operation-card-ink','--operation-card-muted','--operation-card-light','--operation-card-shade','--operation-card-line'])panel.style.setProperty(name,source.getPropertyValue(name));(kind==='popover'||kind==='detail-popover'?article:document.body).append(panel);}
  if(kind!=='peek')article.classList.add('operation-card--active');
  button.setAttribute('aria-pressed','true');
  const escape=event=>{if(event.key==='Escape')closeOperationOverlay();};document.addEventListener('keydown',escape);activeOperation={overlay,panel,article,button,escape,kind};
- if(kind==='popover'){
+ if(kind==='detail-popover'){
+  const card=article.getBoundingClientRect(),trigger=button.getBoundingClientRect(),gap=14,width=Math.min(360,window.innerWidth-24);
+  panel.style.width=width+'px';
+  const rightRoom=window.innerWidth-card.right-12,leftRoom=card.left-12;
+  if(rightRoom>=width+gap||leftRoom>=width+gap){
+   const side=rightRoom>=width+gap?'right':'left';panel.dataset.side=side;panel.style.left=(side==='right'?card.width+gap:-width-gap)+'px';
+   const height=panel.getBoundingClientRect().height,center=trigger.top+trigger.height/2-card.top;
+   const top=Math.max(12-card.top,Math.min(center-28,window.innerHeight-height-12-card.top));
+   panel.style.top=top+'px';panel.style.setProperty('--operation-detail-pointer',Math.max(18,Math.min(height-18,center-top))+'px');
+  }else{
+   panel.dataset.side='below';panel.style.top=card.height+gap+'px';
+   const left=Math.max(0,Math.min(card.width-width,trigger.left+trigger.width/2-card.left-width/2));panel.style.left=left+'px';
+   panel.style.setProperty('--operation-detail-pointer',Math.max(18,Math.min(width-18,trigger.left+trigger.width/2-card.left-left))+'px');
+   panel.scrollIntoView({block:'nearest',behavior:'smooth'});
+  }
+ }else if(kind==='popover'){
   const card=article.getBoundingClientRect(),trigger=button.getBoundingClientRect(),width=Math.min(380,card.width,window.innerWidth-24);
   const left=Math.max(0,Math.min(card.width-width,trigger.left+trigger.width/2-card.left-width/2));
   panel.style.width=width+'px';panel.style.left=left+'px';
@@ -29,7 +44,15 @@ function openOperation(article,button,panel,kind){
  }else panel?.querySelector('button')?.focus();
 }
 function taskPopover(row,article,button){const panel=E('section',null,'operation-task-popover');panel.setAttribute('role','dialog');panel.setAttribute('aria-label','Tarefas relacionadas à ocorrência');const heading=E('div',null,'operation-panel-heading'),close=actionButton('close','Fechar tarefas');close.onclick=closeOperationOverlay;heading.append(E('h3','Tarefas relacionadas'),close);panel.append(heading);const list=E('div',null,'operation-task-list');if(!row.relatedTasks.length)list.append(E('p','Nenhuma tarefa relacionada.','operation-panel-empty'));for(const task of row.relatedTasks){const details=E('details',null,'operation-task-item'),summary=E('summary'),icon=E('span',null,'operation-action-icon operation-task-check'),title=E('strong',task.name),status=E('span',null,'operation-task-status');status.dataset.status=task.status;status.append(E('i'),E('span',task.status||'Sem status'));summary.append(icon,title,status);const body=E('dl');for(const [label,value]of [['Responsável',task.responsible.join(' · ')||'Não informado'],['Departamento relacionado',task.departments.join(' · ')||'Não informado'],['Prazo',task.deadline?fmt(task.deadline):'Prazo não informado']]){const line=E('div');line.append(E('dt',label),E('dd',value));body.append(line);}details.append(summary,body);list.append(details);}panel.append(list);openOperation(article,button,panel,'popover');}
-function occurrencePeek(row,article,button){const panel=E('section',null,'operation-peek');panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');panel.setAttribute('aria-label','Ocorrência '+row.name);const heading=E('div',null,'operation-peek-heading'),title=E('div');title.append(E('small','OCORRÊNCIA'),E('h2',row.name));const controls=E('div'),full=actionButton('fullscreen','Abrir em tela inteira'),close=actionButton('close','Fechar ocorrência');full.onclick=()=>{panel.classList.toggle('operation-peek--full');full.setAttribute('aria-pressed',String(panel.classList.contains('operation-peek--full')));full.setAttribute('aria-label',panel.classList.contains('operation-peek--full')?'Voltar ao center peek':'Abrir em tela inteira');};close.onclick=closeOperationOverlay;controls.append(full,close);heading.append(title,controls);panel.append(heading);const fields=E('dl',null,'operation-peek-fields');for(const [label,value]of [['Status',row.status],['Prioridade',row.priority],['Tipo',row.category],['Impacto',row.impact],['Origem',row.origin],['Responsável',row.responsible.join(' · ')],['Departamento',row.departments.join(' · ')],['Setor',row.sectors.join(' · ')],['Equipamento',row.equipment.join(' · ')],['Abertura',fmt(row.opened)],['Conclusão',fmt(row.completed)]])if(value){const line=E('div');line.append(E('dt',label),E('dd',value));fields.append(line);}panel.append(fields);if(row.description)panel.append(E('p',row.description,'operation-peek-description'));openOperation(article,button,panel,'peek');}
+function occurrenceDetail(row,article,button,popover=false){
+ const panel=E('section',null,popover?'operation-detail-popover':'operation-peek');panel.setAttribute('role','dialog');if(!popover)panel.setAttribute('aria-modal','true');panel.setAttribute('aria-label','Ocorrência '+row.name);
+ const heading=E('div',null,'operation-peek-heading'),title=E('div');title.append(E('small','OCORRÊNCIA'),E('h2',row.name));const controls=E('div');
+ if(!popover){const full=actionButton('fullscreen','Abrir em tela inteira');full.onclick=()=>{panel.classList.toggle('operation-peek--full');full.setAttribute('aria-pressed',String(panel.classList.contains('operation-peek--full')));full.setAttribute('aria-label',panel.classList.contains('operation-peek--full')?'Voltar ao center peek':'Abrir em tela inteira');};controls.append(full);}
+ const close=actionButton('close','Fechar ocorrência');close.onclick=closeOperationOverlay;controls.append(close);heading.append(title,controls);panel.append(heading);
+ const fields=E('dl',null,'operation-peek-fields');for(const [label,value]of [['Status',row.status],['Prioridade',row.priority],['Tipo',row.category],['Impacto',row.impact],['Origem',row.origin],['Responsável',row.responsible.join(' · ')],['Departamento',row.departments.join(' · ')],['Setor',row.sectors.join(' · ')],['Equipamento',row.equipment.join(' · ')],['Abertura',fmt(row.opened)],['Conclusão',fmt(row.completed)]])if(value){const line=E('div');line.append(E('dt',label),E('dd',value));fields.append(line);}const body=popover?E('div',null,'operation-detail-body'):panel;body.append(fields);if(row.description)body.append(E('p',row.description,'operation-peek-description'));if(popover)panel.append(body);
+ openOperation(article,button,panel,popover?'detail-popover':'peek');
+}
+function occurrencePeek(row,article,button){occurrenceDetail(row,article,button)}
 function occurrenceSummaryCard(row){
  const article=E('article',null,'collaborator-card operation-card operation-card--summary');
  const heading=E('div',null,'operation-summary-heading');
@@ -63,7 +86,7 @@ function occurrenceTimelineCard(row){
  if(badges.childElementCount)content.append(badges);
  const facts=E('dl',null,'operation-timeline-facts');for(const [key,label,value]of [['responsible','Responsável',row.responsible.join(' · ')],['equipment','Equipamento',row.equipment.join(' · ')],['calendar','Aberta em',fmtDateTime(row.opened)]])if(value){const line=E('div'),icon=E('span',null,'operation-fact-icon operation-fact-icon--'+key);icon.setAttribute('aria-hidden','true');line.append(icon,E('dt',label),E('dd',value));facts.append(line);}if(facts.childElementCount)content.append(facts);
  const footer=E('div',null,'operation-timeline-footer'),tasks=actionButton('tasks','Ver tarefas relacionadas'),count=row.relatedTasks.length;tasks.classList.add('operation-timeline-tasks');tasks.append(E('span','Tarefas ('+count+')'));tasks.onclick=()=>taskPopover(row,article,tasks);footer.append(tasks);
- const view=E('button',null,'operation-timeline-view');view.type='button';view.append(E('span','Ver ocorrência'),E('span',null,'operation-timeline-arrow'));view.onclick=()=>occurrencePeek(row,article,view);footer.append(view);content.append(footer);article.append(content);return article;
+ const view=E('button',null,'operation-timeline-view');view.type='button';view.append(E('span','Ver ocorrência'),E('span',null,'operation-timeline-arrow'));view.onclick=()=>occurrenceDetail(row,article,view,true);footer.append(view);content.append(footer);article.append(content);return article;
 }
 function card(row,kind){if(kind==='ocorrencia')return document.documentElement.classList.contains('pwa-mode')?occurrenceTimelineCard(row):occurrenceSummaryCard(row);const article=E('article',null,'collaborator-card operation-card'),heading=E('div',null,'collaborator-card-heading');heading.append(E('h3',row.name));article.append(heading);const fields=E('dl'),lines=[['Descrição',row.description],['Tipo',row.category],['Prioridade',row.priority],['Impacto',row.impact],['Origem',row.origin],['Responsável',row.responsible.join(' · ')],['Departamento',row.departments.join(' · ')],['Setor',row.sectors.join(' · ')],['Equipamento',row.equipment.join(' · ')],[kind==='tarefa'?'Ocorrência':'Tarefas',kind==='tarefa'?row.occurrences.join(' · '):row.tasks.join(' · ')],['Abertura',fmt(row.opened)],['Conclusão',fmt(row.completed)]];for(const [label,value]of lines)if(value){const line=E('div');line.append(E('dt',label),E('dd',value));fields.append(line);}article.append(fields);if(row.status){const status=E('span',row.status,'collaborator-status');status.dataset.status=row.status;article.append(status);}return article;}
 const filters=[['status','Status'],['priority','Prioridade'],['category','Tipo ou categoria'],['responsible','Responsável']];
