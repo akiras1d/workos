@@ -124,16 +124,17 @@ html[data-theme="light"].pwa-mode .operations-overview-page{--operation-card-sur
 html[data-theme="dark"].pwa-mode .operations-overview-page{--operation-card-surface:color-mix(in srgb,hsl(var(--identity-hue) 35% 31% / .74) 30%,rgb(20 27 42 / .82));--operation-card-edge:rgb(220 231 248 / .24);--operation-card-ink:#f5f7fc;--operation-card-muted:#bdc8d9;--operation-card-line:rgb(227 236 250 / .23);--operation-card-light:rgb(255 255 255 / .12);--operation-card-shade:rgb(0 0 0 / .34);--operation-timeline-node:#f3ae48;--operation-timeline-track:rgb(219 228 245 / .65)}
 html.pwa-mode .operations-overview-page .collaborators-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 html.pwa-mode .operations-tasks-page .collaborators-gallery{display:flex;flex-wrap:wrap;align-items:flex-start;gap:18px}
-html.pwa-mode .operations-tasks-page .operation-card--timeline{box-sizing:border-box;flex:0 1 500px;width:min(100%,500px)}
-html.pwa-mode .operations-tasks-page .operation-card--timeline-task{height:390px}
+html.pwa-mode .operations-tasks-page .operation-card--timeline{box-sizing:border-box;flex:0 1 360px;width:min(100%,360px)}
+html.pwa-mode .operations-tasks-page .operation-card--timeline-task{height:380px}
 html.pwa-mode .operations-tasks-page .operation-card--timeline-task .operation-timeline-content{display:flex;flex-direction:column;height:100%}
 html.pwa-mode .operations-tasks-page .operation-card--timeline-task h3{min-height:2.6em;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 html.pwa-mode .operations-tasks-page .operation-card--timeline-task .operation-timeline-badges{min-height:27px}
 html.pwa-mode .operations-tasks-page .operation-card--timeline-task .operation-timeline-facts{flex:none}
-html.pwa-mode .operations-tasks-page .operation-card--timeline-task .operation-timeline-facts>div{min-height:54px;margin:0;align-content:center}
+html.pwa-mode .operations-tasks-page .operation-card--timeline-task .operation-timeline-facts>div{min-height:48px;margin:0;align-content:center}
 html.pwa-mode .operations-tasks-page .operation-card--timeline-task .operation-timeline-facts dd{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 html.pwa-mode .operations-tasks-page .operation-timeline-fact--empty{visibility:hidden}
-html.pwa-mode .operations-tasks-page .operation-card--timeline-task .operation-timeline-footer{margin-top:auto;flex:none}
+html.pwa-mode .operations-tasks-page .operation-card--timeline-task .operation-timeline-footer{margin-top:auto;flex:none;flex-wrap:nowrap}
+html.pwa-mode .operations-tasks-page .operation-card--timeline-task .operation-timeline-footer button{padding:6px 8px;font-size:10px;white-space:nowrap}
 html.pwa-mode .operations-overview-page .operation-card--timeline{position:relative;isolation:isolate;display:block;min-width:0;padding:22px 22px 20px 68px;border:1px solid var(--operation-card-edge);border-radius:20px;background:var(--operation-card-surface);color:var(--operation-card-ink);box-shadow:0 14px 32px var(--operation-card-shade),inset 0 1px var(--operation-card-light);-webkit-backdrop-filter:blur(22px) saturate(145%);backdrop-filter:blur(22px) saturate(145%);transform:none}
 html.pwa-mode .operations-overview-page .operation-card--timeline:hover{background:color-mix(in srgb,var(--identity-solid) 7%,var(--operation-card-surface));border-color:var(--operation-card-edge);color:var(--operation-card-ink);box-shadow:0 18px 38px var(--operation-card-shade),inset 0 1px var(--operation-card-light);transform:none}
 html.pwa-mode .operations-overview-page .operation-card--timeline:hover :is(h3,dt,dd){color:inherit}
@@ -158,4 +159,4 @@ html.pwa-mode .operation-detail-popover{position:absolute;z-index:302;box-sizing
 .operation-detail-popover .operation-peek-heading{position:relative;z-index:1}.operation-detail-popover .operation-peek-heading h2{font-size:15px;overflow-wrap:anywhere}.operation-detail-popover .operation-action{width:32px;height:32px;border:0;background:transparent;box-shadow:none}.operation-detail-body{position:relative;z-index:1;max-height:min(60vh,480px);overflow:auto}.operation-detail-popover .operation-peek-fields>div{grid-template-columns:100px minmax(0,1fr)}
 @media(max-width:900px){html.pwa-mode .operations-overview-page .collaborators-gallery{grid-template-columns:1fr}}
 @media(max-width:480px){html.pwa-mode .operations-overview-page .operation-card--timeline{padding:18px 16px 18px 54px}.operation-timeline-rail{left:24px}.operation-timeline-facts>div{grid-template-columns:18px minmax(0,1fr);row-gap:2px}.operation-timeline-facts dd{grid-column:2}.operation-timeline-footer{align-items:stretch}.operation-timeline-view{flex:1}}
-@media(max-width:480px){html.pwa-mode .operations-tasks-page .operation-card--timeline-task{height:450px}html.pwa-mode .operations-tasks-page .operation-card--timeline-task .operation-timeline-facts>div{min-height:62px}}
+@media(max-width:480px){html.pwa-mode .operations-tasks-page .operation-card--timeline-task{height:450px}html.pwa-mode .operations-tasks-page .operation-card--timeline-task .operation-timeline-facts>div{min-height:62px}html.pwa-mode .operations-tasks-page .operation-card--timeline-task .operation-timeline-footer{flex-wrap:wrap}}
