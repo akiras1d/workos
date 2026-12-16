@@ -7,7 +7,7 @@ export function closeOperationOverlay(immediate=false){
  if(!activeOperation)return;
  immediate=immediate===true;
  const current=activeOperation;
- const finish=()=>{const {overlay,panel,article,button,escape}=current;document.removeEventListener('keydown',escape);overlay.remove();panel?.remove();article.classList.remove('operation-card--active');article.dispatchEvent(new Event('operation-close'));button?.setAttribute('aria-pressed','false');if(activeOperation===current)activeOperation=null;};
+ const finish=()=>{const {overlay,panel,article,button,escape}=current;document.removeEventListener('keydown',escape);overlay.remove();panel?.remove();article.style.removeProperty('translate');article.classList.remove('operation-card--active');article.dispatchEvent(new Event('operation-close'));button?.setAttribute('aria-pressed','false');if(activeOperation===current)activeOperation=null;};
  if(current.timer){if(!immediate)return;clearTimeout(current.timer);finish();return;}
  if(current.kind==='dropdown'&&!immediate){current.article.querySelector('.operation-summary-details')?.classList.remove('is-open');current.timer=setTimeout(finish,280);return;}
  finish();
@@ -21,11 +21,22 @@ function openOperation(article,button,panel,kind){
  button.setAttribute('aria-pressed','true');
  const escape=event=>{if(event.key==='Escape')closeOperationOverlay();};document.addEventListener('keydown',escape);activeOperation={overlay,panel,article,button,escape,kind};
  if(kind==='detail-popover'){
-  const card=article.getBoundingClientRect(),trigger=button.getBoundingClientRect(),gap=14,width=Math.min(360,window.innerWidth-24);
+  const card=article.getBoundingClientRect(),trigger=button.getBoundingClientRect(),gap=14,margin=12,offset=18,width=Math.min(panel.classList.contains('operation-detail-popover--task')?320:360,window.innerWidth-24);
   panel.style.width=width+'px';
-  const rightRoom=window.innerWidth-card.right-12,leftRoom=card.left-12;
-  if(rightRoom>=width+gap||leftRoom>=width+gap){
-   const side=rightRoom>=width+gap?'right':'left';panel.dataset.side=side;panel.style.left=(side==='right'?card.width+gap:-width-gap)+'px';
+  const fitsBeside=card.width+gap+width+margin*2<=window.innerWidth;
+  const neededShift=Math.max(0,card.right+gap+width-(window.innerWidth-margin));
+  const leftSpace=Math.max(0,card.left-margin);
+  let side='below',shift=0;
+  if(fitsBeside&&neededShift<=leftSpace){
+   side='right';shift=-Math.min(leftSpace,neededShift+offset);
+   if(!shift&&card.right+gap+width+offset<=window.innerWidth-margin)shift=offset;
+  }else if(fitsBeside&&card.left>=width+gap+margin){
+   side='left';shift=Math.min(offset,Math.max(0,window.innerWidth-margin-card.right));
+  }
+  if(shift)article.style.translate=shift+'px 0';
+  panel.dataset.side=side;
+  if(side!=='below'){
+   panel.style.left=(side==='right'?card.width+gap:-width-gap)+'px';
    const height=panel.getBoundingClientRect().height,center=trigger.top+trigger.height/2-card.top;
    const top=Math.max(12-card.top,Math.min(center-28,window.innerHeight-height-12-card.top));
    panel.style.top=top+'px';panel.style.setProperty('--operation-detail-pointer',Math.max(18,Math.min(height-18,center-top))+'px');
@@ -35,6 +46,7 @@ function openOperation(article,button,panel,kind){
    panel.style.setProperty('--operation-detail-pointer',Math.max(18,Math.min(width-18,trigger.left+trigger.width/2-card.left-left))+'px');
    panel.scrollIntoView({block:'nearest',behavior:'smooth'});
   }
+  requestAnimationFrame(()=>{if(panel.isConnected)panel.classList.add('operation-detail-popover--visible');});
  }else if(kind==='popover'){
   const card=article.getBoundingClientRect(),trigger=button.getBoundingClientRect(),width=Math.min(380,card.width,window.innerWidth-24);
   const left=Math.max(0,Math.min(card.width-width,trigger.left+trigger.width/2-card.left-width/2));
@@ -45,7 +57,7 @@ function openOperation(article,button,panel,kind){
 }
 function taskPopover(row,article,button){const panel=E('section',null,'operation-task-popover');panel.setAttribute('role','dialog');panel.setAttribute('aria-label','Tarefas relacionadas à ocorrência');const heading=E('div',null,'operation-panel-heading'),close=actionButton('close','Fechar tarefas');close.onclick=closeOperationOverlay;heading.append(E('h3','Tarefas relacionadas'),close);panel.append(heading);const list=E('div',null,'operation-task-list');if(!row.relatedTasks.length)list.append(E('p','Nenhuma tarefa relacionada.','operation-panel-empty'));for(const task of row.relatedTasks){const details=E('details',null,'operation-task-item'),summary=E('summary'),icon=E('span',null,'operation-action-icon operation-task-check'),title=E('strong',task.name),status=E('span',null,'operation-task-status');status.dataset.status=task.status;status.append(E('i'),E('span',task.status||'Sem status'));summary.append(icon,title,status);const body=E('dl');for(const [label,value]of [['Responsável',task.responsible.join(' · ')||'Não informado'],['Departamento relacionado',task.departments.join(' · ')||'Não informado'],['Prazo',task.deadline?fmt(task.deadline):'Prazo não informado']]){const line=E('div');line.append(E('dt',label),E('dd',value));body.append(line);}details.append(summary,body);list.append(details);}panel.append(list);openOperation(article,button,panel,'popover');}
 function operationDetail(row,article,button,popover=false,task=false){
- const label=task?'Tarefa':'Ocorrência',panel=E('section',null,popover?'operation-detail-popover':'operation-peek');panel.setAttribute('role','dialog');if(!popover)panel.setAttribute('aria-modal','true');panel.setAttribute('aria-label',label+' '+row.name);
+ const label=task?'Tarefa':'Ocorrência',panel=E('section',null,popover?'operation-detail-popover'+(task?' operation-detail-popover--task':''):'operation-peek');panel.setAttribute('role','dialog');if(!popover)panel.setAttribute('aria-modal','true');panel.setAttribute('aria-label',label+' '+row.name);
  const heading=E('div',null,'operation-peek-heading'),title=E('div');title.append(E('small',label.toLocaleUpperCase('pt-BR')),E('h2',row.name));const controls=E('div');
  if(!popover){const full=actionButton('fullscreen','Abrir em tela inteira');full.onclick=()=>{panel.classList.toggle('operation-peek--full');full.setAttribute('aria-pressed',String(panel.classList.contains('operation-peek--full')));full.setAttribute('aria-label',panel.classList.contains('operation-peek--full')?'Voltar ao center peek':'Abrir em tela inteira');};controls.append(full);}
  const close=actionButton('close','Fechar '+label.toLocaleLowerCase('pt-BR'));close.onclick=closeOperationOverlay;controls.append(close);heading.append(title,controls);panel.append(heading);
