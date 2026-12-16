@@ -53,6 +53,12 @@ html[data-theme="dark"].pwa-mode .operations-overview-page{
   color:var(--status-ink,var(--identity-text));
   box-shadow:var(--occ-inset);
 }
+.operations-overview-page .operations-metrics .collaborators-metric[data-status][aria-pressed="true"] strong{
+  font-size:28px;
+  font-weight:650;
+  letter-spacing:normal;
+  line-height:normal;
+}
 html[data-theme="dark"] .operations-overview-page .operations-metrics .collaborators-metric[aria-pressed="true"]{
   background:color-mix(in srgb,var(--status-bg,var(--occ-surface)) 80%,var(--status-solid,var(--identity-solid)));
 }
