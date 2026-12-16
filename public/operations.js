@@ -21,16 +21,22 @@ function openOperation(article,button,panel,kind){
  button.setAttribute('aria-pressed','true');
  const escape=event=>{if(event.key==='Escape')closeOperationOverlay();};document.addEventListener('keydown',escape);activeOperation={overlay,panel,article,button,escape,kind};
  if(kind==='detail-popover'){
-  let card=article.getBoundingClientRect();const gap=14,width=Math.min(panel.classList.contains('operation-detail-popover--task')?320:360,window.innerWidth-24);
+  const card=article.getBoundingClientRect(),trigger=button.getBoundingClientRect(),gap=14,margin=12,offset=18,width=Math.min(panel.classList.contains('operation-detail-popover--task')?320:360,window.innerWidth-24);
   panel.style.width=width+'px';
-  const neededShift=card.right+gap+width-(window.innerWidth-12);
-  if(neededShift>0&&card.width+gap+width+24<=window.innerWidth&&card.left-neededShift>=12){
-   article.style.translate=-neededShift+'px 0';card=article.getBoundingClientRect();
+  const fitsBeside=card.width+gap+width+margin*2<=window.innerWidth;
+  const neededShift=Math.max(0,card.right+gap+width-(window.innerWidth-margin));
+  const leftSpace=Math.max(0,card.left-margin);
+  let side='below',shift=0;
+  if(fitsBeside&&neededShift<=leftSpace){
+   side='right';shift=-Math.min(leftSpace,neededShift+offset);
+   if(!shift&&card.right+gap+width+offset<=window.innerWidth-margin)shift=offset;
+  }else if(fitsBeside&&card.left>=width+gap+margin){
+   side='left';shift=Math.min(offset,Math.max(0,window.innerWidth-margin-card.right));
   }
-  const trigger=button.getBoundingClientRect();
-  const rightRoom=window.innerWidth-card.right-12,leftRoom=card.left-12;
-  if(rightRoom>=width+gap||leftRoom>=width+gap){
-   const side=rightRoom>=width+gap?'right':'left';panel.dataset.side=side;panel.style.left=(side==='right'?card.width+gap:-width-gap)+'px';
+  if(shift)article.style.translate=shift+'px 0';
+  panel.dataset.side=side;
+  if(side!=='below'){
+   panel.style.left=(side==='right'?card.width+gap:-width-gap)+'px';
    const height=panel.getBoundingClientRect().height,center=trigger.top+trigger.height/2-card.top;
    const top=Math.max(12-card.top,Math.min(center-28,window.innerHeight-height-12-card.top));
    panel.style.top=top+'px';panel.style.setProperty('--operation-detail-pointer',Math.max(18,Math.min(height-18,center-top))+'px');
@@ -40,6 +46,7 @@ function openOperation(article,button,panel,kind){
    panel.style.setProperty('--operation-detail-pointer',Math.max(18,Math.min(width-18,trigger.left+trigger.width/2-card.left-left))+'px');
    panel.scrollIntoView({block:'nearest',behavior:'smooth'});
   }
+  requestAnimationFrame(()=>{if(panel.isConnected)panel.classList.add('operation-detail-popover--visible');});
  }else if(kind==='popover'){
   const card=article.getBoundingClientRect(),trigger=button.getBoundingClientRect(),width=Math.min(380,card.width,window.innerWidth-24);
   const left=Math.max(0,Math.min(card.width-width,trigger.left+trigger.width/2-card.left-width/2));
