@@ -7,7 +7,7 @@ export function closeOperationOverlay(immediate=false){
  if(!activeOperation)return;
  immediate=immediate===true;
  const current=activeOperation;
- const finish=()=>{const {overlay,panel,article,button,escape}=current;document.removeEventListener('keydown',escape);overlay.remove();panel?.remove();article.classList.remove('operation-card--active');article.dispatchEvent(new Event('operation-close'));button?.setAttribute('aria-pressed','false');if(activeOperation===current)activeOperation=null;};
+ const finish=()=>{const {overlay,panel,article,button,escape}=current;document.removeEventListener('keydown',escape);overlay.remove();panel?.remove();article.style.removeProperty('translate');article.classList.remove('operation-card--active');article.dispatchEvent(new Event('operation-close'));button?.setAttribute('aria-pressed','false');if(activeOperation===current)activeOperation=null;};
  if(current.timer){if(!immediate)return;clearTimeout(current.timer);finish();return;}
  if(current.kind==='dropdown'&&!immediate){current.article.querySelector('.operation-summary-details')?.classList.remove('is-open');current.timer=setTimeout(finish,280);return;}
  finish();
@@ -21,8 +21,13 @@ function openOperation(article,button,panel,kind){
  button.setAttribute('aria-pressed','true');
  const escape=event=>{if(event.key==='Escape')closeOperationOverlay();};document.addEventListener('keydown',escape);activeOperation={overlay,panel,article,button,escape,kind};
  if(kind==='detail-popover'){
-  const card=article.getBoundingClientRect(),trigger=button.getBoundingClientRect(),gap=14,width=Math.min(panel.classList.contains('operation-detail-popover--task')?320:360,window.innerWidth-24);
+  let card=article.getBoundingClientRect();const gap=14,width=Math.min(panel.classList.contains('operation-detail-popover--task')?320:360,window.innerWidth-24);
   panel.style.width=width+'px';
+  const neededShift=card.right+gap+width-(window.innerWidth-12);
+  if(neededShift>0&&card.width+gap+width+24<=window.innerWidth&&card.left-neededShift>=12){
+   article.style.translate=-neededShift+'px 0';card=article.getBoundingClientRect();
+  }
+  const trigger=button.getBoundingClientRect();
   const rightRoom=window.innerWidth-card.right-12,leftRoom=card.left-12;
   if(rightRoom>=width+gap||leftRoom>=width+gap){
    const side=rightRoom>=width+gap?'right':'left';panel.dataset.side=side;panel.style.left=(side==='right'?card.width+gap:-width-gap)+'px';
