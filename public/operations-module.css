@@ -1,12 +1,12 @@
-/* Cabeçalhos de Operações e Infraestrutura; indicadores e destinos só de Operações. */
-.module-styled-header{
+/* Cabeçalhos de Operações e Infraestrutura; Pessoas adota o estilo somente na web. */
+:is(.module-styled-header,html:not(.pwa-mode) .people-module){
   --operations-surface:hsl(var(--identity-hue) 18% 95%);
   --operations-border:hsl(var(--identity-hue) 16% 88%);
   --operations-ink:#263447;
   --operations-muted:#536477;
   --operations-shadow:7px 8px 19px hsl(var(--identity-hue) 22% 62% / .2),-5px -5px 15px hsl(var(--identity-hue) 42% 96% / .8);
 }
-html[data-theme="dark"] .module-styled-header{
+html[data-theme="dark"] :is(.module-styled-header,html:not(.pwa-mode) .people-module){
   --operations-surface:hsl(var(--identity-hue) 20% 14%);
   --operations-border:hsl(var(--identity-hue) 18% 23%);
   --operations-ink:#eef2fa;
@@ -27,19 +27,19 @@ html.pwa-mode[data-theme="dark"] .module-styled-header{
   --operations-muted:#c3cedd;
   --operations-shadow:0 14px 30px rgb(0 4 14 / .36),inset 0 1px rgb(255 255 255 / .16);
 }
-.module-styled-header :is(.module-symbol,.module-source,.module-banner,.module-banner-art){
+:is(.module-styled-header,html:not(.pwa-mode) .people-module) :is(.module-symbol,.module-source,.module-banner,.module-banner-art){
   background:var(--operations-surface);
   border:1px solid var(--operations-border);
   box-shadow:var(--operations-shadow);
   color:var(--operations-ink);
 }
-.module-styled-header .module-banner{border-radius:20px;overflow:hidden}
-.module-styled-header .module-source{border-radius:11px;color:var(--identity-text)}
-.module-styled-header .module-symbol,.module-styled-header .module-banner-art{color:var(--identity-text)}
-.module-styled-header :is(.module-identity h1,.module-banner h2){color:var(--operations-ink)}
-.module-styled-header .module-banner p{color:var(--operations-muted)}
-.module-styled-header .module-banner .eyebrow{color:var(--identity-text)}
-.operations-module .people-metric{
+:is(.module-styled-header,html:not(.pwa-mode) .people-module) .module-banner{border-radius:20px;overflow:hidden}
+:is(.module-styled-header,html:not(.pwa-mode) .people-module) .module-source{border-radius:11px;color:var(--identity-text)}
+:is(.module-styled-header,html:not(.pwa-mode) .people-module) :is(.module-symbol,.module-banner-art){color:var(--identity-text)}
+:is(.module-styled-header,html:not(.pwa-mode) .people-module) :is(.module-identity h1,.module-banner h2){color:var(--operations-ink)}
+:is(.module-styled-header,html:not(.pwa-mode) .people-module) .module-banner p{color:var(--operations-muted)}
+:is(.module-styled-header,html:not(.pwa-mode) .people-module) .module-banner .eyebrow{color:var(--identity-text)}
+:is(.operations-module,html:not(.pwa-mode) .people-module) .people-metric{
   background:var(--operations-surface);
   border:1px solid var(--operations-border);
   border-radius:16px;
@@ -47,9 +47,9 @@ html.pwa-mode[data-theme="dark"] .module-styled-header{
   color:var(--operations-ink);
   min-height:136px;
 }
-.operations-module .people-metric>strong{color:var(--operations-ink)}
-.operations-module :is(.people-metric>small,.people-metrics-note){color:var(--operations-muted)}
-.operations-module .people-metric>span{color:var(--identity-text)}
+:is(.operations-module,html:not(.pwa-mode) .people-module) .people-metric>strong{color:var(--operations-ink)}
+:is(.operations-module,html:not(.pwa-mode) .people-module) :is(.people-metric>small,.people-metrics-note){color:var(--operations-muted)}
+:is(.operations-module,html:not(.pwa-mode) .people-module) .people-metric>span{color:var(--identity-text)}
 /* Subpáginas de Operações: a superfície acompanha o modo e a identidade atual. */
 .operations-module .module-destination{
   background:var(--operations-surface);
@@ -99,4 +99,4 @@ html.pwa-mode .operations-module :is(.module-destination,.people-metric){
   -webkit-backdrop-filter:blur(22px) saturate(145%);
   backdrop-filter:blur(22px) saturate(145%);
 }
-@media(max-width:600px){.operations-module .people-metric{min-height:0}}
+@media(max-width:600px){:is(.operations-module,html:not(.pwa-mode) .people-module) .people-metric{min-height:0}}
