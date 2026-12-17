@@ -1,12 +1,12 @@
-/* Operações: cabeçalho e indicadores de Ocorrências e Tarefas. */
-.operations-overview-page{
+/* Cabeçalho de Operações compartilhado com Colaboradores na web. */
+:is(.operations-overview-page,html:not(.pwa-mode) .people-collaborators-page){
   --occ-surface:hsl(var(--identity-hue) 18% 95%);
   --occ-border:hsl(var(--identity-hue) 16% 88%);
   --occ-ink:#263447;
   --occ-shadow:7px 8px 19px hsl(var(--identity-hue) 22% 62% / .2),-5px -5px 15px hsl(var(--identity-hue) 42% 96% / .8);
   --occ-inset:inset 3px 3px 7px hsl(var(--identity-hue) 18% 68% / .18),inset -3px -3px 7px hsl(var(--identity-hue) 42% 96% / .85);
 }
-html[data-theme="dark"] .operations-overview-page{
+html[data-theme="dark"] :is(.operations-overview-page,html:not(.pwa-mode) .people-collaborators-page){
   --occ-surface:hsl(var(--identity-hue) 20% 14%);
   --occ-border:hsl(var(--identity-hue) 18% 23%);
   --occ-ink:#eef2fa;
@@ -27,7 +27,7 @@ html[data-theme="dark"].pwa-mode .operations-overview-page{
   --occ-shadow:0 14px 30px rgb(0 4 14 / .36),inset 0 1px rgb(255 255 255 / .16);
   --occ-inset:inset 0 1px 3px rgb(0 0 0 / .22);
 }
-.operations-overview-page .collaborators-heading{
+:is(.operations-overview-page,html:not(.pwa-mode) .people-collaborators-page) .collaborators-heading{
   padding:24px 28px;
   border:1px solid var(--occ-border);
   border-radius:20px;
@@ -35,8 +35,8 @@ html[data-theme="dark"].pwa-mode .operations-overview-page{
   box-shadow:var(--occ-shadow);
   color:var(--occ-ink);
 }
-.operations-overview-page .collaborators-heading h1{color:var(--occ-ink)}
-.operations-overview-page .collaborators-heading .eyebrow{color:var(--identity-text)}
+:is(.operations-overview-page,html:not(.pwa-mode) .people-collaborators-page) .collaborators-heading h1{color:var(--occ-ink)}
+:is(.operations-overview-page,html:not(.pwa-mode) .people-collaborators-page) .collaborators-heading .eyebrow{color:var(--identity-text)}
 .operations-overview-page .operations-metrics .collaborators-metric{
   min-height:136px;
   padding:20px;
@@ -91,4 +91,98 @@ html[data-theme="dark"].pwa-mode .operations-overview-page .operations-metrics .
   box-shadow:inset 5px 6px 12px rgb(0 0 0 / .52),
              inset -3px -3px 9px color-mix(in srgb,var(--status-solid,var(--identity-solid)) 27%,transparent);
 }
-@media(max-width:650px){.operations-overview-page .collaborators-heading{padding:20px}}
+/* Colaboradores usa os mesmos relevos na web; aniversariantes conserva seu destaque próprio. */
+html:not(.pwa-mode) .people-collaborators-page .collaborators-metrics .collaborators-metric:not(.collaborators-metric-birthday){
+  min-height:136px;
+  padding:20px;
+  gap:10px;
+  border:0;
+  border-radius:16px;
+  background:var(--status-bg,var(--occ-surface));
+  color:var(--status-ink,var(--occ-ink));
+  box-shadow:var(--occ-shadow);
+  transition:background-color .16s,box-shadow .16s;
+}
+html:not(.pwa-mode) .people-collaborators-page .collaborators-metrics .collaborators-metric:not(.collaborators-metric-birthday)[aria-pressed="true"]{
+  background:color-mix(in srgb,var(--status-bg,var(--identity-soft)) 82%,var(--status-solid,var(--identity-solid)));
+  color:var(--status-ink,var(--identity-text));
+  box-shadow:var(--occ-inset);
+}
+html[data-theme="dark"]:not(.pwa-mode) .people-collaborators-page .collaborators-metrics .collaborators-metric:not(.collaborators-metric-birthday)[aria-pressed="true"]{
+  background:color-mix(in srgb,var(--status-bg,var(--occ-surface)) 80%,var(--status-solid,var(--identity-solid)));
+}
+html:not(.pwa-mode) .people-collaborators-page .collaborators-metrics .collaborators-metric-birthday:not([aria-pressed="true"]){box-shadow:var(--occ-shadow)}
+/* Os dois indicadores gerais abraçam a grade uniforme de seis status. */
+.people-collaborators-page .collaborators-metrics{
+  grid-template-columns:minmax(0,1.25fr) repeat(3,minmax(0,1fr)) minmax(0,1.25fr);
+  grid-template-rows:repeat(2,minmax(136px,auto));
+  gap:12px;
+}
+.people-collaborators-page .collaborators-metric{min-width:0}
+.people-collaborators-page .collaborators-metric[data-indicator="all"]{grid-column:1;grid-row:1 / 3}
+.people-collaborators-page .collaborators-metric[data-indicator="birthday"]{grid-column:5;grid-row:1 / 3}
+.people-collaborators-page .collaborators-metric[data-indicator="Ativo"]{grid-column:2;grid-row:1}
+.people-collaborators-page .collaborators-metric[data-indicator="Férias"]{grid-column:3;grid-row:1}
+.people-collaborators-page .collaborators-metric[data-indicator="Licença"]{grid-column:4;grid-row:1}
+.people-collaborators-page .collaborators-metric[data-indicator="Afastado"]{grid-column:2;grid-row:2}
+.people-collaborators-page .collaborators-metric[data-indicator="Em treinamento"]{grid-column:3;grid-row:2}
+.people-collaborators-page .collaborators-metric[data-indicator="Desligado"]{grid-column:4;grid-row:2}
+.people-collaborators-page .collaborators-metrics .collaborators-metric:not(.collaborators-metric-birthday) strong,
+.people-collaborators-page .collaborators-metrics .collaborators-metric:not(.collaborators-metric-birthday)[aria-pressed="true"] strong{font-size:28px;font-weight:650;letter-spacing:normal;line-height:normal}
+.people-collaborators-page .collaborators-metrics .collaborators-metric[data-indicator="all"]{
+  background:var(--occ-surface);
+  color:var(--occ-ink);
+}
+.people-collaborators-page .collaborators-metrics .collaborators-metric[data-indicator="all"][aria-pressed="true"]{
+  background:color-mix(in srgb,var(--occ-surface) 82%,var(--identity-solid));
+  box-shadow:var(--occ-inset);
+}
+html.pwa-mode[data-theme="light"] .people-collaborators-page{
+  --occ-surface:hsl(var(--identity-hue) 32% 91% / .72);
+  --occ-ink:#1b2940;
+  --occ-shadow:0 14px 30px hsl(var(--identity-hue) 28% 51% / .16),inset 0 1px hsl(var(--identity-hue) 42% 96% / .9);
+  --occ-inset:inset 5px 6px 11px hsl(var(--identity-hue) 28% 51% / .2),inset -4px -4px 9px hsl(var(--identity-hue) 42% 96% / .78);
+}
+html.pwa-mode[data-theme="dark"] .people-collaborators-page{
+  --occ-surface:color-mix(in srgb,hsl(var(--identity-hue) 43% 35% / .76) 28%,rgb(22 33 53 / .78));
+  --occ-ink:#f1f5fc;
+  --occ-shadow:0 14px 30px rgb(0 4 14 / .36),inset 0 1px rgb(255 255 255 / .16);
+  --occ-inset:inset 5px 6px 12px rgb(0 0 0 / .52),inset -3px -3px 9px hsl(var(--identity-hue) 38% 62% / .17);
+}
+html.pwa-mode .people-collaborators-page .collaborators-metrics .collaborators-metric:not(.collaborators-metric-birthday){
+  min-height:136px;
+  padding:20px;
+  gap:10px;
+  border:1px solid color-mix(in srgb,var(--status-solid,var(--identity-solid)) 16%,transparent);
+  border-radius:16px;
+  background:color-mix(in srgb,var(--status-bg,var(--occ-surface)) 72%,transparent);
+  color:var(--status-ink,var(--occ-ink));
+  box-shadow:var(--occ-shadow);
+  -webkit-backdrop-filter:blur(22px) saturate(145%);
+  backdrop-filter:blur(22px) saturate(145%);
+  transition:background-color .16s,box-shadow .16s;
+}
+html.pwa-mode .people-collaborators-page .collaborators-metrics .collaborators-metric:not(.collaborators-metric-birthday)[aria-pressed="true"]{
+  background:color-mix(in srgb,var(--status-bg,var(--occ-surface)) 82%,transparent);
+  box-shadow:var(--occ-inset);
+}
+html.pwa-mode .people-collaborators-page .collaborators-metrics .collaborators-metric-birthday{
+  box-shadow:var(--occ-shadow);
+  -webkit-backdrop-filter:blur(22px) saturate(145%);
+  backdrop-filter:blur(22px) saturate(145%);
+}
+html.pwa-mode .people-collaborators-page .collaborators-metrics .collaborators-metric-birthday[aria-pressed="true"]{
+  box-shadow:inset 5px 6px 11px color-mix(in srgb,var(--identity-solid) 65%,#000),inset -4px -4px 9px color-mix(in srgb,var(--identity-solid) 75%,#fff);
+}
+@media(max-width:760px){
+  .people-collaborators-page .collaborators-metrics{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(5,minmax(116px,auto))}
+  .people-collaborators-page .collaborators-metric[data-indicator="all"]{grid-column:1;grid-row:1 / 3}
+  .people-collaborators-page .collaborators-metric[data-indicator="birthday"]{grid-column:2;grid-row:1 / 3}
+  .people-collaborators-page .collaborators-metric[data-indicator="Ativo"]{grid-column:1;grid-row:3}
+  .people-collaborators-page .collaborators-metric[data-indicator="Férias"]{grid-column:2;grid-row:3}
+  .people-collaborators-page .collaborators-metric[data-indicator="Licença"]{grid-column:1;grid-row:4}
+  .people-collaborators-page .collaborators-metric[data-indicator="Afastado"]{grid-column:2;grid-row:4}
+  .people-collaborators-page .collaborators-metric[data-indicator="Em treinamento"]{grid-column:1;grid-row:5}
+  .people-collaborators-page .collaborators-metric[data-indicator="Desligado"]{grid-column:2;grid-row:5}
+}
+@media(max-width:650px){:is(.operations-overview-page,html:not(.pwa-mode) .people-collaborators-page) .collaborators-heading{padding:20px}}
