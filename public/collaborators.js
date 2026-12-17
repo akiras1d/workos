@@ -69,6 +69,7 @@ export function renderCollaborators({loadDirectory, now = new Date()}) {
   const button = element('button', null, 'collaborators-metric');
   const value = element('strong', '—');
   button.type = 'button'; button.disabled = true;
+  button.setAttribute('data-indicator', key);
   button.setAttribute('aria-pressed', String(key === 'all'));
   if (key !== 'all' && key !== 'birthday') button.setAttribute('data-status', key);
   const labelNode = element('span', label);
