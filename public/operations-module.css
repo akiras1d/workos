@@ -1,4 +1,4 @@
-/* Cabeçalhos de Operações e Infraestrutura; Pessoas adota o estilo somente na web. */
+/* Cabeçalhos compartilhados por Operações, Infraestrutura e Pessoas. */
 :is(.module-styled-header,html:not(.pwa-mode) .people-module){
   --operations-surface:hsl(var(--identity-hue) 18% 95%);
   --operations-border:hsl(var(--identity-hue) 16% 88%);
@@ -39,7 +39,7 @@ html.pwa-mode[data-theme="dark"] .module-styled-header{
 :is(.module-styled-header,html:not(.pwa-mode) .people-module) :is(.module-identity h1,.module-banner h2){color:var(--operations-ink)}
 :is(.module-styled-header,html:not(.pwa-mode) .people-module) .module-banner p{color:var(--operations-muted)}
 :is(.module-styled-header,html:not(.pwa-mode) .people-module) .module-banner .eyebrow{color:var(--identity-text)}
-:is(.operations-module,html:not(.pwa-mode) .people-module) .people-metric{
+:is(.operations-module,.people-module) .people-metric{
   background:var(--operations-surface);
   border:1px solid var(--operations-border);
   border-radius:16px;
@@ -47,11 +47,11 @@ html.pwa-mode[data-theme="dark"] .module-styled-header{
   color:var(--operations-ink);
   min-height:136px;
 }
-:is(.operations-module,html:not(.pwa-mode) .people-module) .people-metric>strong{color:var(--operations-ink)}
-:is(.operations-module,html:not(.pwa-mode) .people-module) :is(.people-metric>small,.people-metrics-note){color:var(--operations-muted)}
-:is(.operations-module,html:not(.pwa-mode) .people-module) .people-metric>span{color:var(--identity-text)}
-/* Cards de subpáginas de Operações e, somente na web, de Pessoas. */
-:is(.operations-module,html:not(.pwa-mode) .people-module) .module-destination{
+:is(.operations-module,.people-module) .people-metric>strong{color:var(--operations-ink)}
+:is(.operations-module,.people-module) :is(.people-metric>small,.people-metrics-note){color:var(--operations-muted)}
+:is(.operations-module,.people-module) .people-metric>span{color:var(--identity-text)}
+/* Cards de subpáginas de Operações e Pessoas. */
+:is(.operations-module,.people-module) .module-destination{
   background:var(--operations-surface);
   border:1px solid var(--operations-border);
   border-radius:16px;
@@ -59,14 +59,14 @@ html.pwa-mode[data-theme="dark"] .module-styled-header{
   color:var(--operations-ink);
   transition:background-color .16s,border-color .16s,box-shadow .16s;
 }
-:is(.operations-module,html:not(.pwa-mode) .people-module) .module-destination:hover{transform:none}
-:is(.operations-module,html:not(.pwa-mode) .people-module) .module-destination .destination-copy h3{color:var(--operations-ink)}
-:is(.operations-module,html:not(.pwa-mode) .people-module) .module-destination .destination-copy p{color:var(--operations-muted)}
-:is(.operations-module,html:not(.pwa-mode) .people-module) .module-destination .destination-action{
+:is(.operations-module,.people-module) .module-destination:hover{transform:none}
+:is(.operations-module,.people-module) .module-destination .destination-copy h3{color:var(--operations-ink)}
+:is(.operations-module,.people-module) .module-destination .destination-copy p{color:var(--operations-muted)}
+:is(.operations-module,.people-module) .module-destination .destination-action{
   color:var(--operations-ink);
   border-top-color:color-mix(in srgb,var(--operations-ink) 15%,transparent);
 }
-:is(.operations-module,html:not(.pwa-mode) .people-module) .module-destination .destination-icon{
+:is(.operations-module,.people-module) .module-destination .destination-icon{
   background:var(--identity-soft);
   color:var(--identity-text);
   border:1px solid var(--identity-border);
@@ -80,23 +80,23 @@ html[data-theme="dark"]:not(.pwa-mode) :is(.operations-module,.people-module) .m
   border-color:hsl(var(--identity-hue) 20% 29%);
 }
 /* Destination cards keep their neutral glass until hover reveals the module hue. */
-html[data-theme="light"].pwa-mode .operations-module .module-destination{
+html[data-theme="light"].pwa-mode :is(.operations-module,.people-module) .module-destination{
   background:rgb(249 252 255 / .72);
   border-color:rgb(255 255 255 / .9);
   box-shadow:0 14px 30px rgb(31 48 73 / .16),inset 0 1px rgb(255 255 255 / .9);
 }
-html[data-theme="light"].pwa-mode .operations-module .module-destination:hover{
+html[data-theme="light"].pwa-mode :is(.operations-module,.people-module) .module-destination:hover{
   background:hsl(var(--identity-hue) 25% 89% / .84);
 }
-html[data-theme="dark"].pwa-mode .operations-module .module-destination:hover{
+html[data-theme="dark"].pwa-mode :is(.operations-module,.people-module) .module-destination:hover{
   background:hsl(var(--identity-hue) 27% 29% / .84);
 }
 html.pwa-mode .module-styled-header :is(.module-symbol,.module-source,.module-banner,.module-banner-art){
   -webkit-backdrop-filter:blur(22px) saturate(145%);
   backdrop-filter:blur(22px) saturate(145%);
 }
-html.pwa-mode .operations-module :is(.module-destination,.people-metric){
+html.pwa-mode :is(.operations-module,.people-module) :is(.module-destination,.people-metric){
   -webkit-backdrop-filter:blur(22px) saturate(145%);
   backdrop-filter:blur(22px) saturate(145%);
 }
-@media(max-width:600px){:is(.operations-module,html:not(.pwa-mode) .people-module) .people-metric{min-height:0}}
+@media(max-width:600px){:is(.operations-module,.people-module) .people-metric{min-height:0}}
