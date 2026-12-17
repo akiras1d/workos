@@ -111,6 +111,7 @@ html:not(.pwa-mode) .people-collaborators-page .collaborators-metrics .collabora
 html[data-theme="dark"]:not(.pwa-mode) .people-collaborators-page .collaborators-metrics .collaborators-metric:not(.collaborators-metric-birthday)[aria-pressed="true"]{
   background:color-mix(in srgb,var(--status-bg,var(--occ-surface)) 80%,var(--status-solid,var(--identity-solid)));
 }
+html:not(.pwa-mode) .people-collaborators-page .collaborators-metrics .collaborators-metric-birthday:not([aria-pressed="true"]){box-shadow:var(--occ-shadow)}
 /* Os dois indicadores gerais abraçam a grade uniforme de seis status. */
 .people-collaborators-page .collaborators-metrics{
   grid-template-columns:minmax(0,1.25fr) repeat(3,minmax(0,1fr)) minmax(0,1.25fr);
@@ -171,7 +172,7 @@ html.pwa-mode .people-collaborators-page .collaborators-metrics .collaborators-m
   backdrop-filter:blur(22px) saturate(145%);
 }
 html.pwa-mode .people-collaborators-page .collaborators-metrics .collaborators-metric-birthday[aria-pressed="true"]{
-  box-shadow:inset 0 0 0 2px var(--identity-on),var(--occ-shadow);
+  box-shadow:inset 5px 6px 11px color-mix(in srgb,var(--identity-solid) 65%,#000),inset -4px -4px 9px color-mix(in srgb,var(--identity-solid) 75%,#fff);
 }
 @media(max-width:760px){
   .people-collaborators-page .collaborators-metrics{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(5,minmax(116px,auto))}
