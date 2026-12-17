@@ -34,7 +34,7 @@ function personCard(person) {
 }
 
 export function renderCollaborators({loadDirectory, now = new Date()}) {
- const root = element('section', null, 'collaborators-page');
+ const root = element('section', null, 'collaborators-page people-collaborators-page');
  const heading = element('div', null, 'collaborators-heading');
  const title = element('div');
  title.append(element('span', 'PESSOAS', 'eyebrow'), element('h1', 'Colaboradores'));
