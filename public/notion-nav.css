@@ -1,0 +1,24 @@
+html.pwa-mode #sidebar .notion-nav{display:none}
+html:not(.pwa-mode) #sidebar{overflow-y:auto}
+html:not(.pwa-mode) #sidebar .notion-nav{--notion-ink:var(--identity-text);margin:15px 0 18px;display:grid;gap:10px;color:var(--notion-ink)}
+html:not(.pwa-mode) #sidebar .notion-nav-heading{display:flex;align-items:center;gap:10px;min-height:48px;padding:9px 12px;border:1px solid hsl(var(--identity-hue) 18% 83%);border-radius:12px;background:hsl(var(--identity-hue) 18% 92%);box-shadow:5px 6px 12px hsl(var(--identity-hue) 24% 59% / .22),-4px -4px 10px hsl(var(--identity-hue) 42% 97% / .75);font:750 13px Manrope,system-ui}
+html:not(.pwa-mode) #sidebar .notion-nav-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+html:not(.pwa-mode) #sidebar .notion-nav-actions button{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-width:0;min-height:47px;margin:0;padding:7px 6px;border:1px solid hsl(var(--identity-hue) 18% 83%);border-radius:10px;background:hsl(var(--identity-hue) 17% 89%);color:var(--notion-ink);font:650 11px 'DM Sans',system-ui;box-shadow:inset 4px 4px 8px hsl(var(--identity-hue) 22% 61% / .25),inset -3px -3px 7px hsl(var(--identity-hue) 40% 98% / .75);transition:background-color .16s,box-shadow .16s}
+html:not(.pwa-mode) #sidebar .notion-nav-actions button:not(:disabled):hover{background:hsl(var(--identity-hue) 25% 94%)}
+html:not(.pwa-mode) #sidebar .notion-nav-actions button:not(:disabled):active{box-shadow:inset 5px 5px 9px hsl(var(--identity-hue) 22% 55% / .3),inset -2px -2px 5px hsl(var(--identity-hue) 40% 98% / .55)}
+html:not(.pwa-mode) #sidebar .notion-nav-actions button:disabled{opacity:.55;cursor:not-allowed}
+.notion-nav-icon{display:block;flex:none;width:20px;height:20px;background:currentColor;-webkit-mask-position:center;-webkit-mask-repeat:no-repeat;-webkit-mask-size:contain;mask-position:center;mask-repeat:no-repeat;mask-size:contain}
+.notion-nav-icon--logo{-webkit-mask-image:url('icons/notion-logo.svg');mask-image:url('icons/notion-logo.svg');width:24px;height:24px;color:var(--identity-solid)}
+.notion-nav-icon--source{-webkit-mask-image:url('icons/notion-source.svg');mask-image:url('icons/notion-source.svg')}
+.notion-nav-icon--sync{-webkit-mask-image:url('icons/notion-sync.svg');mask-image:url('icons/notion-sync.svg')}
+.notion-nav-actions .notion-nav-icon{color:color-mix(in srgb,var(--identity-solid) 70%,white)}
+.notion-nav-actions button.is-syncing .notion-nav-icon--sync{animation:notion-sync-spin 1.1s linear infinite}
+@keyframes notion-sync-spin{to{transform:rotate(360deg)}}
+.notion-nav-toast{position:fixed;right:20px;bottom:20px;z-index:500;max-width:min(390px,calc(100vw - 40px));padding:13px 16px;border:1px solid var(--identity-border);border-left:4px solid var(--identity-solid);border-radius:12px;background:var(--surface-panel);color:var(--text,#263447);box-shadow:0 12px 30px rgb(0 0 0 / .24);font:600 12px/1.5 system-ui}
+.notion-nav-toast.is-error{border-left-color:#d76c62}
+html[data-theme="dark"]:not(.pwa-mode) #sidebar .notion-nav{--notion-ink:var(--identity-pale)}
+html[data-theme="dark"]:not(.pwa-mode) #sidebar .notion-nav-heading{background:hsl(var(--identity-hue) 19% 18%);border-color:hsl(var(--identity-hue) 18% 27%);box-shadow:6px 7px 14px rgb(0 0 0 / .4),-3px -3px 9px hsl(var(--identity-hue) 18% 27% / .3)}
+html[data-theme="dark"]:not(.pwa-mode) #sidebar .notion-nav-actions button{background:hsl(var(--identity-hue) 19% 17%);border-color:hsl(var(--identity-hue) 18% 26%);box-shadow:inset 4px 4px 8px rgb(0 0 0 / .4),inset -3px -3px 7px hsl(var(--identity-hue) 20% 28% / .25)}
+html[data-theme="dark"]:not(.pwa-mode) #sidebar .notion-nav-actions button:not(:disabled):hover{background:hsl(var(--identity-hue) 20% 21%)}
+html[data-theme="dark"]:not(.pwa-mode) #sidebar .notion-nav-actions button:not(:disabled):active{box-shadow:inset 5px 5px 9px rgb(0 0 0 / .5),inset -2px -2px 5px hsl(var(--identity-hue) 20% 28% / .2)}
+@media(prefers-reduced-motion:reduce){.notion-nav-actions button.is-syncing .notion-nav-icon--sync{animation:none}}
