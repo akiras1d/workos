@@ -102,18 +102,34 @@ export async function runBatch(env, fetcher = fetch) {
  });
 }
 
+const cors = {'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'authorization,apikey,content-type,x-workos-key','Access-Control-Allow-Methods':'POST,OPTIONS'};
+const reply = (body,status=200) => Response.json(body,{status,headers:{...cors,'Cache-Control':'no-store'}});
+async function isMember(req,env,fetcher) {
+ const token=req.headers.get('authorization')?.match(/^Bearer (\S+)$/i)?.[1];
+ if(!token||!env.SUPABASE_URL||!env.SUPABASE_SERVICE_ROLE_KEY)return false;
+ const key=env.SUPABASE_SERVICE_ROLE_KEY,base=env.SUPABASE_URL;
+ const user=await fetcher(base+'/auth/v1/user',{headers:{apikey:key,Authorization:'Bearer '+token},signal:AbortSignal.timeout(12000)});
+ if(!user.ok)return false;
+ const id=(await user.json()).id;
+ if(!/^[a-f0-9-]{36}$/i.test(id||''))return false;
+ const member=await fetcher(base+'/rest/v1/workos_members?user_id=eq.'+id+'&select=user_id&limit=1',{headers:{apikey:key,Authorization:'Bearer '+key},signal:AbortSignal.timeout(12000)});
+ if(!member.ok)return false;
+ const rows=await member.json();
+ return Array.isArray(rows)&&rows.length>0;
+}
 export async function handler(req, env, fetcher = fetch) {
- if (req.method !== 'POST') return Response.json({error: 'Method not allowed'}, {status: 405});
+ if(req.method==='OPTIONS')return new Response(null,{status:204,headers:cors});
+ if (req.method !== 'POST') return reply({error: 'Method not allowed'},405);
  const expected = env.WORKOS_SYNC_TOKEN;
- if (!expected) return Response.json({error: 'WORKOS_SYNC_TOKEN não configurado'}, {status: 503});
- if (req.headers.get('x-workos-key') !== expected) {
-  return Response.json({error: 'Senha de sincronização diferente da configurada'}, {status: 401});
- }
- try { return Response.json(await runBatch(env, fetcher)); }
+ if (!expected) return reply({error: 'WORKOS_SYNC_TOKEN não configurado'},503);
+ try{
+  if(req.headers.get('x-workos-key')!==expected&&!(await isMember(req,env,fetcher)))return reply({error: 'Falha na autenticação'},401);
+ }catch{return reply({error:'Não foi possível validar sua conta.'},502)}
+ try { return reply(await runBatch(env, fetcher)); }
  catch (error) {
   const message = error instanceof Error ? error.message : 'Unknown sync error';
   console.error('WorkOS sync:', message);
-  return Response.json({status: 'failed', error: message, previous_data_preserved: true}, {status: 502});
+  return reply({status: 'failed', error: message, previous_data_preserved: true},502);
  }
 }
 
