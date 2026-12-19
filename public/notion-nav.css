@@ -8,7 +8,6 @@ html:not(.pwa-mode) #sidebar .notion-nav-actions button:not(:disabled):hover{bac
 html:not(.pwa-mode) #sidebar .notion-nav-actions button:not(:disabled):active{box-shadow:inset 5px 5px 9px hsl(var(--identity-hue) 22% 55% / .3),inset -2px -2px 5px hsl(var(--identity-hue) 40% 98% / .55)}
 html:not(.pwa-mode) #sidebar .notion-nav-actions button:disabled{opacity:.55;cursor:not-allowed}
 .notion-nav-icon{display:block;flex:none;width:20px;height:20px;background:currentColor;-webkit-mask-position:center;-webkit-mask-repeat:no-repeat;-webkit-mask-size:contain;mask-position:center;mask-repeat:no-repeat;mask-size:contain}
-.notion-nav-icon--logo{-webkit-mask-image:url('icons/notion-logo.svg');mask-image:url('icons/notion-logo.svg');width:30px;height:30px;color:var(--identity-solid)}
 .notion-nav-icon--source{-webkit-mask-image:url('icons/notion-source.svg');mask-image:url('icons/notion-source.svg')}
 .notion-nav-icon--sync{-webkit-mask-image:url('icons/notion-sync.svg');mask-image:url('icons/notion-sync.svg')}
 .notion-nav-actions .notion-nav-icon{color:color-mix(in srgb,var(--identity-solid) 70%,white)}
