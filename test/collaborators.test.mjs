@@ -146,5 +146,5 @@ test('loading, failure, unpublished, legacy and published empty states remain di
  assert.ok(pending.textContent.includes('primeira sincronização'));
  assert.ok(!pending.textContent.includes('Ainda não há colaboradores'));
  const legacy=render(async()=>({rows:[{notion_id:'a',kind:'colaborador',name:'Legacy'}],readyTypes:['colaborador']}));await settle();
- assert.equal(find(legacy,node=>node.className==='collaborators-metrics').children[7].children[1].textContent,'—');
+ assert.equal(find(find(legacy,node=>node.className==='collaborators-metrics').children[7],node=>node.tag==='strong').textContent,'—');
 });

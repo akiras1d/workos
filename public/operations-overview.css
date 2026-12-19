@@ -167,12 +167,16 @@ html.pwa-mode .people-collaborators-page .collaborators-metrics .collaborators-m
   box-shadow:var(--occ-inset);
 }
 html.pwa-mode .people-collaborators-page .collaborators-metrics .collaborators-metric-birthday{
+  background:color-mix(in srgb,var(--identity-soft) 74%,transparent);
   box-shadow:var(--occ-shadow);
   -webkit-backdrop-filter:blur(22px) saturate(145%);
   backdrop-filter:blur(22px) saturate(145%);
 }
 html.pwa-mode .people-collaborators-page .collaborators-metrics .collaborators-metric-birthday[aria-pressed="true"]{
-  box-shadow:inset 5px 6px 11px color-mix(in srgb,var(--identity-solid) 65%,#000),inset -4px -4px 9px color-mix(in srgb,var(--identity-solid) 75%,#fff);
+  box-shadow:var(--occ-inset);
+}
+html[data-theme="dark"].pwa-mode .people-collaborators-page .collaborators-metrics .collaborators-metric-birthday{
+  background:color-mix(in srgb,var(--identity-solid) 22%,rgb(22 33 53 / .76));
 }
 @media(max-width:760px){
   .people-collaborators-page .collaborators-metrics{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(5,minmax(116px,auto))}

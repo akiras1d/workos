@@ -64,6 +64,7 @@ export function renderCollaborators({loadDirectory, now = new Date()}) {
  const values = new Map(), buttons = new Map();
  const birthdayNote = element('small', 'Aguardando sincronização', 'collaborators-birthday-note');
  const birthdayFill = element('span');
+ const birthdayQuarter = element('span', '', 'collaborators-birthday-quarter');
  let people = [], criteria = [], selectedIndicator = 'all', ready = false, generation = 0, shown = 40;
  for (const [key,label] of INDICATORS) {
   const button = element('button', null, 'collaborators-metric');
@@ -76,13 +77,14 @@ export function renderCollaborators({loadDirectory, now = new Date()}) {
   button.append(labelNode, value);
   if (key === 'birthday') {
    button.className += ' collaborators-metric-birthday';
-   const arrow = element('span', '↗', 'collaborators-birthday-arrow');
-   arrow.setAttribute('aria-hidden', 'true');
-   labelNode.append(arrow);
+   labelNode.textContent = 'Aniversariantes';
+   const calendar = element('img');calendar.src = 'icons/birthday-calendar.svg';calendar.alt = '';calendar.setAttribute('aria-hidden','true');
+   const figure = element('div', null, 'collaborators-birthday-figure');figure.append(value,calendar);
    const track = element('div', null, 'collaborators-birthday-bar');
    track.setAttribute('aria-hidden', 'true');
    track.append(birthdayFill);
-   button.append(birthdayNote, track);
+   const footer = element('div', null, 'collaborators-birthday-footer');footer.append(birthdayNote);
+   button.replaceChildren(birthdayQuarter,labelNode,figure,track,footer);
   }
   button.onclick = () => {
    selectedIndicator = key;
@@ -138,7 +140,8 @@ export function renderCollaborators({loadDirectory, now = new Date()}) {
    buttons.get(key).disabled = !available;
    if (key === 'birthday') {
     const count = available ? indicatorRows(people,key,referenceMonth).length : 0;
-    birthdayNote.textContent = available ? quarter + 'º trimestre de ' + referenceYear + ' · ' + count + ' de ' + people.length + ' colaboradores' : 'Aguardando sincronização';
+    birthdayQuarter.textContent = quarter + 'º trimestre de ' + referenceYear;
+    birthdayNote.textContent = available ? count + ' de ' + people.length + ' colaboradores' : 'Aguardando sincronização';
     birthdayFill.setAttribute('style', 'width:' + (people.length ? count / people.length * 100 : 0) + '%');
    }
   }
