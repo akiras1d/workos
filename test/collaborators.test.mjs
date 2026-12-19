@@ -98,7 +98,7 @@ class Element {
 }
 const find=(root,predicate)=>predicate(root)?root:root.children.map(child=>find(child,predicate)).find(Boolean);
 const settle=()=>new Promise(resolve=>setImmediate(resolve));
-function render(loader){globalThis.document={createElement:tag=>new Element(tag)};return renderCollaborators({loadDirectory:loader,now:new Date('2026-11-17T15:00:00Z')});}
+function render(loader){globalThis.document={createElement:tag=>new Element(tag),createElementNS:(_namespace,tag)=>{const element=new Element(tag);element.classList={add:name=>{element.className=name}};return element}};return renderCollaborators({loadDirectory:loader,now:new Date('2026-11-17T15:00:00Z')});}
 
 test('indicator clicks filter the main gallery while preserving global counters',async()=>{
  const root=render(async()=>data);await settle();

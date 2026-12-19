@@ -78,7 +78,8 @@ export function renderCollaborators({loadDirectory, now = new Date()}) {
   if (key === 'birthday') {
    button.className += ' collaborators-metric-birthday';
    labelNode.textContent = 'Aniversariantes';
-   const calendar = element('img');calendar.src = 'icons/birthday-calendar.svg';calendar.alt = '';calendar.setAttribute('aria-hidden','true');
+   const calendar = document.createElementNS('http://www.w3.org/2000/svg','svg');calendar.setAttribute('viewBox','0 0 112 112');calendar.setAttribute('aria-hidden','true');calendar.classList.add('collaborators-birthday-calendar');
+   const calendarArt = document.createElementNS('http://www.w3.org/2000/svg','use');calendarArt.setAttribute('href','icons/birthday-calendar.svg#calendar-art');calendar.append(calendarArt);
    const figure = element('div', null, 'collaborators-birthday-figure');figure.append(value,calendar);
    const track = element('div', null, 'collaborators-birthday-bar');
    track.setAttribute('aria-hidden', 'true');
