@@ -14,7 +14,7 @@ html:not(.pwa-mode) #sidebar .notion-nav-actions button:disabled{opacity:.55;cur
 .notion-nav-actions .notion-nav-icon{color:color-mix(in srgb,var(--identity-solid) 70%,white)}
 .notion-nav-actions button.is-syncing .notion-nav-icon--sync{animation:notion-sync-spin 1.1s linear infinite}
 @keyframes notion-sync-spin{to{transform:rotate(360deg)}}
-.notion-nav-toast{position:fixed;right:20px;bottom:20px;z-index:500;max-width:min(390px,calc(100vw - 40px));padding:13px 16px;border:1px solid var(--identity-border);border-left:4px solid var(--identity-solid);border-radius:12px;background:var(--surface-panel);color:var(--text,#263447);box-shadow:0 12px 30px rgb(0 0 0 / .24);font:600 12px/1.5 system-ui}
+.notion-nav-toast{position:fixed;inset:auto 20px 20px auto;margin:0;z-index:2147483647;max-width:min(390px,calc(100vw - 40px));padding:13px 16px;border:1px solid var(--identity-border);border-left:4px solid var(--identity-solid);border-radius:12px;background:var(--surface-panel);color:var(--text,#263447);box-shadow:0 12px 30px rgb(0 0 0 / .24);font:600 12px/1.5 system-ui}
 .notion-nav-toast.is-error{border-left-color:#d76c62}
 html[data-theme="dark"]:not(.pwa-mode) #sidebar .notion-nav{--notion-ink:var(--identity-pale)}
 html[data-theme="dark"]:not(.pwa-mode) #sidebar .notion-nav-heading{background:hsl(var(--identity-hue) 19% 18%);border-color:hsl(var(--identity-hue) 18% 27%);box-shadow:6px 7px 14px rgb(0 0 0 / .4),-3px -3px 9px hsl(var(--identity-hue) 18% 27% / .3)}
