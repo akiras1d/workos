@@ -23,4 +23,19 @@ html[data-theme="dark"] .people-collaborators-page .collaborators-period-months 
 html[data-theme="dark"] .people-collaborators-page .collaborators-period-months button[aria-pressed="true"]{color:var(--identity-pale)}
 html.pwa-mode .people-collaborators-page .collaborators-period-trigger{background:color-mix(in srgb,var(--identity-solid) 10%,hsl(var(--identity-hue) 35% 96% / .8));-webkit-backdrop-filter:blur(18px) saturate(145%);backdrop-filter:blur(18px) saturate(145%)}
 html[data-theme="dark"].pwa-mode .people-collaborators-page .collaborators-period-trigger{background:color-mix(in srgb,var(--identity-solid) 13%,hsl(var(--identity-hue) 20% 16% / .82))}
+html.pwa-mode .people-collaborators-page .collaborators-period-dropdown{
+ background:linear-gradient(145deg,hsl(var(--identity-hue) 42% 99% / .5),hsl(var(--identity-hue) 42% 96% / .12) 60%),color-mix(in srgb,var(--identity-solid) 10%,hsl(var(--identity-hue) 35% 96% / .68));
+ border-color:hsl(var(--identity-hue) 42% 99% / .66);
+ box-shadow:0 18px 42px hsl(var(--identity-hue) 25% 24% / .22),inset 0 1px hsl(var(--identity-hue) 42% 99% / .8);
+ -webkit-backdrop-filter:blur(24px) saturate(155%);backdrop-filter:blur(24px) saturate(155%);
+}
+html[data-theme="dark"].pwa-mode .people-collaborators-page .collaborators-period-dropdown{
+ background:linear-gradient(145deg,rgb(255 255 255 / .16),rgb(255 255 255 / .03) 62%),color-mix(in srgb,var(--identity-solid) 14%,rgb(12 20 34 / .7));
+ border-color:color-mix(in srgb,var(--identity-solid) 28%,rgb(255 255 255 / .3));
+ box-shadow:0 18px 42px rgb(0 0 0 / .38),inset 0 1px rgb(255 255 255 / .24);
+}
+html.pwa-mode .people-collaborators-page .collaborators-period-year-step{
+ background:transparent;border-color:transparent;box-shadow:none;
+}
+html.pwa-mode .people-collaborators-page .collaborators-period-year-step:hover:not(:disabled){background:var(--identity-soft)}
 @media(max-width:650px){.people-collaborators-page .collaborators-period{width:100%}.people-collaborators-page .collaborators-period-trigger{width:100%;justify-content:space-between}.people-collaborators-page .collaborators-period-dropdown{width:100%}}
