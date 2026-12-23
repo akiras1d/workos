@@ -40,15 +40,15 @@ $('#notion-source').onclick=()=>{if(!notionSource)return;const page=notionSource
 async function syncNotionSource(source){
  if(!session)throw Error('Entre no WorkOS para sincronizar.');
  await request('/auth/v1/user');
- const response=await fetch(BASE+'/functions/v1/'+source.endpoint,{method:'POST',cache:'no-store',signal:AbortSignal.timeout(110000),headers:{apikey:KEY,Authorization:'Bearer '+session.access_token,'Content-Type':'application/json'},body:JSON.stringify(source.type?{type:source.type}:{})});
+ let response;try{response=await fetch(BASE+'/functions/v1/'+source.endpoint,{method:'POST',cache:'no-store',signal:AbortSignal.timeout(110000),headers:{apikey:KEY,Authorization:'Bearer '+session.access_token,'Content-Type':'application/json'},body:JSON.stringify(source.type?{type:source.type}:{})});}catch(error){throw Error(error.name==='TimeoutError'?'A sincronização de '+source.label+' demorou demais. Tente novamente.':'Não foi possível conectar ao sincronizador de '+source.label+'. Tente novamente.');}
  const data=await response.json().catch(()=>({}));
- if(!response.ok)throw Error(response.status===401?'Sua sessão expirou. Entre novamente.':'Não foi possível sincronizar '+source.label+' com o Notion.');
+ if(!response.ok)throw Error(response.status===401?'Sua sessão expirou. Entre novamente.':'Não foi possível sincronizar '+source.label+' com o Notion'+(data.error?' ('+data.error+').':'.'));
  return data;
 }
 $('#notion-sync').onclick=async()=>{
  if(notionSyncActive)return;
  notionSyncActive=true;const button=$('#notion-sync');button.disabled=true;button.classList.add('is-syncing');notionToast('Sincronizando alterações',{duration:0});
- try{await syncWorkosSources(syncNotionSource,({source,sourceIndex,total})=>{button.title='Sincronizando '+source.label+' · '+(sourceIndex+1)+' de '+total;});directoryCache=null;cache.clear();if(!(await load()))throw Error('A cópia foi publicada, mas não foi possível atualizar a tela. Recarregue a página.');notionToast('Sincronização concluída. Dados atualizados.');}
+ try{await syncWorkosSources(syncNotionSource,({source,sourceIndex,total,result})=>{const count=result?.pages_read??result?.records_read;const progress='Sincronizando '+source.label+' · '+(sourceIndex+1)+' de '+total+(count!=null?' · '+count+(result?.total_pages!=null?' de '+result.total_pages:'')+' registros':'');button.title=progress;notionToast(progress,{duration:0});});directoryCache=null;cache.clear();if(!(await load()))throw Error('A cópia foi publicada, mas não foi possível atualizar a tela. Recarregue a página.');notionToast('Sincronização concluída. Dados atualizados.');}
  catch(error){notionToast(error.message||'Não foi possível concluir a sincronização.',{error:true,duration:5000});}
  finally{notionSyncActive=false;button.disabled=false;button.classList.remove('is-syncing');button.title='Sincronizar com o Notion';}
 };

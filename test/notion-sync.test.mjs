@@ -12,7 +12,8 @@ test('global sync completes navigation and every directory before reporting succ
  assert.equal(result.sources,WORKOS_SYNC_SOURCES.length);
  assert.deepEqual(calls.slice(0,3),['navigation','navigation','colaborador']);
  assert.equal(calls.at(-1),'dica');
- assert.equal(progress.length,WORKOS_SYNC_SOURCES.length+1);
+ assert.equal(progress.length,2*(WORKOS_SYNC_SOURCES.length+1));
+ assert.equal(progress.filter(label=>label==='Navegação').length,4);
 });
 
 test('global sync stops on an incomplete or failed source',async()=>{
