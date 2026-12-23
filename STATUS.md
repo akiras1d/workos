@@ -2,6 +2,10 @@
 
 # Status do WorkOS
 
+### Seletor de data de Colaboradores no PWA (2026-12-23)
+
+O dropdown do seletor de mês ganhou superfície vítrea nos temas claro e escuro em `public/collaborators-period.css`. Somente os botões dos meses conservam alto relevo em repouso e baixo relevo quando selecionados; as setas de ano ficaram planas. A interface web permanece sólida. `node --test test/collaborators.test.mjs` passou (10/10). Próximo passo: conferir o visual na prévia do PWA antes de mesclar.
+
 - **Última Atualização:** 2026-12-14
 - **Resumo do Estado Atual:** A `main` contém a nova interface de Equipamentos, seus filtros por cidade e o fluxo protegido de credenciais (PR #48). O Cloudflare Pages publicou o commit de merge. No projeto Supabase de produção, o usuário executou as migrações `013` e `014` e publicou a Edge Function `equipment-credentials`.
 - **Últimas Alterações Realizadas:** O RPC `workos_directory_public` remove login e senha da listagem comum. A função protegida valida a identidade antes de retornar a credencial solicitada. O usuário confirmou o funcionamento da revelação antes da migração `014`; a migração final foi executada com sucesso depois. Chamadas sem autenticação ao RPC, à tabela direta e à função retornaram 401.
