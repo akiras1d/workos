@@ -20,7 +20,8 @@ import {isTechnicalDocumentationPage} from './documentation-model.js';
 import {renderTechnicalDocumentation} from './documentation.js';
 import {isAttendanceHub,isAttendanceProcedure,renderAttendanceHub,renderAttendanceProcedure} from './support.js';
 import {moduleColorContext} from './module-colors.js';
-import {syncWorkosSources} from './notion-sync.js';
+import {syncWorkosSource} from './notion-sync.js';
+import {notionSyncTarget} from './notion-sync-target.js';
 const BASE='https://mavwaulkfeppjwftiohj.supabase.co',KEY='sb_publishable_JIuXJSSP_VduRn1NOWyrmA_maPtOjxY';
 const $=s=>document.querySelector(s),E=(tag,text,cls)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n;};
 let session=null,tree=hierarchy([]),cache=new Map(),directoryCache=null,epoch=0;
@@ -34,23 +35,30 @@ async function request(path,options={},auth=true){
 }
 const equipmentAccess=createEquipmentAccess(payload=>request('/functions/v1/equipment-credentials',{method:'POST',body:JSON.stringify(payload)}));
 function signOut(){closeEquipmentPopover();closeOperationOverlay(true);equipmentAccess.clear();epoch++;saveSession(null);cache.clear();directoryCache=null;tree=hierarchy([]);updateNotionSource(null);window.WorkOSAppearance?.setContext(null);window.WorkOSMobileNav?.close();$('#sidebar').classList.remove('open');$('#menu').setAttribute('aria-expanded','false');$('#menu').setAttribute('aria-label','Abrir navegação');$('#view').replaceChildren();$('#areas').replaceChildren();$('#portal').hidden=true;$('#login').hidden=false;$('#password').value='';}
-function notionToast(message,{error=false,duration=3600}={}){let toast=document.querySelector('.notion-nav-toast');if(!toast){toast=E('div',null,'notion-nav-toast');toast.setAttribute('role','status');toast.setAttribute('popover','manual');document.body.append(toast);}toast.textContent=message;toast.classList.toggle('is-error',error);if(toast.showPopover&&!toast.matches(':popover-open'))toast.showPopover();clearTimeout(notionToastTimer);if(duration)notionToastTimer=setTimeout(()=>toast.remove(),duration);}
-function updateNotionSource(node){notionSource=node&&safeUrl(node.notion_url)?{title:node.title||'Sem título',url:safeUrl(node.notion_url)}:null;const button=$('#notion-source');button.disabled=!notionSource;button.title=notionSource?'Abrir '+notionSource.title+' no Notion':'Abra uma página do WorkOS para ver a fonte no Notion';}
+function notionToast(message,{error=false,duration=3600}={}){let toast=document.querySelector('.notion-nav-toast');if(!toast){toast=E('div',null,'notion-nav-toast');toast.setAttribute('role','status');toast.setAttribute('popover','manual');document.body.append(toast);}toast.textContent=message;toast.classList.toggle('is-error',error);try{if(toast.showPopover&&!toast.matches(':popover-open'))toast.showPopover();}catch{toast.style.display='block';}clearTimeout(notionToastTimer);if(duration)notionToastTimer=setTimeout(()=>toast.remove(),duration);}
+function updateNotionSource(node){notionSource=node&&safeUrl(node.notion_url)?{title:node.title||'Sem título',url:safeUrl(node.notion_url),target:notionSyncTarget(node)}:null;const button=$('#notion-source'),sync=$('#notion-sync');button.disabled=!notionSource;button.title=notionSource?'Abrir '+notionSource.title+' no Notion':'Abra uma página do WorkOS para ver a fonte no Notion';sync.disabled=!notionSource||notionSyncActive;sync.title=notionSource?'Sincronizar '+notionSource.title+' com o Notion':'Abra uma página do WorkOS para sincronizar sua fonte';}
 $('#notion-source').onclick=()=>{if(!notionSource)return;const page=notionSource;notionToast('Redirecionando para a página '+page.title+' no documento Notion');setTimeout(()=>window.location.assign(page.url),900);};
 async function syncNotionSource(source){
  if(!session)throw Error('Entre no WorkOS para sincronizar.');
- await request('/auth/v1/user');
- const response=await fetch(BASE+'/functions/v1/'+source.endpoint,{method:'POST',cache:'no-store',signal:AbortSignal.timeout(110000),headers:{apikey:KEY,Authorization:'Bearer '+session.access_token,'Content-Type':'application/json'},body:JSON.stringify(source.type?{type:source.type}:{})});
- const data=await response.json().catch(()=>({}));
- if(!response.ok)throw Error(response.status===401?'Sua sessão expirou. Entre novamente.':'Não foi possível sincronizar '+source.label+' com o Notion.');
- return data;
+ const controller=new AbortController();let timer;
+ const timeout=new Promise((_,reject)=>{timer=setTimeout(()=>{controller.abort();reject(Error('A sincronização de '+source.label+' demorou demais. Tente novamente.'))},110000);});
+ try{return await Promise.race([(async()=>{
+  await request('/auth/v1/user');
+  let response;try{response=await fetch(BASE+'/functions/v1/'+source.endpoint,{method:'POST',cache:'no-store',signal:controller.signal,headers:{apikey:KEY,Authorization:'Bearer '+session.access_token,'Content-Type':'application/json'},body:JSON.stringify(source.type?{type:source.type}:{page_id:source.pageId})});}catch{throw Error('Não foi possível conectar ao sincronizador de '+source.label+'. Tente novamente.');}
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok)throw Error(response.status===401?'Sua sessão expirou. Entre novamente.':'Não foi possível sincronizar '+source.label+' com o Notion'+(data.error?' ('+data.error+').':'.'));
+  return data;
+ })(),timeout]);}finally{clearTimeout(timer);}
 }
 $('#notion-sync').onclick=async()=>{
- if(notionSyncActive)return;
- notionSyncActive=true;const button=$('#notion-sync');button.disabled=true;button.classList.add('is-syncing');notionToast('Sincronizando alterações',{duration:0});
- try{await syncWorkosSources(syncNotionSource,({source,sourceIndex,total})=>{button.title='Sincronizando '+source.label+' · '+(sourceIndex+1)+' de '+total;});directoryCache=null;cache.clear();if(!(await load()))throw Error('A cópia foi publicada, mas não foi possível atualizar a tela. Recarregue a página.');notionToast('Sincronização concluída. Dados atualizados.');}
+ if(notionSyncActive||!notionSource?.target)return;
+ const target=notionSource.target;
+ notionSyncActive=true;const button=$('#notion-sync');button.disabled=true;button.classList.add('is-syncing');let progress='Sincronizando '+target.label;const started=Date.now();
+ const showProgress=()=>notionToast(progress+' · '+Math.floor((Date.now()-started)/1000)+' s',{duration:0});
+ showProgress();const ticker=setInterval(showProgress,1000);
+ try{await syncWorkosSource(target,syncNotionSource,({source,result})=>{const count=result?.pages_read??result?.records_read;progress='Sincronizando '+source.label+(count!=null?' · '+count+(result?.total_pages!=null?' de '+result.total_pages:'')+' registros':'');button.title=progress;showProgress();});directoryCache=null;cache.clear();if(!(await load()))throw Error('A cópia foi publicada, mas não foi possível atualizar a tela. Recarregue a página.');notionToast('Sincronização de '+target.label+' concluída.');}
  catch(error){notionToast(error.message||'Não foi possível concluir a sincronização.',{error:true,duration:5000});}
- finally{notionSyncActive=false;button.disabled=false;button.classList.remove('is-syncing');button.title='Sincronizar com o Notion';}
+ finally{clearInterval(ticker);notionSyncActive=false;button.classList.remove('is-syncing');button.disabled=!notionSource;button.title=notionSource?'Sincronizar '+notionSource.title+' com o Notion':'Abra uma página do WorkOS para sincronizar sua fonte';}
 };
 $('#logout').onclick=()=>{const token=session?.access_token;signOut();if(token)fetch(BASE+'/auth/v1/logout',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+token}}).catch(()=>{});};
 $('#login-form').onsubmit=async e=>{e.preventDefault();const button=$('#enter');button.disabled=true;$('#login-message').textContent='Entrando…';try{const d=await request('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email:$('#email').value.trim(),password:$('#password').value})},false);saveSession({...d,expires_at:Math.floor(Date.now()/1000)+d.expires_in});$('#password').value='';$('#login-message').textContent='';await load();}catch(error){$('#login-message').textContent=error.message;}finally{button.disabled=false;}};

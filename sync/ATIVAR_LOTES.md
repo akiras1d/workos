@@ -6,7 +6,7 @@
 2. Em Edge Functions → workos-sync → Code, substitua TODO o arquivo index.ts pelo conteúdo de `src/edge-batches.mjs`. O conteúdo é JavaScript válido em um arquivo .ts; exports são aceitos. Preserve os nomes dos segredos existentes NOTION_TOKEN e WORKOS_SYNC_TOKEN. SUPABASE_URL e SUPABASE_SERVICE_ROLE_KEY são fornecidos pelo ambiente. Mantenha Verify JWT ativado.
 3. Publique com Deploy updates.
 4. Em Test, use POST, corpo {}, header x-workos-key com a senha original salva em WORKOS_SYNC_TOKEN. Não use o digest exibido pelo painel.
-5. Cada chamada lê até três páginas, incluindo blocos aninhados, e salva o lote em uma tabela privada de preparação. A resposta in_progress indica progresso salvo. Repita Send Request somente depois de a chamada anterior terminar.
+5. Cada chamada lê uma página, incluindo blocos aninhados, e salva o lote em uma tabela privada de preparação. A resposta in_progress indica progresso salvo. Repita Send Request somente depois de a chamada anterior terminar.
 6. Quando status for success, snapshot_published será true. Confira workos_pages no Table Editor. As chamadas seguintes começam uma nova rodada completa.
 
 ## Respostas
