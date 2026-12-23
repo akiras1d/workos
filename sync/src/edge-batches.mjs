@@ -30,7 +30,7 @@ export function normalizePage(page, blocks) {
  };
 }
 
-export async function runBatch(env, fetcher = fetch) {
+export async function runBatch(env, fetcher = fetch, pageId = null) {
  const token = env.NOTION_TOKEN, base = env.SUPABASE_URL, key = env.SUPABASE_SERVICE_ROLE_KEY;
  if (!token || !base || !key) throw Error('Missing server configuration');
  const deadline = Date.now() + 95000;
@@ -81,6 +81,18 @@ export async function runBatch(env, fetcher = fetch) {
   }
   return rows;
  }
+ if (pageId != null) {
+  if (typeof pageId!=='string'||!/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(pageId)) throw Error('Invalid page id');
+  const existing=await database('workos_pages?notion_id=eq.'+pageId+'&source_id=eq.'+SOURCE+'&select=notion_id&limit=1');
+  if (!Array.isArray(existing)||existing.length!==1) throw Error('Page is not part of WorkOS navigation');
+  const page=await notion('pages/'+pageId);
+  if (page.archived||page.in_trash) throw Error('Page removed from Notion');
+  const record={...normalizePage(page,await readBlocks(pageId)),source_id:SOURCE,missing_from_source:false,synced_at:new Date().toISOString()};
+  checkTime();
+  const saved=await fetcher(base+'/rest/v1/workos_pages?on_conflict=notion_id',{method:'POST',signal:AbortSignal.timeout(20000),headers:{apikey:key,Authorization:'Bearer '+key,'Content-Type':'application/json',Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(record)});
+  if(!saved.ok)throw Error('Database '+saved.status+' while saving page');
+  return {status:'success',pages_read:1,total_pages:1,needs_next_call:false,snapshot_published:true};
+ }
  const states = await database('workos_sync_batches?source_id=eq.' + SOURCE +
   '&select=run_id,started_at,manifest,processed,total,done');
  let state = states[0];
@@ -127,7 +139,8 @@ export async function handler(req, env, fetcher = fetch) {
  try{
   if(req.headers.get('x-workos-key')!==expected&&!(await isMember(req,env,fetcher)))return reply({error: 'Falha na autenticação'},401);
  }catch{return reply({error:'Não foi possível validar sua conta.'},502)}
- try { return reply(await runBatch(env, fetcher)); }
+ let body;try{const raw=await req.text();body=raw?JSON.parse(raw):{};}catch{return reply({error:'Envie um JSON válido.'},400)}
+ try { return reply(await runBatch(env, fetcher,body?.page_id??null)); }
  catch (error) {
   const message = error instanceof Error ? error.message : 'Unknown sync error';
   console.error('WorkOS sync:', message);

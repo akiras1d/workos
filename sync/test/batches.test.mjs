@@ -3,6 +3,19 @@ import assert from 'node:assert/strict';
 import {handler,runBatch} from '../src/edge-batches.mjs';
 const env={NOTION_TOKEN:'test',WORKOS_SYNC_TOKEN:'private-test',SUPABASE_URL:'https://example.supabase.co',SUPABASE_SERVICE_ROLE_KEY:'test'};
 const page=id=>({id,url:'https://notion.so/'+id,last_edited_time:'2026-11-14T00:00:00Z',properties:{Nome:{title:[{plain_text:id}]}}});
+test('single-page sync updates only an existing navigation page',async()=>{
+ const id='11111111-1111-4111-8111-111111111111',paths=[];let saved;
+ const result=await runBatch(env,async(u,o)=>{const url=String(u);paths.push(url);
+  if(url.includes('workos_pages?notion_id='))return Response.json([{notion_id:id}]);
+  if(url.includes('/pages/'))return Response.json(page(id));
+  if(url.includes('/children?'))return Response.json({results:[],has_more:false});
+  if(url.includes('workos_pages?on_conflict=')){saved=JSON.parse(o.body);return new Response(null,{status:204});}
+  throw Error('Unexpected request');
+ },id);
+ assert.equal(result.snapshot_published,true);assert.equal(result.pages_read,1);
+ assert.equal(saved.notion_id,id);assert.equal(saved.source_id,'3b5bc668-4d85-80ec-8fd0-000baad4f5f8');
+ assert.ok(!paths.some(path=>path.includes('workos_sync_batches?')));
+});
 test('unauthorized calls never reach either provider',async()=>{let calls=0;const r=await handler(new Request('https://example.test',{method:'POST'}),env,async()=>{calls++;});assert.equal(r.status,401);assert.equal(calls,0);});
 test('navigation sync accepts a WorkOS member session',async()=>{
  const paths=[];
