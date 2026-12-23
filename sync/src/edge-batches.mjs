@@ -91,7 +91,9 @@ export async function runBatch(env, fetcher = fetch) {
   state = await database('rpc/workos_begin_batch', {p_source_id: SOURCE, p_manifest: manifest});
  }
  const records = [];
- for (const entry of state.manifest.slice(state.processed, state.processed + 3)) {
+ // Keep each request small so a large page cannot hold the browser's progress UI
+ // while two other pages are still being read in the same invocation.
+ for (const entry of state.manifest.slice(state.processed, state.processed + 1)) {
   // Re-read properties so edited/deleted pages are not silently accepted from an old manifest.
   const page = await notion('pages/' + entry.id);
   if (page.archived || page.in_trash) throw Error('Page removed during run: start a fresh run after review');

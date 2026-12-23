@@ -39,11 +39,15 @@ function updateNotionSource(node){notionSource=node&&safeUrl(node.notion_url)?{t
 $('#notion-source').onclick=()=>{if(!notionSource)return;const page=notionSource;notionToast('Redirecionando para a página '+page.title+' no documento Notion');setTimeout(()=>window.location.assign(page.url),900);};
 async function syncNotionSource(source){
  if(!session)throw Error('Entre no WorkOS para sincronizar.');
- await request('/auth/v1/user');
- let response;try{response=await fetch(BASE+'/functions/v1/'+source.endpoint,{method:'POST',cache:'no-store',signal:AbortSignal.timeout(110000),headers:{apikey:KEY,Authorization:'Bearer '+session.access_token,'Content-Type':'application/json'},body:JSON.stringify(source.type?{type:source.type}:{})});}catch(error){throw Error(error.name==='TimeoutError'?'A sincronização de '+source.label+' demorou demais. Tente novamente.':'Não foi possível conectar ao sincronizador de '+source.label+'. Tente novamente.');}
- const data=await response.json().catch(()=>({}));
- if(!response.ok)throw Error(response.status===401?'Sua sessão expirou. Entre novamente.':'Não foi possível sincronizar '+source.label+' com o Notion'+(data.error?' ('+data.error+').':'.'));
- return data;
+ const controller=new AbortController();let timer;
+ const timeout=new Promise((_,reject)=>{timer=setTimeout(()=>{controller.abort();reject(Error('A sincronização de '+source.label+' demorou demais. Tente novamente.'))},110000);});
+ try{return await Promise.race([(async()=>{
+  await request('/auth/v1/user');
+  let response;try{response=await fetch(BASE+'/functions/v1/'+source.endpoint,{method:'POST',cache:'no-store',signal:controller.signal,headers:{apikey:KEY,Authorization:'Bearer '+session.access_token,'Content-Type':'application/json'},body:JSON.stringify(source.type?{type:source.type}:{})});}catch{throw Error('Não foi possível conectar ao sincronizador de '+source.label+'. Tente novamente.');}
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok)throw Error(response.status===401?'Sua sessão expirou. Entre novamente.':'Não foi possível sincronizar '+source.label+' com o Notion'+(data.error?' ('+data.error+').':'.'));
+  return data;
+ })(),timeout]);}finally{clearTimeout(timer);}
 }
 $('#notion-sync').onclick=async()=>{
  if(notionSyncActive)return;
