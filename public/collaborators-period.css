@@ -1,0 +1,26 @@
+.people-collaborators-page .collaborators-heading{position:relative;z-index:5}
+.people-collaborators-page .collaborators-period{position:relative;display:block;flex:none;--period-ink:hsl(var(--identity-hue) 30% 19%);--period-surface:hsl(var(--identity-hue) 23% 95%);--period-raised:5px 6px 12px hsl(var(--identity-hue) 25% 55% / .18),-4px -4px 10px hsl(var(--identity-hue) 35% 99% / .9);--period-inset:inset 4px 4px 8px hsl(var(--identity-hue) 25% 54% / .23),inset -3px -3px 7px hsl(var(--identity-hue) 35% 99% / .9);color:var(--period-ink)}
+.people-collaborators-page .collaborators-period button{font:650 13px 'DM Sans',system-ui;color:inherit;cursor:pointer}
+.people-collaborators-page .collaborators-period-trigger{display:flex;align-items:center;gap:10px;min-width:224px;min-height:48px;padding:10px 14px;border:1px solid hsl(var(--identity-hue) 20% 83%);border-radius:13px;background:var(--period-surface);box-shadow:var(--period-raised);text-align:left}
+.people-collaborators-page .collaborators-period-trigger[aria-expanded="true"]{box-shadow:var(--period-inset)}
+.collaborators-period-value{flex:1;white-space:nowrap}
+.collaborators-period-icon{width:20px;height:20px;flex:none;background:var(--identity-solid);-webkit-mask:url('icons/operations/calendar.svg') center / contain no-repeat;mask:url('icons/operations/calendar.svg') center / contain no-repeat}
+.collaborators-period-chevron{width:8px;height:8px;flex:none;margin:0 3px 4px 8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg)}
+.people-collaborators-page .collaborators-period-dropdown{position:absolute;top:calc(100% + 10px);right:0;z-index:20;width:min(370px,calc(100vw - 40px));padding:18px;border:1px solid hsl(var(--identity-hue) 20% 84%);border-radius:20px;background:var(--period-surface);box-shadow:0 16px 38px hsl(var(--identity-hue) 25% 24% / .2),0 2px 6px hsl(var(--identity-hue) 25% 24% / .1)}
+.collaborators-period-dropdown[hidden]{display:none!important}
+.collaborators-period-year{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:17px}
+.collaborators-period-year strong{font:750 18px Manrope,system-ui;font-variant-numeric:tabular-nums}
+.people-collaborators-page .collaborators-period-year-step{width:36px;height:36px;border:1px solid hsl(var(--identity-hue) 20% 84%);border-radius:10px;background:var(--period-surface);box-shadow:var(--period-raised);font-size:25px!important;line-height:1}
+.people-collaborators-page .collaborators-period-year-step:disabled{opacity:.4;cursor:default}
+.collaborators-period-months{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.people-collaborators-page .collaborators-period-months button{min-width:0;min-height:43px;padding:7px 4px;border:1px solid hsl(var(--identity-hue) 20% 84%);border-radius:11px;background:var(--period-surface);box-shadow:var(--period-raised);font-size:11px;transition:box-shadow .16s,background-color .16s}
+.people-collaborators-page .collaborators-period-months button:hover:not([aria-pressed="true"]){background:hsl(var(--identity-hue) 28% 98%)}
+.people-collaborators-page .collaborators-period-months button[aria-pressed="true"]{background:color-mix(in srgb,var(--identity-solid) 13%,var(--period-surface));box-shadow:var(--period-inset);color:var(--identity-text)}
+.collaborators-period-quarter{display:block;margin-top:17px;text-align:center;font:650 11px 'DM Sans',system-ui;color:var(--identity-text)}
+html[data-theme="dark"] .people-collaborators-page .collaborators-period{--period-ink:hsl(var(--identity-hue) 26% 92%);--period-surface:hsl(var(--identity-hue) 19% 15%);--period-raised:5px 6px 12px rgb(0 0 0 / .4),-3px -3px 9px hsl(var(--identity-hue) 20% 29% / .45);--period-inset:inset 4px 4px 8px rgb(0 0 0 / .5),inset -3px -3px 7px hsl(var(--identity-hue) 20% 29% / .4)}
+html[data-theme="dark"] .people-collaborators-page :is(.collaborators-period-trigger,.collaborators-period-dropdown,.collaborators-period-year-step,.collaborators-period-months button){border-color:hsl(var(--identity-hue) 18% 27%)}
+html[data-theme="dark"] .people-collaborators-page .collaborators-period-months button:hover:not([aria-pressed="true"]){background:hsl(var(--identity-hue) 20% 21%)}
+html[data-theme="dark"] .people-collaborators-page .collaborators-period-months button[aria-pressed="true"]{color:var(--identity-pale)}
+html.pwa-mode .people-collaborators-page .collaborators-period-trigger{background:color-mix(in srgb,var(--identity-solid) 10%,hsl(var(--identity-hue) 35% 96% / .8));-webkit-backdrop-filter:blur(18px) saturate(145%);backdrop-filter:blur(18px) saturate(145%)}
+html[data-theme="dark"].pwa-mode .people-collaborators-page .collaborators-period-trigger{background:color-mix(in srgb,var(--identity-solid) 13%,hsl(var(--identity-hue) 20% 16% / .82))}
+@media(max-width:650px){.people-collaborators-page .collaborators-period{width:100%}.people-collaborators-page .collaborators-period-trigger{width:100%;justify-content:space-between}.people-collaborators-page .collaborators-period-dropdown{width:100%}}

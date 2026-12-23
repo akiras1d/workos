@@ -88,7 +88,7 @@ test('import includes only approved profile fields and rejects incomplete relati
 });
 
 class Element {
- constructor(tag){this.tag=tag;this.children=[];this.text='';this.attrs={};this.className='';this.value='';}
+ constructor(tag){this.tag=tag;this.children=[];this.text='';this.attrs={};this.className='';this.value='';this.dataset={};}
  set textContent(value){this.text=String(value);this.children=[];}
  get textContent(){return this.text+this.children.map(child=>child.textContent).join('');}
  append(...children){this.children.push(...children);}
@@ -98,7 +98,24 @@ class Element {
 }
 const find=(root,predicate)=>predicate(root)?root:root.children.map(child=>find(child,predicate)).find(Boolean);
 const settle=()=>new Promise(resolve=>setImmediate(resolve));
-function render(loader){globalThis.document={createElement:tag=>new Element(tag),createElementNS:(_namespace,tag)=>{const element=new Element(tag);element.classList={add:name=>{element.className=name}};return element}};return renderCollaborators({loadDirectory:loader,now:new Date('2026-11-17T15:00:00Z')});}
+function render(loader){globalThis.document={createElement:tag=>new Element(tag),createElementNS:(_namespace,tag)=>{const element=new Element(tag);element.classList={add:name=>{element.className=name}};return element},addEventListener(){},removeEventListener(){}};return renderCollaborators({loadDirectory:loader,now:new Date('2026-11-17T15:00:00Z')});}
+
+test('date dropdown changes month and year while keeping one selected month',async()=>{
+ const root=render(async()=>data);await settle();
+ const trigger=find(root,node=>node.className==='collaborators-period-trigger');
+ const dropdown=find(root,node=>node.className==='collaborators-period-dropdown');
+ const months=find(root,node=>node.className==='collaborators-period-months').children;
+ const quarter=find(root,node=>node.className==='collaborators-period-quarter');
+ assert.equal(trigger.attrs['aria-expanded'],'false');
+ trigger.onclick();assert.equal(dropdown.hidden,false);
+ months[0].onclick();assert.equal(dropdown.hidden,true);
+ assert.equal(months.filter(node=>node.attrs['aria-pressed']==='true').length,1);
+ assert.equal(months[0].attrs['aria-pressed'],'true');
+ assert.equal(quarter.textContent,'1º trimestre de 2026');
+ find(root,node=>node.attrs['aria-label']==='Próximo ano').onclick();
+ assert.equal(trigger.textContent.includes('2027'),true);
+ assert.equal(quarter.textContent,'1º trimestre de 2027');
+});
 
 test('indicator clicks filter the main gallery while preserving global counters',async()=>{
  const root=render(async()=>data);await settle();

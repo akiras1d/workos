@@ -39,21 +39,37 @@ export function renderCollaborators({loadDirectory, now = new Date()}) {
  const title = element('div');
  title.append(element('span', 'PESSOAS', 'eyebrow'), element('h1', 'Colaboradores'));
  const period = element('div', null, 'collaborators-period');
- const month = element('select'), year = element('input');
  const localDate = new Intl.DateTimeFormat('en-CA', {timeZone:'America/Sao_Paulo', year:'numeric', month:'numeric'}).formatToParts(now);
  let referenceMonth = Number(localDate.find(part => part.type === 'month').value);
  let referenceYear = Number(localDate.find(part => part.type === 'year').value);
- for (let index = 0; index < 12; index++) {
-  const option = element('option', new Intl.DateTimeFormat('pt-BR', {month:'long', timeZone:'UTC'}).format(new Date(Date.UTC(2000,index,1))));
-  option.value = String(index + 1);
-  month.append(option);
- }
- month.value = String(referenceMonth);
- year.type = 'number'; year.min = '1900'; year.max = '2100'; year.step = '1'; year.required = true;
- year.value = String(referenceYear);
- for (const [label,control] of [['Mês', month], ['Ano', year]]) {
-  const wrapper = element('label', label); wrapper.append(control); period.append(wrapper);
- }
+ const monthNames = Array.from({length:12}, (_,index) => new Intl.DateTimeFormat('pt-BR', {month:'long', timeZone:'UTC'}).format(new Date(Date.UTC(2000,index,1))));
+ const periodTrigger = element('button', null, 'collaborators-period-trigger'); periodTrigger.type = 'button';
+ periodTrigger.setAttribute('aria-label','Selecionar mês e ano'); periodTrigger.setAttribute('aria-expanded','false');
+ const periodIcon = element('span', null, 'collaborators-period-icon'); periodIcon.setAttribute('aria-hidden','true');
+ const periodValue = element('span', null, 'collaborators-period-value');
+ const periodChevron = element('span', null, 'collaborators-period-chevron'); periodChevron.setAttribute('aria-hidden','true');
+ periodTrigger.append(periodIcon,periodValue,periodChevron);
+ const dropdown = element('div', null, 'collaborators-period-dropdown'); dropdown.hidden = true;
+ dropdown.id = 'collaborators-period-dropdown'; periodTrigger.setAttribute('aria-controls',dropdown.id);
+ const yearRow = element('div', null, 'collaborators-period-year');
+ const previousYear = element('button','‹','collaborators-period-year-step'); previousYear.type = 'button'; previousYear.setAttribute('aria-label','Ano anterior');
+ const yearLabel = element('strong');
+ const nextYear = element('button','›','collaborators-period-year-step'); nextYear.type = 'button'; nextYear.setAttribute('aria-label','Próximo ano');
+ yearRow.append(previousYear,yearLabel,nextYear);
+ const monthGrid = element('div', null, 'collaborators-period-months');
+ const monthButtons = monthNames.map((name,index) => {
+  const button = element('button',name); button.type = 'button'; button.dataset.month = String(index + 1);
+  button.onclick = () => {referenceMonth = index + 1; updatePeriod(); closePeriod(); periodTrigger.focus();};
+  monthGrid.append(button); return button;
+ });
+ const periodQuarter = element('span', null, 'collaborators-period-quarter');
+ dropdown.append(yearRow,monthGrid,periodQuarter); period.append(periodTrigger,dropdown);
+ const closePeriod = () => {dropdown.hidden = true; periodTrigger.setAttribute('aria-expanded','false');};
+ periodTrigger.onclick = () => {dropdown.hidden = !dropdown.hidden; periodTrigger.setAttribute('aria-expanded',String(!dropdown.hidden));};
+ previousYear.onclick = () => {if(referenceYear > 1900){referenceYear--; updatePeriod();}};
+ nextYear.onclick = () => {if(referenceYear < 2100){referenceYear++; updatePeriod();}};
+ const dismissPeriod = event => {if(!root.isConnected){document.removeEventListener('pointerdown',dismissPeriod);document.removeEventListener('keydown',dismissPeriod);return;}if(event.type === 'keydown'){if(event.key === 'Escape' && !dropdown.hidden){closePeriod();periodTrigger.focus();}}else if(!period.contains(event.target))closePeriod();};
+ document.addEventListener('pointerdown',dismissPeriod); document.addEventListener('keydown',dismissPeriod);
  heading.append(title,period);
  const overview = element('section'), sectionTitle = element('div', null, 'collaborators-section-title');
  const quarterLabel = element('span');
@@ -125,15 +141,12 @@ export function renderCollaborators({loadDirectory, now = new Date()}) {
   indicatorNotice.textContent = label + ' · ' + count + ' colaboradores. A posição e os campos desta lista serão definidos na próxima revisão.';
  }
  function updatePeriod() {
-  const nextYear = Number(year.value);
-  if (!Number.isInteger(nextYear) || nextYear < 1900 || nextYear > 2100) {
-   year.setAttribute('aria-invalid','true');
-   indicatorNotice.textContent = 'Informe um ano inteiro entre 1900 e 2100.';
-   return;
-  }
-  year.setAttribute('aria-invalid','false');
-  referenceMonth = Number(month.value); referenceYear = nextYear;
   const quarter = Math.floor((referenceMonth - 1) / 3) + 1;
+  periodValue.textContent = monthNames[referenceMonth - 1].replace(/^./,letter=>letter.toLocaleUpperCase('pt-BR')) + ' ' + referenceYear;
+  yearLabel.textContent = String(referenceYear);
+  previousYear.disabled = referenceYear === 1900; nextYear.disabled = referenceYear === 2100;
+  monthButtons.forEach((button,index) => button.setAttribute('aria-pressed',String(index + 1 === referenceMonth)));
+  periodQuarter.textContent = quarter + 'º trimestre de ' + referenceYear;
   quarterLabel.textContent = quarter + 'º trimestre de ' + referenceYear;
   for (const [key,value] of values) {
    const available = ready && (key !== 'birthday' || people.every(person => person.profileReady));
@@ -184,7 +197,6 @@ export function renderCollaborators({loadDirectory, now = new Date()}) {
  clear.onclick = () => {input.value = ''; criteria = []; shown = 40; searchMessage.textContent = ''; renderGallery(); input.focus();};
  input.oninput = updateSearch;
  more.onclick = () => {shown += 40; renderGallery();};
- month.onchange = updatePeriod; year.onchange = updatePeriod;
  async function load() {
   const turn = ++generation;
   root.setAttribute('aria-busy','true'); ready = false; retry.hidden = true;
