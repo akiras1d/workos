@@ -16,6 +16,12 @@ test('single-page sync updates only an existing navigation page',async()=>{
  assert.equal(saved.notion_id,id);assert.equal(saved.source_id,'3b5bc668-4d85-80ec-8fd0-000baad4f5f8');
  assert.ok(!paths.some(path=>path.includes('workos_sync_batches?')));
 });
+test('single-page sync cannot import a page outside the navigation source',async()=>{
+ const id='22222222-2222-4222-8222-222222222222',paths=[];
+ await assert.rejects(runBatch(env,async url=>{paths.push(String(url));return Response.json([]);},id),/not part of WorkOS navigation/);
+ assert.equal(paths.length,1);
+ assert.ok(paths[0].includes('workos_pages?notion_id='));
+});
 test('unauthorized calls never reach either provider',async()=>{let calls=0;const r=await handler(new Request('https://example.test',{method:'POST'}),env,async()=>{calls++;});assert.equal(r.status,401);assert.equal(calls,0);});
 test('navigation sync accepts a WorkOS member session',async()=>{
  const paths=[];
