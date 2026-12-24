@@ -1,0 +1,98 @@
+-- Execute before publishing the visitor UI. The public projection never returns
+-- Settings, Notion source URLs, or equipment login/password fields.
+begin;
+
+create table if not exists public.workos_privileged_users (
+ user_id uuid primary key references auth.users(id) on delete cascade,
+ created_at timestamptz not null default now()
+);
+alter table public.workos_privileged_users enable row level security;
+revoke all on public.workos_privileged_users from public, anon, authenticated;
+grant all on public.workos_privileged_users to service_role;
+
+create or replace function public.workos_can_manage()
+returns boolean language sql stable security definer set search_path = '' as $$
+ select (select auth.uid()) is not null and (
+  lower(coalesce((select auth.jwt())->>'email','')) = 'nickeduardo2007@gmail.com'
+  or exists(select 1 from public.workos_privileged_users u where u.user_id = (select auth.uid()))
+ );
+$$;
+revoke all on function public.workos_can_manage() from public, anon, authenticated;
+grant execute on function public.workos_can_manage() to anon, authenticated;
+
+-- One access path for page metadata and content. The base table is closed to
+-- browser roles so callers cannot request notion_url or Settings directly.
+create or replace function public.workos_pages_visible(
+ p_offset integer default 0, p_limit integer default 500,
+ p_id uuid default null, p_blocks boolean default false
+)
+returns table (
+ notion_id uuid, title text, notion_url text, area text, sort_order numeric,
+ color text, parent_ids jsonb, synced_at timestamptz,
+ notion_edited_at timestamptz, blocks jsonb
+)
+language sql stable security definer set search_path = '' as $$
+ with recursive private_pages(notion_id) as (
+  select p.notion_id from public.workos_pages p
+  where p.notion_id = '3b5bc668-4d85-801f-977d-d14d2be5eb63'::uuid
+     or lower(coalesce(p.area,'')) = 'configurações'
+  union
+  select child.notion_id from public.workos_pages child
+  join private_pages parent on exists (
+   select 1 from jsonb_array_elements_text(child.parent_ids) ancestor(id)
+   where replace(lower(ancestor.id),'-','') = replace(parent.notion_id::text,'-','')
+  )
+ ), access as (select public.workos_can_manage() privileged)
+ select p.notion_id,p.title,
+        case when access.privileged then p.notion_url else '' end,
+        p.area,p.sort_order,p.color,p.parent_ids,p.synced_at,p.notion_edited_at,
+        case when p_blocks and p_id = p.notion_id then p.blocks else '[]'::jsonb end
+ from public.workos_pages p cross join access
+ where p.source_id = '3b5bc668-4d85-80ec-8fd0-000baad4f5f8'::uuid
+   and p.status = 'Publicada' and not p.missing_from_source
+   and (p_id is null or p.notion_id = p_id)
+   and (access.privileged or not exists(
+    select 1 from private_pages private where private.notion_id = p.notion_id
+   ))
+ order by p.notion_id
+ limit least(greatest(coalesce(p_limit,500),1),500)
+ offset greatest(coalesce(p_offset,0),0);
+$$;
+revoke all on function public.workos_pages_visible(integer,integer,uuid,boolean) from public,anon,authenticated;
+grant execute on function public.workos_pages_visible(integer,integer,uuid,boolean) to anon,authenticated;
+revoke all on public.workos_pages from public,anon,authenticated;
+drop policy if exists workos_member_read_pages on public.workos_pages;
+
+-- Directory rows are already a published snapshot. Keep the credential
+-- projection from migration 013 and hide Notion source URLs from visitors.
+create or replace function public.workos_directory_public(p_offset integer default 0,p_limit integer default 500)
+returns setof public.workos_directory
+language sql stable security definer set search_path = '' as $$
+ select d.notion_id,d.kind,d.name,d.subtitle,d.code,d.status,
+        case when public.workos_can_manage() then d.notion_url else '' end,
+        d.notion_edited_at,d.synced_at,
+        case when d.kind='equipamento'
+             then (d.profile - 'login' - 'password') || jsonb_build_object(
+              'hasCredentials',coalesce(d.profile->>'login','')<>'' or coalesce(d.profile->>'password','')<>'')
+             else d.profile end as profile
+ from public.workos_directory d
+ order by d.notion_id
+ limit least(greatest(coalesce(p_limit,500),1),500)
+ offset greatest(coalesce(p_offset,0),0);
+$$;
+revoke all on function public.workos_directory_public(integer,integer) from public,anon,authenticated;
+grant execute on function public.workos_directory_public(integer,integer) to anon,authenticated;
+revoke all on public.workos_directory from public,anon,authenticated;
+
+grant select(kind,published_at) on public.workos_directory_sources to anon;
+drop policy if exists workos_directory_sources_member_read on public.workos_directory_sources;
+create policy workos_directory_sources_public_read on public.workos_directory_sources
+ for select to anon,authenticated using (true);
+
+commit;
+
+-- To authorize another person for Settings and Notion, first create their
+-- Supabase Auth user, then run this with their e-mail in the SQL Editor:
+-- insert into public.workos_privileged_users(user_id)
+-- select id from auth.users where lower(email)=lower('AUTHORIZED_EMAIL_HERE')
+-- on conflict do nothing;

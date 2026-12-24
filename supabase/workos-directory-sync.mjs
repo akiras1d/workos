@@ -110,17 +110,18 @@ export async function syncDirectory(type,env,fetcher=fetch,pause=ms=>new Promise
 }
 const cors={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'authorization,apikey,content-type,x-workos-key','Access-Control-Allow-Methods':'POST,OPTIONS'};
 const reply=(body,status=200)=>Response.json(body,{status,headers:{...cors,'Cache-Control':'no-store'}});
-async function isMember(req,env,fetcher){
+async function isManager(req,env,fetcher){
  const token=req.headers.get('authorization')?.match(/^Bearer (\S+)$/i)?.[1];
  if(!token||!env.SUPABASE_URL||!env.SUPABASE_SERVICE_ROLE_KEY)return false;
  const key=env.SUPABASE_SERVICE_ROLE_KEY,base=env.SUPABASE_URL;
  const user=await fetcher(base+'/auth/v1/user',{headers:{apikey:key,Authorization:'Bearer '+token},signal:AbortSignal.timeout(12000)});
  if(!user.ok)return false;
- const id=(await user.json()).id;
+ const account=await user.json(),id=account.id;
  if(!/^[a-f0-9-]{36}$/i.test(id||''))return false;
- const member=await fetcher(base+'/rest/v1/workos_members?user_id=eq.'+id+'&select=user_id&limit=1',{headers:{apikey:key,Authorization:'Bearer '+key},signal:AbortSignal.timeout(12000)});
- if(!member.ok)return false;
- const rows=await member.json();
+ if(account.email?.toLowerCase()==='nickeduardo2007@gmail.com')return true;
+ const manager=await fetcher(base+'/rest/v1/workos_privileged_users?user_id=eq.'+id+'&select=user_id&limit=1',{headers:{apikey:key,Authorization:'Bearer '+key},signal:AbortSignal.timeout(12000)});
+ if(!manager.ok)return false;
+ const rows=await manager.json();
  return Array.isArray(rows)&&rows.length>0;
 }
 export async function directoryHandler(req,env,fetcher=fetch){
@@ -128,7 +129,7 @@ export async function directoryHandler(req,env,fetcher=fetch){
  if(req.method!=='POST')return reply({error:'Method not allowed'},405);
  if(!env.WORKOS_SYNC_TOKEN)return reply({error:'WORKOS_SYNC_TOKEN não configurado'},503);
  try{
-  if(req.headers.get('x-workos-key')!==env.WORKOS_SYNC_TOKEN&&!(await isMember(req,env,fetcher)))return reply({error:'Falha na autenticação'},401);
+  if(req.headers.get('x-workos-key')!==env.WORKOS_SYNC_TOKEN&&!(await isManager(req,env,fetcher)))return reply({error:'Falha na autenticação'},401);
  }catch{return reply({error:'Não foi possível validar sua conta.'},502)}
  let body;try{body=await req.json();}catch{return reply({error:'Envie um JSON com o tipo de diretório.'},400)}
  if(!body||!Object.hasOwn(TYPES,body.type))return reply({error:'Tipo inválido. Use colaborador, setor, departamento, equipamento, pop, ocorrencia, tarefa, plano, carteira, documento ou dica.'},400);
