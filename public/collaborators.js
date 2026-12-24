@@ -36,7 +36,11 @@ function legacyPersonCard(person) {
 function personCard(person) {
  const card = element('article', null, 'collaborator-card collaborator-profile-card');
  const header = element('div', null, 'collaborator-profile-header');
- header.append(element('span', 'PESSOAS / COLABORADOR'));
+ if (person.status) {
+  const status = element('span', person.status, 'collaborator-status');
+  status.setAttribute('data-status', person.status);
+  header.append(status);
+ }
  if (person.registration != null) header.append(element('span', 'ID ' + person.registration, 'collaborator-id'));
  const identity = element('div', null, 'collaborator-profile-identity');
  const firstName = (person.name || 'Sem nome').trim().split(/\s+/)[0];
@@ -44,11 +48,6 @@ function personCard(person) {
  monogram.append(element('span', firstName, 'collaborator-profile-block-name'), element('span', firstName, 'collaborator-profile-script-name'));
  identity.append(monogram, element('h3', person.name || 'Sem nome'));
  if (person.role) identity.append(element('p', person.role, 'collaborator-profile-role'));
- if (person.status) {
-  const status = element('span', person.status, 'collaborator-status');
-  status.setAttribute('data-status', person.status);
-  identity.append(status);
- }
  const details = element('div', null, 'collaborator-profile-details');
  const birthday = birthdayMonth(person.birthday) ? person.birthday.slice(8,10) + '/' + person.birthday.slice(5,7) : '';
  const groups = [

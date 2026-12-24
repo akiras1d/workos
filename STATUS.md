@@ -144,6 +144,14 @@ Os itens abaixo são **decisões de design para implementação futura**, não a
 
 **Cursiva mais leve (2026-12-24):** Removido o contorno adicional de `Alex Brush` no bloco do primeiro nome e suavizadas suas sombras nos temas claro e escuro. A fonte permanece em peso 400, que é o peso disponibilizado pelo arquivo local; a mudança reduz a espessura percebida sem trocar a composição do card. Arquivo: `public/collaborators-card.css`.
 
+**Status no topo dos cards web (2026-12-24):** O breadcrumb “PESSOAS / COLABORADOR” foi retirado de cada card e o status foi movido para seu lugar, à esquerda do ID. O card anterior do PWA mantém o status na posição original. Ajustes em `public/collaborators.js` e `public/collaborators-card.css`; os 10 testes de Colaboradores passaram. Próximo passo: conferir a prévia web antes de mesclar.
+
+**ID elevado e gravado (2026-12-24):** O ID no topo do card web recebeu pílula elevada com sombras ligadas à matiz do módulo; o texto usa luz e sombra em direções opostas para parecer rebaixado. O tema escuro tem superfície e sombras próprias. Alteração em `public/collaborators-card.css`; Chromium confirmou a superfície, o raio e as sombras em claro e escuro, mantendo as cores no hover.
+
+**Status elevado com pulso (2026-12-24):** A pílula de status no topo do card web recebeu superfície elevada e texto com efeito gravado, alinhados à pílula do ID nos temas claro e escuro. O ponto mantém a cor de cada status e pulsa suavemente, com animação desativada por `prefers-reduced-motion`. A variante PWA não foi alterada. Chromium confirmou as superfícies, a cor do ponto e a regra de movimento reduzido.
+
+**Poppins nas pílulas web (2026-12-24):** Os textos de status e ID do card de Colaboradores usam Poppins 700 e 800, respectivamente, servida localmente por `public/fonts/` com licença OFL. A alteração fica restrita a `public/collaborators-card.css`; `fc-scan` confirmou os arquivos de fonte e os 10 testes de Colaboradores passaram.
+
 **Operações — cards das subpáginas (2026-12-14):** Os destinos internos agora seguem a superfície do módulo: relevo neumórfico na web e vidro claro/fumê no PWA, com destaque de fundo pela matiz da identidade visual e contraste próprio para claro e escuro. As regras ficam em `public/operations-module.css`, restritas a `.operations-module .module-destination`; a navegação e os outros módulos não mudaram. Próximo passo: conferir a prévia da PR #50 antes de mesclar.
 
 **Infraestrutura — cabeçalho (2026-12-14):** O ícone, o link da fonte e o painel “Visão do módulo” usam agora as mesmas regras de superfície do cabeçalho de Operações: relevo neumórfico na web e vidro claro/fumê no PWA, em todas as larguras. `public/modules.js` marca apenas esses dois módulos com `module-styled-header`; `public/operations-module.css` compartilha as regras do cabeçalho e mantém os indicadores e destinos restritos a Operações. Próximo passo: conferir a prévia de Infraestrutura antes de mesclar.
