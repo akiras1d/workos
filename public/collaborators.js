@@ -7,7 +7,7 @@ const element = (tag, text, className) => {
  return node;
 };
 
-function personCard(person) {
+function legacyPersonCard(person) {
  const card = element('article', null, 'collaborator-card');
  const top = element('div', null, 'collaborator-card-heading');
  top.append(element('h3', person.name || 'Sem nome'));
@@ -30,6 +30,50 @@ function personCard(person) {
   status.setAttribute('data-status', person.status);
   card.append(status);
  }
+ return card;
+}
+
+function personCard(person) {
+ const card = element('article', null, 'collaborator-card collaborator-profile-card');
+ const header = element('div', null, 'collaborator-profile-header');
+ header.append(element('span', 'PESSOAS / COLABORADOR'));
+ if (person.registration != null) header.append(element('span', 'ID ' + person.registration, 'collaborator-id'));
+ const identity = element('div', null, 'collaborator-profile-identity');
+ const firstName = (person.name || 'Sem nome').trim().split(/\s+/)[0];
+ const monogram = element('div', null, 'collaborator-profile-monogram');
+ monogram.append(element('span', firstName, 'collaborator-profile-block-name'), element('span', firstName, 'collaborator-profile-script-name'));
+ identity.append(monogram, element('h3', person.name || 'Sem nome'));
+ if (person.role) identity.append(element('p', person.role, 'collaborator-profile-role'));
+ if (person.status) {
+  const status = element('span', person.status, 'collaborator-status');
+  status.setAttribute('data-status', person.status);
+  identity.append(status);
+ }
+ const details = element('div', null, 'collaborator-profile-details');
+ const birthday = birthdayMonth(person.birthday) ? person.birthday.slice(8,10) + '/' + person.birthday.slice(5,7) : '';
+ const groups = [
+  ['01', 'TRABALHO', [[person.isManager ? 'Gerencia' : 'Setor', person.isManager ? person.managed : person.sector], ['Local de trabalho', person.workplace]]],
+  ['02', 'BASE', [['Residência', person.residence]]],
+  ['03', 'CONTATO E DATA', [['Telefone', person.phone], ['Aniversário', birthday]]]
+ ];
+ for (const [number,title,items] of groups) {
+  const group = element('section', null, 'collaborator-profile-group');
+  const marker = element('span', number, 'collaborator-profile-marker'); marker.setAttribute('aria-hidden','true');
+  const content = element('div', null, 'collaborator-profile-group-content');
+  content.append(element('h4', title));
+  const fields = element('dl', null, 'collaborator-profile-fields');
+  if (items.length === 1) fields.className += ' collaborator-profile-fields-single';
+  for (const [label,value] of items) {
+   if (!value) continue;
+   const field = element('div', null, 'collaborator-profile-field');
+   field.append(element('dt', label), element('dd', value));
+   fields.append(field);
+  }
+  content.append(fields); group.append(marker,content); details.append(group);
+ }
+ const body = element('div', null, 'collaborator-profile-body'); body.append(identity,details);
+ const legacy = legacyPersonCard(person); legacy.className += ' collaborator-profile-legacy';
+ card.append(header,body,legacy);
  return card;
 }
 
