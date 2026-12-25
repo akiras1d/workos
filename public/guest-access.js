@@ -4,7 +4,7 @@ export function createGuestAccess(verify,onLogin){
  const askCode=kind=>new Promise(resolve=>{
   const dialog=E('dialog',null,'equipment-confirm guest-confirm');
   const title=E('h2','Confirmar acesso');
-  const help=E('p',kind==='equipamento'?'Os dados protegidos deste equipamento exigem uma conta pessoal ou um código de convite.':'Os dados pessoais deste colaborador exigem uma conta pessoal ou um código de convite.');
+  const help=E('p',kind==='equipamento'?'Os dados protegidos deste equipamento exigem uma conta pessoal ou um código de convite.':kind==='pagina'?'O conteúdo desta página exige uma conta pessoal ou um código de convite.':'Os dados pessoais deste colaborador exigem uma conta pessoal ou um código de convite.');
   const choices=E('div',null,'guest-confirm-choices');
   const personal=E('button','Entrar com conta pessoal','primary');personal.type='button';
   const continueWithout=E('button','Continuar sem uma conta','guest-confirm-continue');continueWithout.type='button';

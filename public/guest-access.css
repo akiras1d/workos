@@ -6,3 +6,5 @@
 .guest-confirm-code{margin:0}
 .guest-confirm-code input{width:100%;margin-bottom:14px;border:1px solid var(--equipment-edge);border-radius:11px;background:var(--equipment-surface);color:inherit;box-shadow:var(--equipment-inset)}
 .collaborator-guest-reveal{margin:10px 0 0;border:1px solid var(--identity-border);border-radius:999px;padding:8px 12px;background:var(--identity-soft);color:var(--identity-text);font-size:11px;font-weight:700;cursor:pointer}
+.protected-page-content{padding:24px;border:1px solid var(--identity-border);border-radius:18px;background:var(--identity-soft);color:var(--identity-text)}
+.protected-page-content p{margin:0 0 10px;font-size:13px;line-height:1.6}
