@@ -12,6 +12,37 @@ alter table public.workos_privileged_users enable row level security;
 revoke all on public.workos_privileged_users from public, anon, authenticated;
 grant all on public.workos_privileged_users to service_role;
 
+-- Invite codes are bearer credentials. Store only a SHA-256 digest, allow
+-- revocation, and keep both the table and the issuing function off the API.
+create table if not exists public.workos_guest_invites (
+ id uuid primary key default gen_random_uuid(),
+ label text not null,
+ code_hash text not null unique,
+ scopes text[] not null default array['colaborador','equipamento']::text[],
+ expires_at timestamptz not null,
+ revoked_at timestamptz,
+ created_at timestamptz not null default now()
+);
+alter table public.workos_guest_invites enable row level security;
+revoke all on public.workos_guest_invites from public,anon,authenticated;
+grant all on public.workos_guest_invites to service_role;
+
+create or replace function public.workos_issue_guest_invite(
+ p_label text, p_expires_at timestamptz default now()+interval '30 days'
+) returns text language plpgsql security definer set search_path='' as $$
+declare code text;
+begin
+ if length(trim(p_label)) < 2 or p_expires_at <= now() then
+  raise exception 'Invalid label or expiry';
+ end if;
+ code := encode(extensions.gen_random_bytes(32),'hex');
+ insert into public.workos_guest_invites(label,code_hash,expires_at)
+ values(trim(p_label),encode(extensions.digest(code,'sha256'),'hex'),p_expires_at);
+ return code;
+end $$;
+revoke all on function public.workos_issue_guest_invite(text,timestamptz) from public,anon,authenticated;
+grant execute on function public.workos_issue_guest_invite(text,timestamptz) to service_role;
+
 create or replace function public.workos_can_manage()
 returns boolean language sql stable security definer set search_path = '' as $$
  select (select auth.uid()) is not null and (
@@ -70,14 +101,24 @@ grant execute on function public.workos_pages_visible(integer,integer,uuid,boole
 create or replace function public.workos_directory_public(p_offset integer default 0,p_limit integer default 500)
 returns setof public.workos_directory
 language sql stable security definer set search_path = '' as $$
+ with access as (
+  select public.workos_can_manage() or exists(
+   select 1 from public.workos_members m where m.user_id=(select auth.uid())
+  ) as member
+ )
  select d.notion_id,d.kind,d.name,d.subtitle,d.code,d.status,
         case when public.workos_can_manage() then d.notion_url else '' end,
         d.notion_edited_at,d.synced_at,
         case when d.kind='equipamento'
-             then (d.profile - 'login' - 'password') || jsonb_build_object(
-              'hasCredentials',coalesce(d.profile->>'login','')<>'' or coalesce(d.profile->>'password','')<>'')
+             then (case when access.member then d.profile - 'login' - 'password'
+                        else d.profile - 'login' - 'password' - 'ip' - 'mac' - 'ssh' - 'accessPort' - 'location' - 'link' end)
+                  || jsonb_build_object(
+                    'hasCredentials',coalesce(d.profile->>'login','')<>'' or coalesce(d.profile->>'password','')<>'',
+                    'hasProtectedDetails',not access.member)
+             when d.kind='colaborador' and not access.member
+             then (d.profile - 'registration' - 'birthday' - 'phone' - 'residence') || jsonb_build_object('version',0)
              else d.profile end as profile
- from public.workos_directory d
+ from public.workos_directory d cross join access
  order by d.notion_id
  limit least(greatest(coalesce(p_limit,500),1),500)
  offset greatest(coalesce(p_offset,0),0);

@@ -9,6 +9,7 @@ import {organizationKind} from './organization-model.js';
 import {renderOrganization} from './organization.js';
 import {isEquipmentPage,renderEquipment,closeEquipmentPopover} from './equipment.js';
 import {createEquipmentAccess} from './equipment-access.js';
+import {createGuestAccess} from './guest-access.js';
 import {safeDirectoryQuery,restoreSafeDirectoryRows} from './directory-public.js';
 import {operationPageKind} from './operations-model.js';
 import {renderOperations,closeOperationOverlay} from './operations.js';
@@ -38,6 +39,12 @@ async function request(path,options={},auth=true){
 }
 const readPages=(payload={})=>request('/rest/v1/rpc/workos_pages_visible',{method:'POST',body:JSON.stringify(payload)});
 const equipmentAccess=createEquipmentAccess(payload=>request('/functions/v1/equipment-credentials',{method:'POST',body:JSON.stringify(payload)}));
+const guestAccess=createGuestAccess(async payload=>{
+ let response;try{response=await fetch(BASE+'/functions/v1/workos-guest-reveal',{method:'POST',cache:'no-store',signal:AbortSignal.timeout(20000),headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(payload)})}catch{throw Error('Não foi possível consultar os dados protegidos. Tente novamente.')}
+ const data=await response.json().catch(()=>({}));
+ if(!response.ok)throw Error(data.error==='invalid_invite'?'Código inválido ou vencido. Solicite outro convite ao responsável.':data.error==='not_found'?'Registro não encontrado.':'Não foi possível consultar os dados protegidos. Tente novamente.');
+ return data;
+},()=>{signOut();setLoginMode('personal')});
 function signOut(){closeEquipmentPopover();closeOperationOverlay(true);equipmentAccess.clear();epoch++;saveSession(null);saveVisitor(false);visitorName='';sessionStorage.removeItem('workos-visitor-name');canManage=false;cache.clear();directoryCache=null;tree=hierarchy([]);updateNotionSource(null);$('#notion-nav').hidden=true;window.WorkOSAppearance?.setContext(null);window.WorkOSMobileNav?.close();$('#sidebar').classList.remove('open');$('#menu').setAttribute('aria-expanded','false');$('#menu').setAttribute('aria-label','Abrir navegação');$('#view').replaceChildren();$('#areas').replaceChildren();$('#portal').hidden=true;$('#login').hidden=false;$('#password').value='';$('#visitor-name').value='';}
 function notionToast(message,{error=false,duration=3600}={}){let toast=document.querySelector('.notion-nav-toast');if(!toast){toast=E('div',null,'notion-nav-toast');toast.setAttribute('role','status');toast.setAttribute('popover','manual');document.body.append(toast);}toast.textContent=message;toast.classList.toggle('is-error',error);try{if(toast.showPopover&&!toast.matches(':popover-open'))toast.showPopover();}catch{toast.style.display='block';}clearTimeout(notionToastTimer);if(duration)notionToastTimer=setTimeout(()=>toast.remove(),duration);}
 function updateNotionSource(node){notionSource=canManage&&node&&safeUrl(node.notion_url)?{title:node.title||'Sem título',url:safeUrl(node.notion_url),target:notionSyncTarget(node)}:null;const button=$('#notion-source'),sync=$('#notion-sync');button.disabled=!notionSource;button.title=notionSource?'Abrir '+notionSource.title+' no Notion':'Abra uma página do WorkOS para ver a fonte no Notion';sync.disabled=!notionSource||notionSyncActive;sync.title=notionSource?'Sincronizar '+notionSource.title+' com o Notion':'Abra uma página do WorkOS para sincronizar sua fonte';}
@@ -143,7 +150,7 @@ async function showPage(node){
   crumb(path);
   selectNav(path[0].id);
    if(isEquipmentPage(node)||operationKind||isPlansPage(node)||isWalletsPage(node)||isTechnicalDocumentationPage(node)) directoryCache=null;
-   $('#view').replaceChildren(isEquipmentPage(node)?renderEquipment({loadDirectory:readDirectory,revealCredentials:visitor?null:id=>equipmentAccess.reveal(id)}):operationKind?renderOperations({kind:operationKind,loadDirectory:readDirectory}):isPlansPage(node)?renderPlans({loadDirectory:readDirectory}):isWalletsPage(node)?renderWallets({loadDirectory:readDirectory}):isTechnicalDocumentationPage(node)?renderTechnicalDocumentation({loadDirectory:readDirectory,node,onPage:openPage}):isAttendanceHub(node)?renderAttendanceHub(node,{onPage:openPage}):kind?renderOrganization({kind,loadDirectory:readDirectory}):renderCollaborators({loadDirectory:readDirectory}));
+   $('#view').replaceChildren(isEquipmentPage(node)?renderEquipment({loadDirectory:readDirectory,revealCredentials:visitor?id=>guestAccess.reveal('equipamento',id):id=>equipmentAccess.reveal(id)}):operationKind?renderOperations({kind:operationKind,loadDirectory:readDirectory}):isPlansPage(node)?renderPlans({loadDirectory:readDirectory}):isWalletsPage(node)?renderWallets({loadDirectory:readDirectory}):isTechnicalDocumentationPage(node)?renderTechnicalDocumentation({loadDirectory:readDirectory,node,onPage:openPage}):isAttendanceHub(node)?renderAttendanceHub(node,{onPage:openPage}):kind?renderOrganization({kind,loadDirectory:readDirectory}):renderCollaborators({loadDirectory:readDirectory,revealPersonal:visitor?id=>guestAccess.reveal('colaborador',id):null}));
   return;
  }
  if(moduleDefinition(node))return showModule(node);const turn=++epoch,v=$('#view'),path=ancestors(node);crumb(path);const root=path[0];document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.id===root.id));const usefulTips=fold(node.title||'')==='dicas uteis'&&path.slice(0,-1).some(page=>fold(page.title||'')==='suporte');
