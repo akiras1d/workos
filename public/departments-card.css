@@ -1,0 +1,62 @@
+/* Primeiro estudo dos cards de Departamentos, exclusivo da interface web. */
+html:not(.pwa-mode) .people-departments-page .collaborators-gallery{grid-template-columns:repeat(auto-fill,minmax(min(100%,390px),1fr));gap:20px}
+html:not(.pwa-mode) .people-departments-page .department-card{
+  display:flex;flex-direction:column;align-items:stretch;min-width:0;min-height:295px;padding:12px;
+  border:1px solid hsl(var(--identity-hue) 40% 96% / .8);border-radius:24px;
+  background:hsl(var(--identity-hue) 36% 91%);color:#20263c;
+  box-shadow:9px 12px 24px hsl(var(--identity-hue) 24% 48% / .22),-7px -7px 18px hsl(var(--identity-hue) 48% 98% / .75);
+  transform:none;overflow:hidden;
+}
+html:not(.pwa-mode) .people-departments-page .department-card:hover{
+  border-color:hsl(var(--identity-hue) 40% 96% / .8);background:hsl(var(--identity-hue) 36% 91%);color:#20263c;
+  box-shadow:9px 12px 24px hsl(var(--identity-hue) 24% 48% / .22),-7px -7px 18px hsl(var(--identity-hue) 48% 98% / .75);transform:none;
+}
+html:not(.pwa-mode) .people-departments-page .department-card-name{
+  display:grid;place-items:center;min-width:0;min-height:110px;padding:12px 20px;border-radius:19px;
+  background:linear-gradient(145deg,hsl(var(--identity-hue) 61% 28%),hsl(var(--identity-hue) 62% 19%));
+  box-shadow:inset 5px 6px 12px hsl(var(--identity-hue) 65% 8% / .6),inset -3px -3px 9px hsl(var(--identity-hue) 55% 52% / .35);
+}
+html:not(.pwa-mode) .people-departments-page .department-card-name h3{
+  max-width:100%;margin:0;color:hsl(var(--identity-hue) 75% 85%);
+  font:400 clamp(30px,3vw,44px)/1.15 'Alex Brush','Brush Script MT',cursive;
+  text-align:center;overflow-wrap:anywhere;text-shadow:-1px -1px 1px hsl(var(--identity-hue) 60% 9%),1px 2px 1px hsl(var(--identity-hue) 60% 54% / .65);
+}
+html:not(.pwa-mode) .people-departments-page .department-card:hover .department-card-name h3{color:hsl(var(--identity-hue) 75% 85%)}
+html:not(.pwa-mode) .people-departments-page .department-card-details{
+  position:relative;display:flex;flex:1;flex-direction:column;align-items:stretch;gap:8px;min-width:0;margin-top:10px;padding:15px 16px;
+  border:1px solid hsl(var(--identity-hue) 39% 98% / .7);border-radius:18px;
+  background:hsl(var(--identity-hue) 36% 92%);
+  box-shadow:5px 6px 12px hsl(var(--identity-hue) 28% 54% / .17),-4px -4px 10px hsl(var(--identity-hue) 48% 99% / .8);
+}
+html:not(.pwa-mode) .people-departments-page .department-card-rows{display:grid;gap:10px;min-width:0}
+html:not(.pwa-mode) .people-departments-page .department-card-row{display:flex;align-items:center;gap:11px;min-width:0}
+html:not(.pwa-mode) .people-departments-page .department-card-icon{
+  display:grid;place-items:center;flex:none;width:37px;height:37px;border:1px solid hsl(var(--identity-hue) 45% 98% / .7);border-radius:11px;
+  background:hsl(var(--identity-hue) 35% 93%);color:var(--identity-text);
+  box-shadow:3px 4px 8px hsl(var(--identity-hue) 25% 50% / .2),-3px -3px 7px hsl(var(--identity-hue) 48% 99% / .9);
+}
+html:not(.pwa-mode) .people-departments-page .department-card-icon svg{width:21px;height:21px}
+html:not(.pwa-mode) .people-departments-page .department-card-copy{display:grid;gap:2px;min-width:0;padding-left:10px;border-left:1px solid var(--identity-border)}
+html:not(.pwa-mode) .people-departments-page .department-card-label{font-size:11px;font-weight:650;color:var(--identity-text)}
+html:not(.pwa-mode) .people-departments-page .department-card-copy strong{font-size:14px;line-height:1.25;color:#1e2840;overflow-wrap:anywhere}
+html:not(.pwa-mode) .people-departments-page .department-card:hover .department-card-copy strong{color:#1e2840}
+html:not(.pwa-mode) .people-departments-page .department-card-status{
+  position:absolute;top:15px;right:16px;display:inline-flex;align-items:center;gap:5px;padding:7px 10px;
+  border:1px solid hsl(var(--identity-hue) 40% 98% / .8);border-radius:999px;
+  background:hsl(var(--identity-hue) 36% 94%);color:#26334b;font-size:11px;font-weight:700;
+  box-shadow:3px 4px 8px hsl(var(--identity-hue) 25% 50% / .2),-3px -3px 7px hsl(var(--identity-hue) 48% 99% / .9);
+}
+html:not(.pwa-mode) .people-departments-page .department-card-status:before{content:'';width:8px;height:8px;margin:0;border-radius:50%;background:#399767;box-shadow:0 0 0 3px rgb(57 151 103 / .13)}
+html:not(.pwa-mode) .people-departments-page .department-card-status:is([data-status=Inativo],[data-status=Inativa]):before{background:#92908a;box-shadow:0 0 0 3px rgb(146 144 138 / .13)}
+html:not(.pwa-mode) .people-departments-page .department-card-description{margin:0;font-size:11px;line-height:1.4;color:#4b5671;overflow-wrap:anywhere}
+html:not(.pwa-mode) .people-departments-page .department-card-code{align-self:flex-start;font-size:10px;color:#6d7892}
+html[data-theme=dark]:not(.pwa-mode) .people-departments-page .department-card{border-color:hsl(var(--identity-hue) 28% 26%);background:hsl(var(--identity-hue) 25% 17%);color:#eef0fa;box-shadow:8px 10px 20px rgb(0 0 0 / .36),-4px -4px 12px hsl(var(--identity-hue) 30% 35% / .18)}
+html[data-theme=dark]:not(.pwa-mode) .people-departments-page .department-card:hover{border-color:hsl(var(--identity-hue) 28% 26%);background:hsl(var(--identity-hue) 25% 17%);color:#eef0fa;box-shadow:8px 10px 20px rgb(0 0 0 / .36),-4px -4px 12px hsl(var(--identity-hue) 30% 35% / .18)}
+html[data-theme=dark]:not(.pwa-mode) .people-departments-page .department-card-details{border-color:hsl(var(--identity-hue) 25% 25%);background:hsl(var(--identity-hue) 25% 19%);box-shadow:4px 5px 10px rgb(0 0 0 / .3),-3px -3px 8px hsl(var(--identity-hue) 28% 32% / .2)}
+html[data-theme=dark]:not(.pwa-mode) .people-departments-page .department-card-icon,
+html[data-theme=dark]:not(.pwa-mode) .people-departments-page .department-card-status{border-color:hsl(var(--identity-hue) 25% 30%);background:hsl(var(--identity-hue) 23% 24%);color:#e9e9f5;box-shadow:3px 4px 8px rgb(0 0 0 / .3),-2px -2px 6px hsl(var(--identity-hue) 28% 35% / .2)}
+html[data-theme=dark]:not(.pwa-mode) .people-departments-page .department-card-copy strong,
+html[data-theme=dark]:not(.pwa-mode) .people-departments-page .department-card:hover .department-card-copy strong{color:#eef0fa}
+html[data-theme=dark]:not(.pwa-mode) .people-departments-page .department-card-description{color:#c6cbe0}
+html[data-theme=dark]:not(.pwa-mode) .people-departments-page .department-card-code{color:#aab2c8}
+@media(max-width:560px){html:not(.pwa-mode) .people-departments-page .department-card-status{position:static;align-self:flex-start}html:not(.pwa-mode) .people-departments-page .department-card{min-height:0}}

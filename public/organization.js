@@ -1,6 +1,28 @@
 import {ORGANIZATIONS,organizationRows,organizationCriteria,filterOrganizations} from './organization-model.js';
 
 const E = (tag,text,cls) => {const node=document.createElement(tag);if(text!=null)node.textContent=text;if(cls)node.className=cls;return node;};
+const departmentIcon={manager:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20v-2a7 7 0 0 1 14 0v2"/></svg>',related:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5M5 17v-5h14v5"/></svg>'};
+function departmentCard(row,conf) {
+ const node=E('article',null,'collaborator-card department-card');
+ const name=E('div',null,'department-card-name');
+ name.append(E('h3',/^sac$/i.test(row.name.trim())?'Sac':row.name));
+ const details=E('div',null,'department-card-details');
+ const rows=E('div',null,'department-card-rows');
+ for(const [key,label,items] of [['manager',conf.manager,row.manager],['related',conf.related,row.related]]) {
+  const line=E('div',null,'department-card-row');
+  const icon=E('span',null,'department-card-icon');icon.innerHTML=departmentIcon[key];
+  const copy=E('div',null,'department-card-copy');
+  copy.append(E('span',label,'department-card-label'),E('strong',items.join(' · ')||'—'));
+  line.append(icon,copy);rows.append(line);
+ }
+ details.append(rows);
+ if(row.status){const status=E('span',row.status,'collaborator-status department-card-status');status.setAttribute('data-status',row.status);details.append(status);}
+ if(row.description)details.append(E('p',row.description,'department-card-description'));
+ if(row.collaborators.length)details.append(E('p',`Colaboradores: ${row.collaborators.join(' · ')}`,'department-card-description'));
+ if(row.code)details.append(E('span',row.code,'department-card-code'));
+ node.append(name,details);
+ return node;
+}
 function card(row,conf) {
  const node=E('article',null,'collaborator-card'),heading=E('div',null,'collaborator-card-heading');
  heading.append(E('h3',row.name));
@@ -48,7 +70,8 @@ export function renderOrganization({kind,loadDirectory}) {
  const loadMessage=E('p','','collaborators-note'),retry=E('button','Tentar novamente','people-metrics-retry');loadMessage.setAttribute('role','status');retry.type='button';retry.hidden=true;
  directory.append(directoryTitle,form,chips,message,gallery,more);root.append(heading,overview,loadMessage,retry,directory);
  function renderGallery(){
-  const base=selected==='all'?rows:rows.filter(row=>row.status===selected),matches=filterOrganizations(base,criteria);gallery.replaceChildren(...matches.slice(0,shown).map(row=>card(row,conf)));
+  const base=selected==='all'?rows:rows.filter(row=>row.status===selected),matches=filterOrganizations(base,criteria),webDepartment=kind==='departamento'&&!document.documentElement?.classList?.contains('pwa-mode');
+  gallery.replaceChildren(...matches.slice(0,shown).map(row=>webDepartment?departmentCard(row,conf):card(row,conf)));
   if(ready&&!matches.length)gallery.append(E('p',rows.length?'Nenhum registro corresponde aos critérios.':'Ainda não há '+plural+' cadastrados.','empty'));
   count.textContent=ready?matches.length+' de '+rows.length+' '+plural:'';more.hidden=matches.length<=shown;
   chips.replaceChildren();
