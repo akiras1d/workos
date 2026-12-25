@@ -2,6 +2,12 @@
 
 # Status do WorkOS
 
+### Cards de Departamentos na web (em prévia)
+
+- A primeira proposta visual foi aplicada: nome em painel roxo rebaixado, gestor e setores na área elevada, status em pílula. Descrição, colaboradores e código continuam disponíveis quando houver dados. Setores e a composição atual do PWA permanecem iguais.
+- **Arquivos:** `public/organization.js`, `public/departments-card.css`, `public/index.html`, `test/organization.test.mjs`.
+- **Verificação:** `npm test` passou (121 testes); próximo passo: conferir a prévia web em ambos os temas.
+
 ### Departamentos: cabeçalho e indicadores na web (em prévia)
 
 - O cabeçalho de Departamentos usa a mesma superfície elevada de Colaboradores. Os três indicadores preservam a identidade visual e as cores de status, com alto relevo em repouso e baixo relevo quando selecionados, sem aumentar o número. O PWA permanece para a próxima etapa.

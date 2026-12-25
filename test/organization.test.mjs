@@ -61,6 +61,20 @@ for(const kind of ['departamento','setor'])test(kind+' combines indicator and se
  input.value='zzzz';input.oninput();assert.match(gallery.textContent,/Nenhum registro/);
  input.value='';input.oninput();assert.equal(gallery.children.length,1);
 });
+test('department cards use the new layout without changing sector cards',async()=>{
+ const departments=render('departamento');await settle();
+ const departmentGallery=find(departments,n=>n.className==='collaborators-gallery');
+ assert.equal(departmentGallery.children.length,2);
+ assert.match(departmentGallery.children[1].className,/department-card/);
+ assert.match(departmentGallery.children[1].textContent,/Operações.*Ágata Silva.*Suporte.*Ativo/);
+ const sectors=render('setor');await settle();
+ const sectorGallery=find(sectors,n=>n.className==='collaborators-gallery');
+ assert.equal(sectorGallery.children[0].className,'collaborator-card');
+ const pwaDepartments=render('departamento');
+ document.documentElement={classList:{contains:token=>token==='pwa-mode'}};await settle();
+ const pwaGallery=find(pwaDepartments,n=>n.className==='collaborators-gallery');
+ assert.equal(pwaGallery.children[0].className,'collaborator-card');
+});
 test('loading, pending, retry, empty, legacy and pagination remain distinct',async()=>{
  let calls=0;const root=render('setor',async()=>{if(++calls===1)throw Error('Offline');return {rows:[],readyTypes:['setor']};});await settle();
  assert.match(root.textContent,/Offline/);await find(root,n=>n.text==='Tentar novamente').onclick();assert.match(root.textContent,/Ainda não há setores cadastrados/);
