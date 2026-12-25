@@ -16,7 +16,7 @@ function card(row,conf) {
 }
 export function renderOrganization({kind,loadDirectory}) {
  const conf=ORGANIZATIONS[kind],plural=conf.title.toLocaleLowerCase('pt-BR');
- const root=E('section',null,'collaborators-page organization-page');
+ const root=E('section',null,`collaborators-page organization-page${kind==='departamento'?' people-departments-page':''}`);
  const heading=E('div',null,'collaborators-heading'),title=E('div');
  title.append(E('span','PESSOAS','eyebrow'),E('h1',conf.title));heading.append(title);
  const overview=E('section'),overviewTitle=E('div',null,'collaborators-section-title');
@@ -31,6 +31,7 @@ export function renderOrganization({kind,loadDirectory}) {
  }
  for(const [key,label] of indicators){
   const button=E('button',null,'collaborators-metric'),value=E('strong','—');button.type='button';button.disabled=true;button.setAttribute('aria-pressed',String(key==='all'));
+  if(key==='all')button.setAttribute('data-indicator','all');
   if(key!=='all')button.setAttribute('data-status',key);
   button.append(E('span',label),value);button.onclick=()=>{selected=key;shown=40;for(const [id,item] of buttons)item.setAttribute('aria-pressed',String(id===key));updateNotice();renderGallery();};
   buttons.set(key,button);values.set(key,value);metrics.append(button);
