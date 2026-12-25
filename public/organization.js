@@ -23,6 +23,44 @@ function departmentCard(row,conf) {
  node.append(name,details);
  return node;
 }
+function sectorCard(row,conf) {
+ const node=E('article',null,'collaborator-card sector-card');
+ const id=E('div',null,'sector-card-id');
+ const number=/(\d+)$/.exec(row.code.trim())?.[1]??'—';
+ id.setAttribute('aria-label',row.code?`ID ${row.code}`:'ID não informado');
+ id.append(E('span',number));
+ const content=E('div',null,'sector-card-content');
+ const heading=E('div',null,'sector-card-heading');
+ heading.append(E('span','SETOR','sector-card-eyebrow'),E('h3',row.name));
+ const fields=E('div',null,'sector-card-fields');
+ for(const [key,label,items] of [['manager',conf.manager,row.manager],['related',conf.related,row.related]]) {
+  const field=E('div',null,'sector-card-field'),icon=E('span',null,'sector-card-icon');
+  icon.innerHTML=departmentIcon[key];
+  const copy=E('div',null,'sector-card-copy');
+  copy.append(E('span',label,'sector-card-label'),E('strong',items.join(' · ')||'—'));
+  field.append(icon,copy);fields.append(field);
+ }
+ const footer=E('div',null,'sector-card-footer');
+ const collaborators=E('button',null,'sector-card-collaborators');collaborators.type='button';
+ collaborators.append(E('span','Colaboradores','sector-card-collaborators-label'));
+ const panel=E('div',null,'sector-card-collaborators-panel');
+ panel.id='sector-collaborators-'+String(row.id).replace(/[^a-zA-Z0-9_-]/g,'');panel.inert=true;
+ panel.setAttribute('aria-hidden','true');node.setAttribute('data-dropdown-open','false');
+ collaborators.setAttribute('aria-controls',panel.id);collaborators.setAttribute('aria-expanded','false');
+ let open=false;
+ const setOpen=value=>{open=value;panel.inert=!open;panel.setAttribute('aria-hidden',String(!open));collaborators.setAttribute('aria-expanded',String(open));node.setAttribute('data-dropdown-open',String(open));};
+ collaborators.onclick=()=>setOpen(!open);
+ const closeOnEscape=event=>{if(event.key==='Escape'){setOpen(false);collaborators.focus();}};
+ collaborators.onkeydown=closeOnEscape;panel.onkeydown=closeOnEscape;
+ if(row.collaborators.length){const list=E('ul');for(const person of row.collaborators)list.append(E('li',person));panel.append(list);}
+ else panel.append(E('p','Nenhum colaborador vinculado.'));
+ footer.append(collaborators,panel);
+ if(row.status){const status=E('span',row.status,'collaborator-status sector-card-status');status.setAttribute('data-status',row.status);footer.append(status);}
+ content.append(heading,fields,footer);
+ if(row.description)content.append(E('p',row.description,'sector-card-note'));
+ node.append(id,content);
+ return node;
+}
 function card(row,conf) {
  const node=E('article',null,'collaborator-card'),heading=E('div',null,'collaborator-card-heading');
  heading.append(E('h3',row.name));
@@ -70,8 +108,8 @@ export function renderOrganization({kind,loadDirectory}) {
  const loadMessage=E('p','','collaborators-note'),retry=E('button','Tentar novamente','people-metrics-retry');loadMessage.setAttribute('role','status');retry.type='button';retry.hidden=true;
  directory.append(directoryTitle,form,chips,message,gallery,more);root.append(heading,overview,loadMessage,retry,directory);
  function renderGallery(){
-  const base=selected==='all'?rows:rows.filter(row=>row.status===selected),matches=filterOrganizations(base,criteria),webDepartment=kind==='departamento'&&!document.documentElement?.classList?.contains('pwa-mode');
-  gallery.replaceChildren(...matches.slice(0,shown).map(row=>webDepartment?departmentCard(row,conf):card(row,conf)));
+  const base=selected==='all'?rows:rows.filter(row=>row.status===selected),matches=filterOrganizations(base,criteria),web=!document.documentElement?.classList?.contains('pwa-mode');
+  gallery.replaceChildren(...matches.slice(0,shown).map(row=>web&&kind==='departamento'?departmentCard(row,conf):web&&kind==='setor'?sectorCard(row,conf):card(row,conf)));
   if(ready&&!matches.length)gallery.append(E('p',rows.length?'Nenhum registro corresponde aos critérios.':'Ainda não há '+plural+' cadastrados.','empty'));
   count.textContent=ready?matches.length+' de '+rows.length+' '+plural:'';more.hidden=matches.length<=shown;
   chips.replaceChildren();
