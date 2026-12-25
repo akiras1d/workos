@@ -10,7 +10,7 @@
 - **Escopo:** acesso anônimo direto às páginas publicadas e aos diretórios. Configurações e descendentes, além da seção lateral Notion (Fonte e Sync), ficam disponíveis somente para a conta proprietária e usuários privilegiados cadastrados no Supabase.
 - **Arquivos:** `public/app.js`, `public/index.html`, `public/forms.css`, `public/notion-nav.css`, `public/equipment.js`, `public/collaborators.js`, `public/guest-access.js`, `public/guest-access.css`, `public/settings-visibility.js`, `supabase/015_visitor_access.sql`, `supabase/functions/workos-guest-reveal/`, `sync/src/edge-batches.mjs`, `supabase/workos-directory-sync.mjs` e testes correspondentes.
 - **Verificação:** `npm test` passou (110 testes). Fluxo do seletor, nome opcional, entrada anônima e saída conferido em Chromium local; aparência conferida em telas larga e móvel. Ainda é necessário aplicar a migração 015, validar a projeção pública no Supabase e publicar a nova Edge Function antes do teste de convite na prévia.
-- **Próximo passo:** aplicar a migração 015 para testar a prévia web/PWA. Após aprovação, publicar as Edge Functions e o frontend na `main`, então aplicar a migração 016 para fechar a leitura direta legada sem interromper a produção.
+- **Próximo passo:** definir se o conteúdo das páginas do Notion que menciona senhas ou dados pessoais também exige convite. Depois, aplicar a migração 015 e publicar `workos-guest-reveal` para testar a prévia web/PWA. Após aprovação, publicar as Edge Functions e o frontend na `main`, então aplicar a migração 016 para fechar a leitura direta legada sem interromper a produção.
 
 ### Seletor de data de Colaboradores no PWA (2026-12-23)
 
