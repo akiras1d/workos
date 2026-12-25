@@ -3,7 +3,8 @@
 @font-face{font-family:Poppins;src:url('fonts/poppins-700.ttf') format('truetype');font-style:normal;font-weight:700;font-display:swap}
 @font-face{font-family:Poppins;src:url('fonts/poppins-800.ttf') format('truetype');font-style:normal;font-weight:800;font-display:swap}
 
-html:not(.pwa-mode) .collaborators-page .collaborators-gallery{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1200px;margin-inline:auto;gap:18px}
+html:not(.pwa-mode) main:has(.collaborators-page){max-width:none}
+html:not(.pwa-mode) .collaborators-page .collaborators-gallery{grid-template-columns:repeat(auto-fill,minmax(320px,1fr));margin-inline:auto;gap:18px}
 html:not(.pwa-mode) .collaborators-page .collaborator-profile-card{--profile-ink:#1f2740;--profile-muted:#4b5671;display:block;container-type:inline-size;min-width:0;padding:18px;border:1px solid hsl(var(--identity-hue) 38% 96% / .8);border-radius:22px;background:hsl(var(--identity-hue) 37% 91%);color:var(--profile-ink);box-shadow:10px 12px 23px hsl(var(--identity-hue) 25% 49% / .22),-8px -8px 20px hsl(var(--identity-hue) 50% 98% / .8);transform:none;overflow:visible}
 html:not(.pwa-mode) .collaborators-page .collaborator-profile-card:hover{background:hsl(var(--identity-hue) 37% 91%);border-color:hsl(var(--identity-hue) 38% 96% / .8);color:#1f2740;transform:none;box-shadow:10px 12px 23px hsl(var(--identity-hue) 25% 49% / .22),-8px -8px 20px hsl(var(--identity-hue) 50% 98% / .8)}
 html:not(.pwa-mode) .collaborator-profile-legacy{display:none}
@@ -52,5 +53,4 @@ html.pwa-mode .collaborator-profile-card{display:block;padding:0;border:0;backgr
 html.pwa-mode .collaborator-profile-card:hover{background:transparent;border:0;color:inherit;transform:none;box-shadow:none}
 html.pwa-mode .collaborator-profile-card>:not(.collaborator-profile-legacy){display:none}
 html.pwa-mode .collaborator-profile-legacy{display:flex}
-@media(max-width:1350px){html:not(.pwa-mode) .collaborators-page .collaborators-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:750px){html:not(.pwa-mode) .collaborators-page .collaborators-gallery{grid-template-columns:minmax(0,1fr)}}
