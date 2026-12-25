@@ -2,6 +2,12 @@
 
 # Status do WorkOS
 
+### Setores: cabeçalho e indicadores na web (em prévia)
+
+- O cabeçalho e os três indicadores de Setores seguem o padrão visual de Departamentos na web, com relevo elevado em repouso, rebaixado no filtro ativo e números de tamanho fixo. As cores de status e a composição atual do PWA permanecem.
+- **Arquivos:** `public/organization.js`, `public/operations-overview.css`.
+- **Verificação:** `node --test test/organization.test.mjs` passou (9 testes). Próximo passo: conferir a prévia web.
+
 ### Cards de Departamentos na web (em prévia)
 
 - A primeira proposta visual foi aplicada: nome em painel roxo rebaixado, gestor e setores na área elevada, status em pílula. Descrição, colaboradores e código continuam disponíveis quando houver dados. Setores e a composição atual do PWA permanecem iguais.
