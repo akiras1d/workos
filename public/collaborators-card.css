@@ -30,8 +30,8 @@ html:not(.pwa-mode) .collaborators-page .collaborator-profile-identity h3{font-s
 html:not(.pwa-mode) .collaborators-page .collaborator-profile-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0;width:100%;font-size:12px;line-height:1.3}
 html:not(.pwa-mode) .collaborators-page .collaborator-profile-fields-single{grid-template-columns:minmax(0,1fr)}
 html:not(.pwa-mode) .collaborators-page .collaborator-profile-fields:has(>div:only-child){grid-template-columns:minmax(0,1fr)}
-html:not(.pwa-mode) .collaborators-page .collaborator-profile-field{box-sizing:border-box;container-type:inline-size;display:flex;flex-direction:column;gap:5px;min-width:0;min-height:66px;margin:0;padding:9px 10px;border-radius:12px;background:hsl(var(--identity-hue) 32% 90%);box-shadow:inset 5px 6px 9px hsl(var(--identity-hue) 24% 54% / .25),inset -4px -4px 8px hsl(var(--identity-hue) 45% 98% / .8)}
-html:not(.pwa-mode) .collaborators-page .collaborator-profile-field :is(dt,dd){min-width:0;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html:not(.pwa-mode) .collaborators-page .collaborator-profile-field{box-sizing:border-box;container-type:inline-size;display:flex;flex-direction:column;gap:5px;min-width:0;min-height:66px;margin:0;padding:9px 10px;border-radius:12px;background:hsl(var(--identity-hue) 32% 90%);box-shadow:inset 5px 6px 9px hsl(var(--identity-hue) 24% 54% / .25),inset -4px -4px 8px hsl(var(--identity-hue) 45% 98% / .8);overflow:hidden}
+html:not(.pwa-mode) .collaborators-page .collaborator-profile-field :is(dt,dd){min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transform-origin:left center}
 html:not(.pwa-mode) .collaborators-page .collaborator-profile-field dt{color:var(--profile-muted);font-size:clamp(8px,6cqi,10px);font-weight:600}
 html:not(.pwa-mode) .collaborators-page .collaborator-profile-field dd{color:var(--profile-ink);font-size:clamp(8px,7cqi,12px);font-weight:750;overflow-wrap:normal}
 /* The directory's generic card hover recolors text without recoloring these inset surfaces. */

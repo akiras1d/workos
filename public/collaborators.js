@@ -7,6 +7,25 @@ const element = (tag, text, className) => {
  return node;
 };
 
+function fitInsetFieldText(gallery) {
+ if (document.documentElement?.classList.contains('pwa-mode')) return;
+ for (const text of gallery.querySelectorAll('.collaborator-profile-field dt, .collaborator-profile-field dd')) {
+  text.style.fontSize = '';
+  text.style.width = '';
+  text.style.transform = '';
+  const available = text.clientWidth;
+  if (!available || text.scrollWidth <= available) continue;
+  const natural = text.scrollWidth;
+  const base = Number.parseFloat(getComputedStyle(text).fontSize);
+  text.style.fontSize = Math.max(7, base * available / natural).toFixed(2) + 'px';
+  if (text.scrollWidth > text.clientWidth) {
+   const width = text.scrollWidth + 1;
+   text.style.width = width + 'px';
+   text.style.transform = 'scaleX(' + available / width + ')';
+  }
+ }
+}
+
 function legacyPersonCard(person) {
  const card = element('article', null, 'collaborator-card');
  const top = element('div', null, 'collaborator-card-heading');
@@ -75,7 +94,7 @@ function personCard(person,{revealPersonal}={}) {
  card.append(header,body,legacy);
  if(revealPersonal){
   const reveal=element('button','Ver dados pessoais','collaborator-guest-reveal');reveal.type='button';
-  reveal.onclick=async()=>{reveal.disabled=true;const details=await revealPersonal(person.id);reveal.disabled=false;if(details&&card.isConnected)card.replaceWith(personCard({...person,...details}));};
+  reveal.onclick=async()=>{reveal.disabled=true;const details=await revealPersonal(person.id);reveal.disabled=false;if(details&&card.isConnected){const next=personCard({...person,...details});card.replaceWith(next);if(typeof requestAnimationFrame==='function')requestAnimationFrame(()=>{if(next.isConnected)fitInsetFieldText(next)})}};
   card.append(reveal);
  }
  return card;
@@ -182,6 +201,29 @@ export function renderCollaborators({loadDirectory, now = new Date(),revealPerso
  directory.append(directoryTitle,form,chips,searchMessage,gallery,more);
  root.append(heading,overview,loadMessage,retry,directory);
 
+ const scheduleFieldFit = () => {
+  if (typeof requestAnimationFrame === 'function') requestAnimationFrame(() => {
+   if (root.isConnected) fitInsetFieldText(gallery);
+  });
+ };
+ queueMicrotask(() => {
+  if (!root.isConnected || typeof ResizeObserver === 'undefined') return;
+  let lastWidth = 0;
+  const resize = new ResizeObserver(entries => {
+   const width = entries[0]?.contentRect.width;
+   if (width && width !== lastWidth) { lastWidth = width; scheduleFieldFit(); }
+  });
+  resize.observe(gallery);
+  if (typeof MutationObserver !== 'undefined') {
+   const removal = new MutationObserver(() => {
+    if (!root.isConnected) { resize.disconnect(); removal.disconnect(); }
+   });
+   removal.observe(root.parentElement, {childList:true});
+  }
+  document.fonts?.ready.then(scheduleFieldFit);
+  scheduleFieldFit();
+ });
+
  function updateIndicatorNotice() {
   if (!selectedIndicator) return;
   const label = INDICATORS.find(([key]) => key === selectedIndicator)[1];
@@ -215,6 +257,7 @@ export function renderCollaborators({loadDirectory, now = new Date(),revealPerso
   const base = selectedIndicator === 'all' ? people : indicatorRows(people,selectedIndicator,referenceMonth);
   const matches = filterCollaborators(base,criteria);
   gallery.replaceChildren(...matches.slice(0,shown).map(person=>personCard(person,{revealPersonal})));
+  scheduleFieldFit();
   if (ready && !matches.length) gallery.append(element('p',people.length ? 'Nenhum colaborador corresponde aos critérios.' : 'Ainda não há colaboradores cadastrados.','empty'));
   resultCount.textContent = ready ? matches.length + ' de ' + people.length + ' colaboradores' : '';
   more.hidden = matches.length <= shown;
