@@ -2,6 +2,12 @@
 
 # Status do WorkOS
 
+### Departamentos: cabeçalho e indicadores na web (em prévia)
+
+- O cabeçalho de Departamentos usa a mesma superfície elevada de Colaboradores. Os três indicadores preservam a identidade visual e as cores de status, com alto relevo em repouso e baixo relevo quando selecionados, sem aumentar o número. O PWA permanece para a próxima etapa.
+- **Arquivos:** `public/organization.js`, `public/operations-overview.css`.
+- **Verificação:** `npm test` passou (120 testes). Próximo passo: conferir os temas claro e escuro na prévia web.
+
 ### Códigos diários autoemitidos (em teste)
 
 - **Fluxo:** no popup de dados protegidos, o visitante pode solicitar um código de confirmação por e-mail, informá-lo e gerar o próprio convite diário. O código de convite aparece para copiar e é usado imediatamente na consulta atual. A emissão exige confirmação do e-mail pelo Supabase Auth; nenhum token de sessão Auth é entregue ao portal.

@@ -1,12 +1,12 @@
-/* Cabeçalho de Operações compartilhado com Colaboradores na web. */
-:is(.operations-overview-page,html:not(.pwa-mode) .people-collaborators-page){
+/* Cabeçalho de Operações compartilhado com as subpáginas de Pessoas na web. */
+:is(.operations-overview-page,html:not(.pwa-mode) .people-collaborators-page,html:not(.pwa-mode) .people-departments-page){
   --occ-surface:hsl(var(--identity-hue) 18% 95%);
   --occ-border:hsl(var(--identity-hue) 16% 88%);
   --occ-ink:#263447;
   --occ-shadow:7px 8px 19px hsl(var(--identity-hue) 22% 62% / .2),-5px -5px 15px hsl(var(--identity-hue) 42% 96% / .8);
   --occ-inset:inset 3px 3px 7px hsl(var(--identity-hue) 18% 68% / .18),inset -3px -3px 7px hsl(var(--identity-hue) 42% 96% / .85);
 }
-html[data-theme="dark"] :is(.operations-overview-page,html:not(.pwa-mode) .people-collaborators-page){
+html[data-theme="dark"] :is(.operations-overview-page,html:not(.pwa-mode) .people-collaborators-page,html:not(.pwa-mode) .people-departments-page){
   --occ-surface:hsl(var(--identity-hue) 20% 14%);
   --occ-border:hsl(var(--identity-hue) 18% 23%);
   --occ-ink:#eef2fa;
@@ -27,7 +27,7 @@ html[data-theme="dark"].pwa-mode .operations-overview-page{
   --occ-shadow:0 14px 30px rgb(0 4 14 / .36),inset 0 1px rgb(255 255 255 / .16);
   --occ-inset:inset 0 1px 3px rgb(0 0 0 / .22);
 }
-:is(.operations-overview-page,html:not(.pwa-mode) .people-collaborators-page) .collaborators-heading{
+:is(.operations-overview-page,html:not(.pwa-mode) .people-collaborators-page,html:not(.pwa-mode) .people-departments-page) .collaborators-heading{
   padding:24px 28px;
   border:1px solid var(--occ-border);
   border-radius:20px;
@@ -35,8 +35,8 @@ html[data-theme="dark"].pwa-mode .operations-overview-page{
   box-shadow:var(--occ-shadow);
   color:var(--occ-ink);
 }
-:is(.operations-overview-page,html:not(.pwa-mode) .people-collaborators-page) .collaborators-heading h1{color:var(--occ-ink)}
-:is(.operations-overview-page,html:not(.pwa-mode) .people-collaborators-page) .collaborators-heading .eyebrow{color:var(--identity-text)}
+:is(.operations-overview-page,html:not(.pwa-mode) .people-collaborators-page,html:not(.pwa-mode) .people-departments-page) .collaborators-heading h1{color:var(--occ-ink)}
+:is(.operations-overview-page,html:not(.pwa-mode) .people-collaborators-page,html:not(.pwa-mode) .people-departments-page) .collaborators-heading .eyebrow{color:var(--identity-text)}
 .operations-overview-page .operations-metrics .collaborators-metric{
   min-height:136px;
   padding:20px;
@@ -92,7 +92,7 @@ html[data-theme="dark"].pwa-mode .operations-overview-page .operations-metrics .
              inset -3px -3px 9px color-mix(in srgb,var(--status-solid,var(--identity-solid)) 27%,transparent);
 }
 /* Colaboradores usa os mesmos relevos na web; aniversariantes conserva seu destaque próprio. */
-html:not(.pwa-mode) .people-collaborators-page .collaborators-metrics .collaborators-metric:not(.collaborators-metric-birthday){
+html:not(.pwa-mode) :is(.people-collaborators-page,.people-departments-page) .collaborators-metrics .collaborators-metric:not(.collaborators-metric-birthday){
   min-height:136px;
   padding:20px;
   gap:10px;
@@ -103,12 +103,14 @@ html:not(.pwa-mode) .people-collaborators-page .collaborators-metrics .collabora
   box-shadow:var(--occ-shadow);
   transition:background-color .16s,box-shadow .16s;
 }
-html:not(.pwa-mode) .people-collaborators-page .collaborators-metrics .collaborators-metric:not(.collaborators-metric-birthday)[aria-pressed="true"]{
+html:not(.pwa-mode) :is(.people-collaborators-page,.people-departments-page) .collaborators-metrics .collaborators-metric:not(.collaborators-metric-birthday)[aria-pressed="true"]{
+  padding:20px;
+  border-radius:16px;
   background:color-mix(in srgb,var(--status-bg,var(--identity-soft)) 82%,var(--status-solid,var(--identity-solid)));
   color:var(--status-ink,var(--identity-text));
   box-shadow:var(--occ-inset);
 }
-html[data-theme="dark"]:not(.pwa-mode) .people-collaborators-page .collaborators-metrics .collaborators-metric:not(.collaborators-metric-birthday)[aria-pressed="true"]{
+html[data-theme="dark"]:not(.pwa-mode) :is(.people-collaborators-page,.people-departments-page) .collaborators-metrics .collaborators-metric:not(.collaborators-metric-birthday)[aria-pressed="true"]{
   background:color-mix(in srgb,var(--status-bg,var(--occ-surface)) 80%,var(--status-solid,var(--identity-solid)));
 }
 html:not(.pwa-mode) .people-collaborators-page .collaborators-metrics .collaborators-metric-birthday:not([aria-pressed="true"]){box-shadow:var(--occ-shadow)}
@@ -129,6 +131,10 @@ html:not(.pwa-mode) .people-collaborators-page .collaborators-metrics .collabora
 .people-collaborators-page .collaborators-metric[data-indicator="Desligado"]{grid-column:4;grid-row:2}
 .people-collaborators-page .collaborators-metrics .collaborators-metric:not(.collaborators-metric-birthday) strong,
 .people-collaborators-page .collaborators-metrics .collaborators-metric:not(.collaborators-metric-birthday)[aria-pressed="true"] strong{font-size:28px;font-weight:650;letter-spacing:normal;line-height:normal}
+html:not(.pwa-mode) .people-departments-page .collaborators-metrics .collaborators-metric strong,
+html:not(.pwa-mode) .people-departments-page .collaborators-metrics .collaborators-metric[aria-pressed="true"] strong{font-size:28px;font-weight:650;letter-spacing:normal;line-height:normal}
+html:not(.pwa-mode) .people-departments-page .collaborators-metrics .collaborators-metric[data-indicator="all"]{background:var(--occ-surface);color:var(--occ-ink)}
+html:not(.pwa-mode) .people-departments-page .collaborators-metrics .collaborators-metric[data-indicator="all"][aria-pressed="true"]{background:color-mix(in srgb,var(--occ-surface) 82%,var(--identity-solid));box-shadow:var(--occ-inset)}
 .people-collaborators-page .collaborators-metrics .collaborators-metric[data-indicator="all"]{
   background:var(--occ-surface);
   color:var(--occ-ink);
