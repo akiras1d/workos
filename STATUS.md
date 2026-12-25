@@ -9,6 +9,7 @@
 - O breadcrumb `PESSOAS / SETORES` foi removido de dentro dos cards; o status fica alinhado à direita no rodapé.
 - O espaço do breadcrumb recebeu uma pílula elevada com o texto rebaixado `Colaboradores`, sem símbolo; o status permanece à direita.
 - A pílula agora é um botão: abre e fecha um dropdown com os colaboradores vinculados ou um estado vazio, anuncia `aria-expanded` e fica em baixo relevo quando aberta. O texto conserva o efeito esculpido.
+- O dropdown passou a ficar ancorado abaixo da pílula, fora do fluxo do card, preservando a posição do botão. O painel usa superfície rebaixada e transições suaves de opacidade e posição; `aria-hidden` e `inert` acompanham o estado.
 - **Arquivos:** `public/organization.js`, `public/sectors-card.css`, `public/index.html`, `test/organization.test.mjs`.
 - **Verificação:** `npm test` passou (122 testes). Próximo passo: conferir a prévia web nos temas claro e escuro.
 

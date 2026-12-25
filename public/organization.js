@@ -44,16 +44,19 @@ function sectorCard(row,conf) {
  const collaborators=E('button',null,'sector-card-collaborators');collaborators.type='button';
  collaborators.append(E('span','Colaboradores','sector-card-collaborators-label'));
  const panel=E('div',null,'sector-card-collaborators-panel');
- panel.id='sector-collaborators-'+String(row.id).replace(/[^a-zA-Z0-9_-]/g,'');panel.hidden=true;
+ panel.id='sector-collaborators-'+String(row.id).replace(/[^a-zA-Z0-9_-]/g,'');panel.inert=true;
+ panel.setAttribute('aria-hidden','true');node.setAttribute('data-dropdown-open','false');
  collaborators.setAttribute('aria-controls',panel.id);collaborators.setAttribute('aria-expanded','false');
- collaborators.onclick=()=>{panel.hidden=!panel.hidden;collaborators.setAttribute('aria-expanded',String(!panel.hidden));};
- const closeOnEscape=event=>{if(event.key==='Escape'&&!panel.hidden){panel.hidden=true;collaborators.setAttribute('aria-expanded','false');collaborators.focus();}};
+ let open=false;
+ const setOpen=value=>{open=value;panel.inert=!open;panel.setAttribute('aria-hidden',String(!open));collaborators.setAttribute('aria-expanded',String(open));node.setAttribute('data-dropdown-open',String(open));};
+ collaborators.onclick=()=>setOpen(!open);
+ const closeOnEscape=event=>{if(event.key==='Escape'){setOpen(false);collaborators.focus();}};
  collaborators.onkeydown=closeOnEscape;panel.onkeydown=closeOnEscape;
  if(row.collaborators.length){const list=E('ul');for(const person of row.collaborators)list.append(E('li',person));panel.append(list);}
  else panel.append(E('p','Nenhum colaborador vinculado.'));
- footer.append(collaborators);
+ footer.append(collaborators,panel);
  if(row.status){const status=E('span',row.status,'collaborator-status sector-card-status');status.setAttribute('data-status',row.status);footer.append(status);}
- content.append(heading,fields,footer,panel);
+ content.append(heading,fields,footer);
  if(row.description)content.append(E('p',row.description,'sector-card-note'));
  node.append(id,content);
  return node;

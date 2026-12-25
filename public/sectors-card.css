@@ -1,12 +1,13 @@
 /* Estudo editorial dos cards de Setores na interface web. */
 html:not(.pwa-mode) .people-sectors-page .collaborators-gallery{grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr));gap:20px}
 html:not(.pwa-mode) .people-sectors-page .sector-card{
-  display:grid;grid-template-columns:clamp(92px,24%,135px) minmax(0,1fr);gap:16px;align-items:stretch;
+  position:relative;display:grid;grid-template-columns:clamp(92px,24%,135px) minmax(0,1fr);gap:16px;align-items:stretch;
   min-width:0;min-height:305px;padding:18px;border:1px solid hsl(var(--identity-hue) 40% 96% / .85);border-radius:26px;
   background:hsl(var(--identity-hue) 36% 91%);color:#261c3f;
   box-shadow:9px 12px 24px hsl(var(--identity-hue) 24% 48% / .22),-7px -7px 18px hsl(var(--identity-hue) 48% 98% / .75);
-  transform:none;overflow:hidden;
+  transform:none;overflow:visible;
 }
+html:not(.pwa-mode) .people-sectors-page .sector-card[data-dropdown-open=true]{z-index:5}
 html:not(.pwa-mode) .people-sectors-page .sector-card:hover{
   border-color:hsl(var(--identity-hue) 40% 96% / .85);background:hsl(var(--identity-hue) 36% 91%);color:#261c3f;
   box-shadow:9px 12px 24px hsl(var(--identity-hue) 24% 48% / .22),-7px -7px 18px hsl(var(--identity-hue) 48% 98% / .75);transform:none;
@@ -43,7 +44,7 @@ html:not(.pwa-mode) .people-sectors-page .sector-card-copy{display:grid;gap:2px;
 html:not(.pwa-mode) .people-sectors-page .sector-card-label{color:var(--identity-text);font-size:10px;font-weight:750;letter-spacing:.045em;text-transform:uppercase}
 html:not(.pwa-mode) .people-sectors-page .sector-card-copy strong{color:#271741;font-size:14px;line-height:1.25;overflow-wrap:anywhere}
 html:not(.pwa-mode) .people-sectors-page .sector-card:hover .sector-card-copy strong{color:#271741}
-html:not(.pwa-mode) .people-sectors-page .sector-card-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;margin-top:auto}
+html:not(.pwa-mode) .people-sectors-page .sector-card-footer{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;margin-top:auto}
 html:not(.pwa-mode) .people-sectors-page .sector-card-collaborators{
   display:inline-flex;align-items:center;gap:7px;min-width:0;padding:7px 11px;border:1px solid hsl(var(--identity-hue) 40% 98% / .8);border-radius:999px;cursor:pointer;
   background:hsl(var(--identity-hue) 36% 94%);color:var(--identity-text);
@@ -52,8 +53,15 @@ html:not(.pwa-mode) .people-sectors-page .sector-card-collaborators{
 }
 html:not(.pwa-mode) .people-sectors-page .sector-card-collaborators-label{font-size:11px;font-weight:750;white-space:nowrap;text-shadow:-1px -1px 1px hsl(var(--identity-hue) 35% 30% / .45),1px 1px 1px hsl(var(--identity-hue) 50% 100% / .9)}
 html:not(.pwa-mode) .people-sectors-page .sector-card-collaborators[aria-expanded=true]{background:hsl(var(--identity-hue) 35% 90%);box-shadow:inset 3px 4px 7px hsl(var(--identity-hue) 28% 48% / .3),inset -2px -2px 6px hsl(var(--identity-hue) 48% 99% / .82)}
-html:not(.pwa-mode) .people-sectors-page .sector-card-collaborators-panel[hidden]{display:none!important}
-html:not(.pwa-mode) .people-sectors-page .sector-card-collaborators-panel{padding:10px 12px;border:1px solid hsl(var(--identity-hue) 32% 86%);border-radius:13px;background:hsl(var(--identity-hue) 30% 96%);color:#271741;font-size:12px;line-height:1.5;box-shadow:0 5px 12px hsl(var(--identity-hue) 25% 45% / .16)}
+html:not(.pwa-mode) .people-sectors-page .sector-card-collaborators-panel{
+  position:absolute;z-index:6;top:calc(100% + 10px);left:0;width:min(280px,calc(100vw - 64px));box-sizing:border-box;
+  padding:13px 15px;border:1px solid hsl(var(--identity-hue) 35% 97% / .8);border-radius:15px;
+  background:hsl(var(--identity-hue) 31% 91%);color:#271741;font-size:12px;line-height:1.5;
+  box-shadow:inset 5px 6px 12px hsl(var(--identity-hue) 27% 49% / .28),inset -4px -4px 9px hsl(var(--identity-hue) 48% 99% / .82),0 8px 18px hsl(var(--identity-hue) 25% 45% / .14);
+  visibility:hidden;opacity:0;pointer-events:none;transform:translateY(-7px) scale(.98);transform-origin:top left;
+  transition:opacity .28s ease,transform .34s cubic-bezier(.2,.75,.2,1),visibility 0s linear .34s;
+}
+html:not(.pwa-mode) .people-sectors-page .sector-card-collaborators-panel[aria-hidden=false]{visibility:visible;opacity:1;pointer-events:auto;transform:translateY(0) scale(1);transition:opacity .28s ease,transform .34s cubic-bezier(.2,.75,.2,1),visibility 0s}
 html:not(.pwa-mode) .people-sectors-page .sector-card-collaborators-panel ul{margin:0;padding-left:18px}
 html:not(.pwa-mode) .people-sectors-page .sector-card-collaborators-panel li+li{margin-top:4px}
 html:not(.pwa-mode) .people-sectors-page .sector-card-collaborators-panel p{margin:0}
@@ -80,8 +88,8 @@ html[data-theme=dark]:not(.pwa-mode) .people-sectors-page .sector-card-note{colo
 html[data-theme=dark]:not(.pwa-mode) .people-sectors-page .sector-card-collaborators{border-color:hsl(var(--identity-hue) 25% 30%);background:hsl(var(--identity-hue) 23% 24%);box-shadow:3px 4px 8px rgb(0 0 0 / .3),-2px -2px 6px hsl(var(--identity-hue) 28% 35% / .2)}
 html[data-theme=dark]:not(.pwa-mode) .people-sectors-page .sector-card-collaborators-label{text-shadow:-1px -1px 1px rgb(0 0 0 / .75),1px 1px 1px hsl(var(--identity-hue) 40% 43% / .7)}
 html[data-theme=dark]:not(.pwa-mode) .people-sectors-page .sector-card-collaborators[aria-expanded=true]{background:hsl(var(--identity-hue) 22% 19%);box-shadow:inset 3px 4px 7px rgb(0 0 0 / .55),inset -2px -2px 6px hsl(var(--identity-hue) 28% 35% / .25)}
-html[data-theme=dark]:not(.pwa-mode) .people-sectors-page .sector-card-collaborators-panel{border-color:hsl(var(--identity-hue) 25% 29%);background:hsl(var(--identity-hue) 23% 22%);color:#eef0fa;box-shadow:0 6px 14px rgb(0 0 0 / .28)}
+html[data-theme=dark]:not(.pwa-mode) .people-sectors-page .sector-card-collaborators-panel{border-color:hsl(var(--identity-hue) 25% 29%);background:hsl(var(--identity-hue) 23% 22%);color:#eef0fa;box-shadow:inset 5px 6px 12px rgb(0 0 0 / .48),inset -3px -3px 8px hsl(var(--identity-hue) 27% 37% / .25),0 8px 18px rgb(0 0 0 / .22)}
 html[data-theme=dark]:not(.pwa-mode) .people-sectors-page .sector-card-status{border-color:#355644;background:#234735;color:#a8e0b9;box-shadow:3px 4px 8px rgb(0 0 0 / .3),-2px -2px 6px hsl(var(--identity-hue) 28% 35% / .2)}
 html[data-theme=dark]:not(.pwa-mode) .people-sectors-page .sector-card-status:is([data-status=Inativo],[data-status=Inativa]){border-color:#4d4d50;background:#303032;color:#d0d0d2}
 @media(max-width:560px){html:not(.pwa-mode) .people-sectors-page .sector-card{grid-template-columns:72px minmax(0,1fr);gap:12px;min-height:0;padding:12px}html:not(.pwa-mode) .people-sectors-page .sector-card-id span{font-size:42px}html:not(.pwa-mode) .people-sectors-page .sector-card-footer{flex-wrap:wrap}}
-@media(prefers-reduced-motion:reduce){html:not(.pwa-mode) .people-sectors-page .sector-card-collaborators{transition:none}}
+@media(prefers-reduced-motion:reduce){html:not(.pwa-mode) .people-sectors-page :is(.sector-card-collaborators,.sector-card-collaborators-panel){transition:none}}

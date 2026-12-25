@@ -77,10 +77,10 @@ test('organization cards use distinct web layouts and preserve the PWA layout',a
  assert.match(sectorGallery.children[1].textContent,/Colaboradores/);
  const button=find(sectorGallery.children[1],n=>n.className==='sector-card-collaborators');
  const panel=find(sectorGallery.children[1],n=>n.className==='sector-card-collaborators-panel');
- assert.equal(button.tag,'button');assert.equal(button.attrs['aria-expanded'],'false');assert.equal(panel.hidden,true);
- button.onclick();assert.equal(button.attrs['aria-expanded'],'true');assert.equal(panel.hidden,false);assert.match(panel.textContent,/Ágata Silva/);
- button.onkeydown({key:'Escape'});assert.equal(button.attrs['aria-expanded'],'false');assert.equal(panel.hidden,true);
- button.onclick();assert.equal(button.attrs['aria-expanded'],'true');button.onclick();assert.equal(panel.hidden,true);
+ assert.equal(button.tag,'button');assert.equal(button.attrs['aria-expanded'],'false');assert.equal(panel.attrs['aria-hidden'],'true');assert.equal(panel.inert,true);
+ button.onclick();assert.equal(button.attrs['aria-expanded'],'true');assert.equal(panel.attrs['aria-hidden'],'false');assert.equal(panel.inert,false);assert.match(panel.textContent,/Ágata Silva/);
+ button.onkeydown({key:'Escape'});assert.equal(button.attrs['aria-expanded'],'false');assert.equal(panel.attrs['aria-hidden'],'true');assert.equal(panel.inert,true);
+ button.onclick();assert.equal(button.attrs['aria-expanded'],'true');button.onclick();assert.equal(panel.attrs['aria-hidden'],'true');
  const emptyPanel=find(sectorGallery.children[0],n=>n.className==='sector-card-collaborators-panel');
  assert.match(emptyPanel.textContent,/Nenhum colaborador vinculado/);
  const pwaDepartments=render('departamento');
