@@ -75,6 +75,14 @@ test('organization cards use distinct web layouts and preserve the PWA layout',a
  assert.match(sectorGallery.children[1].textContent,/Suporte.*Ágata Silva.*Operações.*Ativo/);
  assert.doesNotMatch(sectorGallery.children[1].textContent,/PESSOAS \/ SETORES/);
  assert.match(sectorGallery.children[1].textContent,/Colaboradores/);
+ const button=find(sectorGallery.children[1],n=>n.className==='sector-card-collaborators');
+ const panel=find(sectorGallery.children[1],n=>n.className==='sector-card-collaborators-panel');
+ assert.equal(button.tag,'button');assert.equal(button.attrs['aria-expanded'],'false');assert.equal(panel.hidden,true);
+ button.onclick();assert.equal(button.attrs['aria-expanded'],'true');assert.equal(panel.hidden,false);assert.match(panel.textContent,/Ágata Silva/);
+ button.onkeydown({key:'Escape'});assert.equal(button.attrs['aria-expanded'],'false');assert.equal(panel.hidden,true);
+ button.onclick();assert.equal(button.attrs['aria-expanded'],'true');button.onclick();assert.equal(panel.hidden,true);
+ const emptyPanel=find(sectorGallery.children[0],n=>n.className==='sector-card-collaborators-panel');
+ assert.match(emptyPanel.textContent,/Nenhum colaborador vinculado/);
  const pwaDepartments=render('departamento');
  document.documentElement={classList:{contains:token=>token==='pwa-mode'}};await settle();
  const pwaGallery=find(pwaDepartments,n=>n.className==='collaborators-gallery');
