@@ -41,6 +41,9 @@ function sectorCard(row,conf) {
   field.append(icon,copy);fields.append(field);
  }
  const footer=E('div',null,'sector-card-footer');
+ const collaborators=E('span',null,'sector-card-collaborators');
+ collaborators.append(E('span','Colaboradores','sector-card-collaborators-label'));
+ footer.append(collaborators);
  if(row.status){const status=E('span',row.status,'collaborator-status sector-card-status');status.setAttribute('data-status',row.status);footer.append(status);}
  content.append(heading,fields,footer);
  if(row.description)content.append(E('p',row.description,'sector-card-note'));
