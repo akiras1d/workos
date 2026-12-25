@@ -1,4 +1,5 @@
 html.pwa-mode #sidebar .notion-nav{display:none}
+#sidebar .notion-nav[hidden]{display:none!important}
 html:not(.pwa-mode) #sidebar{overflow-y:auto}
 html:not(.pwa-mode) #sidebar .notion-nav{--notion-ink:var(--identity-text);margin:15px 0 18px;display:grid;gap:10px;color:var(--notion-ink)}
 html:not(.pwa-mode) #sidebar .notion-nav-heading{display:flex;align-items:center;justify-content:center;text-align:center;gap:10px;min-height:48px;padding:9px 12px;border:1px solid hsl(var(--identity-hue) 18% 83%);border-radius:12px;background:hsl(var(--identity-hue) 18% 92%);box-shadow:5px 6px 12px hsl(var(--identity-hue) 24% 59% / .22),-4px -4px 10px hsl(var(--identity-hue) 42% 97% / .75);font:750 13px Manrope,system-ui}

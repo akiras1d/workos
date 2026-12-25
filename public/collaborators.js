@@ -33,7 +33,7 @@ function legacyPersonCard(person) {
  return card;
 }
 
-function personCard(person) {
+function personCard(person,{revealPersonal}={}) {
  const card = element('article', null, 'collaborator-card collaborator-profile-card');
  const header = element('div', null, 'collaborator-profile-header');
  if (person.status) {
@@ -73,10 +73,15 @@ function personCard(person) {
  const body = element('div', null, 'collaborator-profile-body'); body.append(identity,details);
  const legacy = legacyPersonCard(person); legacy.className += ' collaborator-profile-legacy';
  card.append(header,body,legacy);
+ if(revealPersonal){
+  const reveal=element('button','Ver dados pessoais','collaborator-guest-reveal');reveal.type='button';
+  reveal.onclick=async()=>{reveal.disabled=true;const details=await revealPersonal(person.id);reveal.disabled=false;if(details&&card.isConnected)card.replaceWith(personCard({...person,...details}));};
+  card.append(reveal);
+ }
  return card;
 }
 
-export function renderCollaborators({loadDirectory, now = new Date()}) {
+export function renderCollaborators({loadDirectory, now = new Date(),revealPersonal=null}) {
  const root = element('section', null, 'collaborators-page people-collaborators-page');
  const heading = element('div', null, 'collaborators-heading');
  const title = element('div');
@@ -198,7 +203,7 @@ export function renderCollaborators({loadDirectory, now = new Date()}) {
    if (key === 'birthday') {
     const count = available ? indicatorRows(people,key,referenceMonth).length : 0;
     birthdayQuarter.textContent = quarter + 'º trimestre de ' + referenceYear;
-    birthdayNote.textContent = available ? count + ' de ' + people.length + ' colaboradores' : 'Aguardando sincronização';
+    birthdayNote.textContent = available ? count + ' de ' + people.length + ' colaboradores' : revealPersonal?'Dados protegidos':'Aguardando sincronização';
     birthdayFill.setAttribute('style', 'width:' + (people.length ? count / people.length * 100 : 0) + '%');
    }
   }
@@ -209,7 +214,7 @@ export function renderCollaborators({loadDirectory, now = new Date()}) {
  function renderGallery() {
   const base = selectedIndicator === 'all' ? people : indicatorRows(people,selectedIndicator,referenceMonth);
   const matches = filterCollaborators(base,criteria);
-  gallery.replaceChildren(...matches.slice(0,shown).map(personCard));
+  gallery.replaceChildren(...matches.slice(0,shown).map(person=>personCard(person,{revealPersonal})));
   if (ready && !matches.length) gallery.append(element('p',people.length ? 'Nenhum colaborador corresponde aos critérios.' : 'Ainda não há colaboradores cadastrados.','empty'));
   resultCount.textContent = ready ? matches.length + ' de ' + people.length + ' colaboradores' : '';
   more.hidden = matches.length <= shown;
