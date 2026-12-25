@@ -6,6 +6,7 @@
 
 - A composição editorial reservada para Setores foi aplicada: ID numérico em Anton esculpida no painel lateral, nome em destaque, responsável e departamento em campos rebaixados, status em pílula. O prefixo `SET-` não aparece no painel; o código original continua na busca e no rótulo acessível. Descrição e colaboradores continuam visíveis quando houver dados. PWA e cards de Departamentos preservados.
 - O painel lateral agora extrai somente os dígitos finais de códigos como `SET-1` e `ID 19`; o texto `ID` não aparece visualmente.
+- O breadcrumb `PESSOAS / SETORES` foi removido de dentro dos cards; o status fica alinhado à direita no rodapé.
 - **Arquivos:** `public/organization.js`, `public/sectors-card.css`, `public/index.html`, `test/organization.test.mjs`.
 - **Verificação:** `npm test` passou (122 testes). Próximo passo: conferir a prévia web nos temas claro e escuro.
 

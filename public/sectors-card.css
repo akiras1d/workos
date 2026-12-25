@@ -43,8 +43,7 @@ html:not(.pwa-mode) .people-sectors-page .sector-card-copy{display:grid;gap:2px;
 html:not(.pwa-mode) .people-sectors-page .sector-card-label{color:var(--identity-text);font-size:10px;font-weight:750;letter-spacing:.045em;text-transform:uppercase}
 html:not(.pwa-mode) .people-sectors-page .sector-card-copy strong{color:#271741;font-size:14px;line-height:1.25;overflow-wrap:anywhere}
 html:not(.pwa-mode) .people-sectors-page .sector-card:hover .sector-card-copy strong{color:#271741}
-html:not(.pwa-mode) .people-sectors-page .sector-card-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;margin-top:auto}
-html:not(.pwa-mode) .people-sectors-page .sector-card-path{color:var(--identity-text);font-size:9px;font-weight:750;letter-spacing:.08em}
+html:not(.pwa-mode) .people-sectors-page .sector-card-footer{display:flex;align-items:center;justify-content:flex-end;gap:8px;min-width:0;margin-top:auto}
 html:not(.pwa-mode) .people-sectors-page .sector-card-status{
   display:inline-flex;align-items:center;gap:6px;flex:none;padding:7px 10px;border:1px solid hsl(var(--identity-hue) 40% 98% / .8);border-radius:999px;
   background:#e8f7eb;color:#1a603b;font-size:11px;font-weight:750;

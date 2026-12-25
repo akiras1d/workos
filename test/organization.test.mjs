@@ -73,6 +73,7 @@ test('organization cards use distinct web layouts and preserve the PWA layout',a
  assert.equal(sectorGallery.children[1].children[0].textContent,'1');
  assert.equal(sectorGallery.children[1].children[0].attrs['aria-label'],'ID SET-1');
  assert.match(sectorGallery.children[1].textContent,/Suporte.*Ágata Silva.*Operações.*Ativo/);
+ assert.doesNotMatch(sectorGallery.children[1].textContent,/PESSOAS \/ SETORES/);
  const pwaDepartments=render('departamento');
  document.documentElement={classList:{contains:token=>token==='pwa-mode'}};await settle();
  const pwaGallery=find(pwaDepartments,n=>n.className==='collaborators-gallery');

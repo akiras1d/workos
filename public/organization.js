@@ -41,7 +41,6 @@ function sectorCard(row,conf) {
   field.append(icon,copy);fields.append(field);
  }
  const footer=E('div',null,'sector-card-footer');
- footer.append(E('span','PESSOAS / SETORES','sector-card-path'));
  if(row.status){const status=E('span',row.status,'collaborator-status sector-card-status');status.setAttribute('data-status',row.status);footer.append(status);}
  content.append(heading,fields,footer);
  if(row.description)content.append(E('p',row.description,'sector-card-note'));
