@@ -2,7 +2,15 @@
 
 # Status do WorkOS
 
-### Entrada como visitante (em preparação)
+### Códigos diários autoemitidos (em teste)
+
+- **Fluxo:** no popup de dados protegidos, o visitante pode solicitar um código de confirmação por e-mail, informá-lo e gerar o próprio convite diário. O código de convite aparece para copiar e é usado imediatamente na consulta atual. A emissão exige confirmação do e-mail pelo Supabase Auth; nenhum token de sessão Auth é entregue ao portal.
+- **Limites:** a migração `017_self_service_guest_invites.sql` associa o convite ao e-mail confirmado, mantém uma única janela de 24 horas mesmo após reemissões, revoga o código anterior e limita a cinco emissões nessa janela. A função `workos-guest-invite` usa o código de e-mail uma vez e emite o convite pelo RPC reservado ao serviço.
+- **Dependência de entrega:** o proprietário escolheu uma conta Gmail dedicada para SMTP, pois não possui domínio próprio. As configurações e o teste estão descritos em `docs/codigo-diario-email.md`. O navegador do agente encontrou uma tela de login no painel Supabase, então o SMTP e os modelos **Magic link or OTP** e **Confirm sign up** com `{{ .Token }}` ainda não puderam ser verificados. O envio real de e-mail e a confirmação ponta a ponta permanecem pendentes.
+- **Arquivos:** `public/app.js`, `public/guest-access.js`, `public/guest-access.css`, `supabase/017_self_service_guest_invites.sql`, `supabase/functions/workos-guest-invite/` e `test/guest-invite.test.mjs`.
+- **Verificação:** `npm test` passou (120 testes), incluindo a emissão simulada do convite pelo popup, e a Edge Function rejeitou um OTP inválido no ambiente real. A migração 017 foi aplicada no Supabase, com emissão permitida somente para `service_role`, e a função `workos-guest-invite` está ativa. A entrega real do e-mail depende da configuração indicada acima.
+
+### Entrada como visitante (publicada)
 
 - **Acesso a dados sensíveis:** a consulta pública de diretórios omite telefone, aniversário, residência e matrícula de colaboradores, além de IP, MAC, portas, localização, link e credenciais de equipamentos. A página “Credenciais e configurações” continua na navegação, mas seus blocos exigem convite; outras páginas podem ser cadastradas em `workos_protected_pages`. A Edge Function `workos-guest-reveal` exige código de convite individual para devolver apenas o registro ou página solicitado. O código tem validade máxima de 24 horas, é armazenado como hash no banco e pode ser revogado. Após a primeira confirmação, o navegador guarda o código localmente até o vencimento e o reutiliza nas consultas protegidas, com validação no servidor a cada consulta. Sair da conta apaga o acesso local.
 - **Seletor de entrada:** o card de login alterna entre Pessoal e Visitante por uma pílula com estado rebaixado para o modo ativo. O formulário de visitante oferece apenas nome opcional; quando informado, ele aparece no cabeçalho durante a sessão. O nome é apagado ao sair.
