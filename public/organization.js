@@ -38,7 +38,7 @@ function card(row,conf) {
 }
 export function renderOrganization({kind,loadDirectory}) {
  const conf=ORGANIZATIONS[kind],plural=conf.title.toLocaleLowerCase('pt-BR');
- const root=E('section',null,`collaborators-page organization-page${kind==='departamento'?' people-departments-page':''}`);
+ const root=E('section',null,`collaborators-page organization-page ${kind==='departamento'?'people-departments-page':'people-sectors-page'}`);
  const heading=E('div',null,'collaborators-heading'),title=E('div');
  title.append(E('span','PESSOAS','eyebrow'),E('h1',conf.title));heading.append(title);
  const overview=E('section'),overviewTitle=E('div',null,'collaborators-section-title');
