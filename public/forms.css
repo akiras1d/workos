@@ -4,11 +4,17 @@
 .login-card label{margin:19px 0 8px;color:inherit}
 .login-card input{min-height:50px;border-radius:12px}
 .login-card .primary{min-height:50px;border-radius:12px;align-items:center}
-.login-card .visitor-enter{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;margin-top:15px;padding:11px 15px;border:1px solid var(--identity-border);border-radius:12px;background:var(--identity-soft);color:var(--identity-text);font:700 13px 'DM Sans',system-ui;cursor:pointer}
-html:not(.pwa-mode) .login-card .visitor-enter{box-shadow:4px 5px 11px hsl(var(--identity-hue) 24% 58% / .23),-3px -3px 9px hsl(var(--identity-hue) 42% 97% / .76)}
-html[data-theme="dark"]:not(.pwa-mode) .login-card .visitor-enter{box-shadow:4px 5px 11px rgb(0 0 0 / .32),-3px -3px 9px hsl(var(--identity-hue) 20% 29% / .3)}
-html.pwa-mode .login-card .visitor-enter{background:hsl(var(--identity-hue) 40% 94% / .34);border-color:hsl(var(--identity-hue) 40% 98% / .62);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
-html[data-theme="dark"].pwa-mode .login-card .visitor-enter{background:hsl(var(--identity-hue) 28% 30% / .28);border-color:hsl(var(--identity-hue) 35% 75% / .28)}
+.login-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.login-card-top .eyebrow{padding-top:16px;font-size:10px;letter-spacing:1.3px;line-height:1.4}
+.login-mode{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;flex:none;padding:4px;border-radius:999px;border:1px solid var(--identity-border);background:var(--identity-soft);box-shadow:5px 6px 12px hsl(var(--identity-hue) 25% 48% / .23),-4px -4px 11px hsl(var(--identity-hue) 38% 99% / .78)}
+.login-mode button{position:relative;min-width:76px;min-height:36px;border:0;border-radius:999px;background:transparent;color:var(--identity-text);font:700 11px 'DM Sans',system-ui;cursor:pointer;text-shadow:0 1px 1px hsl(var(--identity-hue) 32% 100% / .9),0 -1px 1px hsl(var(--identity-hue) 32% 24% / .48);box-shadow:3px 3px 7px hsl(var(--identity-hue) 25% 50% / .22),-2px -2px 6px hsl(var(--identity-hue) 40% 100% / .7);transition:box-shadow .22s ease,background .22s ease,transform .22s ease}
+.login-mode button+button::before{content:"";position:absolute;left:-4px;top:8px;bottom:8px;width:1px;background:var(--identity-border)}
+.login-mode button[aria-pressed="true"]{background:color-mix(in srgb,var(--identity-soft) 70%,var(--identity-solid) 8%);box-shadow:inset 3px 3px 7px hsl(var(--identity-hue) 25% 45% / .32),inset -2px -2px 6px hsl(var(--identity-hue) 42% 100% / .66)}
+.login-mode button:hover{transform:translateY(-1px)}
+.login-card .field-optional{font-weight:400;opacity:.7}
+html[data-theme="dark"] .login-mode{box-shadow:5px 6px 12px rgb(0 0 0 / .38),-3px -3px 9px hsl(var(--identity-hue) 25% 38% / .35)}
+html[data-theme="dark"] .login-mode button{color:var(--identity-pale);text-shadow:0 1px 1px hsl(var(--identity-hue) 20% 50% / .44),0 -1px 1px rgb(0 0 0 / .8);box-shadow:3px 3px 8px rgb(0 0 0 / .32),-2px -2px 7px hsl(var(--identity-hue) 25% 35% / .3)}
+html[data-theme="dark"] .login-mode button[aria-pressed="true"]{box-shadow:inset 3px 3px 8px rgb(0 0 0 / .5),inset -2px -2px 7px hsl(var(--identity-hue) 25% 42% / .25)}
 .login-card :is(input,button):focus-visible,.workos-form--internal :is(input,select,textarea,button):focus-visible{outline:2px solid var(--identity-solid);outline-offset:3px}
 
 /* Web: raised login surface and sculpted internal form groups. */
@@ -47,4 +53,5 @@ html.pwa-mode .workos-form--internal .primary{box-shadow:0 8px 20px var(--identi
 .workos-form-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
 .workos-form-actions .primary{width:auto;min-height:48px;margin:0}
 @media(max-width:650px){.login-card{width:min(100%,440px)}.workos-form-grid{grid-template-columns:1fr}.workos-form-actions .primary{width:100%}}
+@media(max-width:400px){.login-card-top{flex-direction:column-reverse;align-items:flex-end}.login-card-top .eyebrow{align-self:flex-start;padding-top:4px}.login-mode button{min-width:74px}}
 @media print{html.pwa-mode :is(.login-card,.workos-form--internal){-webkit-backdrop-filter:none;backdrop-filter:none}}
