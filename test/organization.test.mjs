@@ -75,6 +75,13 @@ test('department cards use the new layout without changing sector cards',async()
  const pwaGallery=find(pwaDepartments,n=>n.className==='collaborators-gallery');
  assert.equal(pwaGallery.children[0].className,'collaborator-card');
 });
+test('SAC is displayed as Sac in department cards',async()=>{
+ const sac={kind:'departamento',notion_id:'sac',name:'SAC',status:'Ativo',profile:{version:1}};
+ const root=render('departamento',async()=>({readyTypes:['departamento'],rows:[sac]}));await settle();
+ const gallery=find(root,n=>n.className==='collaborators-gallery');
+ assert.equal(gallery.children[0].children[0].textContent,'Sac');
+ assert.equal(organizationRows({readyTypes:['departamento'],rows:[sac]},'departamento')[0].name,'SAC');
+});
 test('loading, pending, retry, empty, legacy and pagination remain distinct',async()=>{
  let calls=0;const root=render('setor',async()=>{if(++calls===1)throw Error('Offline');return {rows:[],readyTypes:['setor']};});await settle();
  assert.match(root.textContent,/Offline/);await find(root,n=>n.text==='Tentar novamente').onclick();assert.match(root.textContent,/Ainda não há setores cadastrados/);

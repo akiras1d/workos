@@ -5,7 +5,7 @@ const departmentIcon={manager:'<svg viewBox="0 0 24 24" fill="none" stroke="curr
 function departmentCard(row,conf) {
  const node=E('article',null,'collaborator-card department-card');
  const name=E('div',null,'department-card-name');
- name.append(E('h3',row.name));
+ name.append(E('h3',/^sac$/i.test(row.name.trim())?'Sac':row.name));
  const details=E('div',null,'department-card-details');
  const rows=E('div',null,'department-card-rows');
  for(const [key,label,items] of [['manager',conf.manager,row.manager],['related',conf.related,row.related]]) {
