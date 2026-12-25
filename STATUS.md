@@ -5,6 +5,7 @@
 ### Cards de Setores na web (em prévia)
 
 - A composição editorial reservada para Setores foi aplicada: ID numérico em Anton esculpida no painel lateral, nome em destaque, responsável e departamento em campos rebaixados, status em pílula. O prefixo `SET-` não aparece no painel; o código original continua na busca e no rótulo acessível. Descrição e colaboradores continuam visíveis quando houver dados. PWA e cards de Departamentos preservados.
+- O painel lateral agora extrai somente os dígitos finais de códigos como `SET-1` e `ID 19`; o texto `ID` não aparece visualmente.
 - **Arquivos:** `public/organization.js`, `public/sectors-card.css`, `public/index.html`, `test/organization.test.mjs`.
 - **Verificação:** `npm test` passou (122 testes). Próximo passo: conferir a prévia web nos temas claro e escuro.
 

@@ -82,6 +82,13 @@ test('organization cards use distinct web layouts and preserve the PWA layout',a
  const pwaSectorGallery=find(pwaSectors,n=>n.className==='collaborators-gallery');
  assert.equal(pwaSectorGallery.children[0].className,'collaborator-card');
 });
+test('sector card displays only the numeric suffix of an ID code',async()=>{
+ const rows=[{kind:'setor',notion_id:'id19',name:'Atendimento',code:'ID 19',profile:{version:1}}];
+ const root=render('setor',async()=>({readyTypes:['setor'],rows}));await settle();
+ const gallery=find(root,n=>n.className==='collaborators-gallery');
+ assert.equal(gallery.children[0].children[0].textContent,'19');
+ assert.equal(organizationRows({readyTypes:['setor'],rows},'setor')[0].code,'ID 19');
+});
 test('SAC is displayed as Sac in department cards',async()=>{
  const sac={kind:'departamento',notion_id:'sac',name:'SAC',status:'Ativo',profile:{version:1}};
  const root=render('departamento',async()=>({readyTypes:['departamento'],rows:[sac]}));await settle();

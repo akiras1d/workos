@@ -26,7 +26,7 @@ function departmentCard(row,conf) {
 function sectorCard(row,conf) {
  const node=E('article',null,'collaborator-card sector-card');
  const id=E('div',null,'sector-card-id');
- const number=/^(?:SET-)?(\d+)$/i.exec(row.code.trim())?.[1]??(row.code.trim()||'—');
+ const number=/(\d+)$/.exec(row.code.trim())?.[1]??'—';
  id.setAttribute('aria-label',row.code?`ID ${row.code}`:'ID não informado');
  id.append(E('span',number));
  const content=E('div',null,'sector-card-content');
