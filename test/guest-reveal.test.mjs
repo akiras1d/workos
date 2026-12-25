@@ -27,7 +27,7 @@ test('guest reveal returns only one approved equipment record after invite valid
  };
  const response=await handler(fetchImpl)(request());
  assert.equal(response.status,200);
- assert.deepEqual(await response.json(),{record:{id,login:'operator',password:'example',ip:'10.0.0.1',mac:'',ssh:'',accessPort:'',location:'',link:''}});
+ assert.deepEqual(await response.json(),{access_expires_at:'2099-01-01T00:00:00Z',record:{id,login:'operator',password:'example',ip:'10.0.0.1',mac:'',ssh:'',accessPort:'',location:'',link:''}});
  assert.equal(paths.filter(path=>path.includes('workos_directory')).length,1);
  assert.ok(paths.every(path=>!path.includes(code)));
 });
@@ -49,7 +49,7 @@ test('page reveal reads blocks only after the visibility and protection checks',
  };
  const result=await handler(fetchImpl)(request('pagina'));
  assert.equal(result.status,200);
- assert.deepEqual(await result.json(),{record:{id,blocks:[{id:'block'}]}});
+ assert.deepEqual(await result.json(),{record:{id,blocks:[{id:'block'}]},access_expires_at:'2099-01-01T00:00:00Z'});
  assert.equal(paths.filter(path=>path.includes('workos_pages?')).length,1);
 });
 
