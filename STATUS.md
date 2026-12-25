@@ -2,6 +2,12 @@
 
 # Status do WorkOS
 
+### Cards de Setores na web (em prévia)
+
+- A composição editorial reservada para Setores foi aplicada: ID numérico em Anton esculpida no painel lateral, nome em destaque, responsável e departamento em campos rebaixados, status em pílula. O prefixo `SET-` não aparece no painel; o código original continua na busca e no rótulo acessível. Descrição e colaboradores continuam visíveis quando houver dados. PWA e cards de Departamentos preservados.
+- **Arquivos:** `public/organization.js`, `public/sectors-card.css`, `public/index.html`, `test/organization.test.mjs`.
+- **Verificação:** `npm test` passou (122 testes). Próximo passo: conferir a prévia web nos temas claro e escuro.
+
 ### Setores: cabeçalho e indicadores na web (em prévia)
 
 - O cabeçalho e os três indicadores de Setores seguem o padrão visual de Departamentos na web, com relevo elevado em repouso, rebaixado no filtro ativo e números de tamanho fixo. As cores de status e a composição atual do PWA permanecem.

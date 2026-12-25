@@ -61,7 +61,7 @@ for(const kind of ['departamento','setor'])test(kind+' combines indicator and se
  input.value='zzzz';input.oninput();assert.match(gallery.textContent,/Nenhum registro/);
  input.value='';input.oninput();assert.equal(gallery.children.length,1);
 });
-test('department cards use the new layout without changing sector cards',async()=>{
+test('organization cards use distinct web layouts and preserve the PWA layout',async()=>{
  const departments=render('departamento');await settle();
  const departmentGallery=find(departments,n=>n.className==='collaborators-gallery');
  assert.equal(departmentGallery.children.length,2);
@@ -69,11 +69,18 @@ test('department cards use the new layout without changing sector cards',async()
  assert.match(departmentGallery.children[1].textContent,/Operações.*Ágata Silva.*Suporte.*Ativo/);
  const sectors=render('setor');await settle();
  const sectorGallery=find(sectors,n=>n.className==='collaborators-gallery');
- assert.equal(sectorGallery.children[0].className,'collaborator-card');
+ assert.match(sectorGallery.children[1].className,/sector-card/);
+ assert.equal(sectorGallery.children[1].children[0].textContent,'1');
+ assert.equal(sectorGallery.children[1].children[0].attrs['aria-label'],'ID SET-1');
+ assert.match(sectorGallery.children[1].textContent,/Suporte.*Ágata Silva.*Operações.*Ativo/);
  const pwaDepartments=render('departamento');
  document.documentElement={classList:{contains:token=>token==='pwa-mode'}};await settle();
  const pwaGallery=find(pwaDepartments,n=>n.className==='collaborators-gallery');
  assert.equal(pwaGallery.children[0].className,'collaborator-card');
+ const pwaSectors=render('setor');
+ document.documentElement={classList:{contains:token=>token==='pwa-mode'}};await settle();
+ const pwaSectorGallery=find(pwaSectors,n=>n.className==='collaborators-gallery');
+ assert.equal(pwaSectorGallery.children[0].className,'collaborator-card');
 });
 test('SAC is displayed as Sac in department cards',async()=>{
  const sac={kind:'departamento',notion_id:'sac',name:'SAC',status:'Ativo',profile:{version:1}};
