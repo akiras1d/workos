@@ -1,5 +1,7 @@
--- Execute before publishing the visitor UI. The public projection never returns
--- Settings, Notion source URLs, or equipment login/password fields.
+-- Preview stage: enable visitor RPCs without interrupting the current main
+-- frontend, which still reads workos_pages directly. Run 016 after main ships.
+-- The visitor projection never returns Settings, Notion source URLs, or
+-- equipment login/password fields.
 begin;
 
 create table if not exists public.workos_privileged_users (
@@ -60,8 +62,8 @@ language sql stable security definer set search_path = '' as $$
 $$;
 revoke all on function public.workos_pages_visible(integer,integer,uuid,boolean) from public,anon,authenticated;
 grant execute on function public.workos_pages_visible(integer,integer,uuid,boolean) to anon,authenticated;
-revoke all on public.workos_pages from public,anon,authenticated;
-drop policy if exists workos_member_read_pages on public.workos_pages;
+-- Keep the existing authenticated member policy until the frontend on main
+-- switches to workos_pages_visible. Migration 016 closes that legacy path.
 
 -- Directory rows are already a published snapshot. Keep the credential
 -- projection from migration 013 and hide Notion source URLs from visitors.

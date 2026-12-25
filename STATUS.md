@@ -9,7 +9,7 @@
 - **Escopo:** acesso anônimo direto às páginas publicadas e aos diretórios. Configurações e descendentes, além da seção lateral Notion (Fonte e Sync), ficam disponíveis somente para a conta proprietária e usuários privilegiados cadastrados no Supabase.
 - **Arquivos:** `public/app.js`, `public/index.html`, `public/forms.css`, `public/notion-nav.css`, `public/equipment.js`, `public/settings-visibility.js`, `supabase/015_visitor_access.sql`, `sync/src/edge-batches.mjs`, `supabase/workos-directory-sync.mjs` e testes correspondentes.
 - **Verificação:** `npm test` passou (107 testes). Fluxo do seletor, nome opcional, entrada anônima e saída conferido em Chromium local; aparência conferida em telas larga e móvel. Ainda é necessário aplicar a migração 015 em um Supabase de teste e confirmar as respostas das RPCs como visitante e proprietário; publicar as duas Edge Functions atualizadas antes da interface pública.
-- **Próximo passo:** revisar a prévia web/PWA com o Supabase preparado; após aprovação, publicar na ordem migração, Edge Functions, frontend.
+- **Próximo passo:** aplicar a migração 015 para testar a prévia web/PWA. Após aprovação, publicar as Edge Functions e o frontend na `main`, então aplicar a migração 016 para fechar a leitura direta legada sem interromper a produção.
 
 ### Seletor de data de Colaboradores no PWA (2026-12-23)
 
