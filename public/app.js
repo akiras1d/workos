@@ -65,7 +65,32 @@ $('#notion-sync').onclick=async()=>{
  finally{clearInterval(ticker);notionSyncActive=false;button.classList.remove('is-syncing');button.disabled=!notionSource;button.title=notionSource?'Sincronizar '+notionSource.title+' com o Notion':'Abra uma página do WorkOS para sincronizar sua fonte';}
 };
 $('#logout').onclick=()=>{const token=session?.access_token;signOut();if(token)fetch(BASE+'/auth/v1/logout',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+token}}).catch(()=>{});};
-function setLoginMode(mode){const guest=mode==='visitor';$('#login-mode-personal').setAttribute('aria-pressed',String(!guest));$('#login-mode-visitor').setAttribute('aria-pressed',String(guest));$('#login-form').hidden=guest;$('#visitor-form').hidden=!guest;$('#login-title').textContent=guest?'Entre como visitante':'Entre no seu espaço';$('#login-description').textContent=guest?'Informe seu nome se quiser. Você também pode entrar anonimamente.':'Acesse com sua conta autorizada.';$('#login-message').textContent='';}
+let loginMode='personal',loginModeTurn=0;
+async function setLoginMode(mode){
+ const content=$('#login-mode-content'),turn=++loginModeTurn,guest=mode==='visitor';
+ content.getAnimations().forEach(animation=>animation.cancel());
+ content.style.height='';content.style.overflow='';
+ $('#login-mode-personal').setAttribute('aria-pressed',String(!guest));
+ $('#login-mode-visitor').setAttribute('aria-pressed',String(guest));
+ if(mode===loginMode)return;
+ const oldHeight=content.getBoundingClientRect().height;
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(!reduced){
+  content.style.height=oldHeight+'px';content.style.overflow='hidden';
+  await content.animate([{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY(-6px)'}],{duration:130,easing:'ease-in'}).finished.catch(()=>{});
+  if(turn!==loginModeTurn)return;
+ }
+ $('#login-form').hidden=guest;$('#visitor-form').hidden=!guest;
+ $('#login-title').textContent=guest?'Entre como visitante':'Entre no seu espaço';
+ $('#login-description').textContent=guest?'Informe seu nome se quiser. Você também pode entrar anonimamente.':'Acesse com sua conta autorizada.';
+ $('#login-message').textContent='';loginMode=mode;
+ if(reduced)return;
+ content.style.height='auto';const newHeight=content.getBoundingClientRect().height;
+ content.style.height=oldHeight+'px';
+ await content.animate([{height:oldHeight+'px',opacity:0,transform:'translateY(6px)'},{height:newHeight+'px',opacity:1,transform:'translateY(0)'}],{duration:300,easing:'cubic-bezier(.22,1,.36,1)',fill:'both'}).finished.catch(()=>{});
+ if(turn!==loginModeTurn)return;
+ content.getAnimations().forEach(animation=>animation.cancel());content.style.height='';content.style.overflow='';
+}
 $('#login-mode-personal').onclick=()=>setLoginMode('personal');
 $('#login-mode-visitor').onclick=()=>setLoginMode('visitor');
 $('#visitor-form').onsubmit=async e=>{e.preventDefault();const button=$('#visitor-enter');button.disabled=true;visitorName=$('#visitor-name').value.trim();if(visitorName)sessionStorage.setItem('workos-visitor-name',visitorName);else sessionStorage.removeItem('workos-visitor-name');saveSession(null);saveVisitor(true);$('#login-message').textContent='';try{await load();}finally{button.disabled=false;}};

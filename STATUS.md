@@ -5,6 +5,7 @@
 ### Entrada como visitante (em preparação)
 
 - **Seletor de entrada:** o card de login alterna entre Pessoal e Visitante por uma pílula com estado rebaixado para o modo ativo. O formulário de visitante oferece apenas nome opcional; quando informado, ele aparece no cabeçalho durante a sessão. O nome é apagado ao sair.
+- **Animação do seletor:** a troca agora suaviza a saída e entrada do conteúdo e a altura do card. Cliques rápidos não deixam os modos desencontrados; a preferência por movimento reduzido elimina essa animação.
 - **Escopo:** acesso anônimo direto às páginas publicadas e aos diretórios. Configurações e descendentes, além da seção lateral Notion (Fonte e Sync), ficam disponíveis somente para a conta proprietária e usuários privilegiados cadastrados no Supabase.
 - **Arquivos:** `public/app.js`, `public/index.html`, `public/forms.css`, `public/notion-nav.css`, `public/equipment.js`, `public/settings-visibility.js`, `supabase/015_visitor_access.sql`, `sync/src/edge-batches.mjs`, `supabase/workos-directory-sync.mjs` e testes correspondentes.
 - **Verificação:** `npm test` passou (107 testes). Fluxo do seletor, nome opcional, entrada anônima e saída conferido em Chromium local; aparência conferida em telas larga e móvel. Ainda é necessário aplicar a migração 015 em um Supabase de teste e confirmar as respostas das RPCs como visitante e proprietário; publicar as duas Edge Functions atualizadas antes da interface pública.

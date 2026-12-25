@@ -5,6 +5,7 @@
 .login-card input{min-height:50px;border-radius:12px}
 .login-card .primary{min-height:50px;border-radius:12px;align-items:center}
 .login-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+#login-mode-content{display:flow-root}
 .login-card-top .eyebrow{padding-top:16px;font-size:10px;letter-spacing:1.3px;line-height:1.4}
 .login-mode{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;flex:none;padding:4px;border-radius:999px;border:1px solid var(--identity-border);background:var(--identity-soft);box-shadow:5px 6px 12px hsl(var(--identity-hue) 25% 48% / .23),-4px -4px 11px hsl(var(--identity-hue) 38% 99% / .78)}
 .login-mode button{position:relative;min-width:76px;min-height:36px;border:0;border-radius:999px;background:transparent;color:var(--identity-text);font:700 11px 'DM Sans',system-ui;cursor:pointer;text-shadow:0 1px 1px hsl(var(--identity-hue) 32% 100% / .9),0 -1px 1px hsl(var(--identity-hue) 32% 24% / .48);box-shadow:3px 3px 7px hsl(var(--identity-hue) 25% 50% / .22),-2px -2px 6px hsl(var(--identity-hue) 40% 100% / .7);transition:box-shadow .22s ease,background .22s ease,transform .22s ease}
