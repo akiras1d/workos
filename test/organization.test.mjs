@@ -67,6 +67,10 @@ test('organization cards use distinct web layouts and preserve the PWA layout',a
  assert.equal(departmentGallery.children.length,2);
  assert.match(departmentGallery.children[1].className,/department-card/);
  assert.match(departmentGallery.children[1].textContent,/Operações.*Ágata Silva.*Suporte.*Ativo/);
+ const departmentButton=find(departmentGallery.children[1],n=>n.className==='sector-card-collaborators');
+ const departmentPanel=find(departmentGallery.children[1],n=>n.className==='sector-card-collaborators-panel');
+ departmentButton.onclick();assert.equal(departmentPanel.inert,false);assert.match(departmentPanel.textContent,/Ágata Silva/);
+ departmentButton.onclick();assert.equal(departmentPanel.inert,true);
  const sectors=render('setor');await settle();
  const sectorGallery=find(sectors,n=>n.className==='collaborators-gallery');
  assert.match(sectorGallery.children[1].className,/sector-card/);

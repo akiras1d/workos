@@ -2,6 +2,24 @@ import {ORGANIZATIONS,organizationRows,organizationCriteria,filterOrganizations}
 
 const E = (tag,text,cls) => {const node=document.createElement(tag);if(text!=null)node.textContent=text;if(cls)node.className=cls;return node;};
 const departmentIcon={manager:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20v-2a7 7 0 0 1 14 0v2"/></svg>',related:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5M5 17v-5h14v5"/></svg>'};
+function collaboratorsDropdown(row,node) {
+ const footer=E('div',null,'sector-card-footer');
+ const collaborators=E('button',null,'sector-card-collaborators');collaborators.type='button';
+ collaborators.append(E('span','Colaboradores','sector-card-collaborators-label'));
+ const panel=E('div',null,'sector-card-collaborators-panel');
+ panel.id='sector-collaborators-'+String(row.id).replace(/[^a-zA-Z0-9_-]/g,'');panel.inert=true;
+ panel.setAttribute('aria-hidden','true');node.setAttribute('data-dropdown-open','false');
+ collaborators.setAttribute('aria-controls',panel.id);collaborators.setAttribute('aria-expanded','false');
+ let open=false;
+ const setOpen=value=>{open=value;panel.inert=!open;panel.setAttribute('aria-hidden',String(!open));collaborators.setAttribute('aria-expanded',String(open));node.setAttribute('data-dropdown-open',String(open));};
+ collaborators.onclick=()=>setOpen(!open);
+ const closeOnEscape=event=>{if(event.key==='Escape'){setOpen(false);collaborators.focus();}};
+ collaborators.onkeydown=closeOnEscape;panel.onkeydown=closeOnEscape;
+ if(row.collaborators.length){const list=E('ul');for(const person of row.collaborators)list.append(E('li',person));panel.append(list);}
+ else panel.append(E('p','Nenhum colaborador vinculado.'));
+ footer.append(collaborators,panel);
+ return footer;
+}
 function departmentCard(row,conf) {
  const node=E('article',null,'collaborator-card department-card');
  const name=E('div',null,'department-card-name');
@@ -18,7 +36,7 @@ function departmentCard(row,conf) {
  details.append(rows);
  if(row.status){const status=E('span',row.status,'collaborator-status department-card-status');status.setAttribute('data-status',row.status);details.append(status);}
  if(row.description)details.append(E('p',row.description,'department-card-description'));
- if(row.collaborators.length)details.append(E('p',`Colaboradores: ${row.collaborators.join(' · ')}`,'department-card-description'));
+ details.append(collaboratorsDropdown(row,node));
  if(row.code)details.append(E('span',row.code,'department-card-code'));
  node.append(name,details);
  return node;
@@ -40,21 +58,7 @@ function sectorCard(row,conf) {
   copy.append(E('span',label,'sector-card-label'),E('strong',items.join(' · ')||'—'));
   field.append(icon,copy);fields.append(field);
  }
- const footer=E('div',null,'sector-card-footer');
- const collaborators=E('button',null,'sector-card-collaborators');collaborators.type='button';
- collaborators.append(E('span','Colaboradores','sector-card-collaborators-label'));
- const panel=E('div',null,'sector-card-collaborators-panel');
- panel.id='sector-collaborators-'+String(row.id).replace(/[^a-zA-Z0-9_-]/g,'');panel.inert=true;
- panel.setAttribute('aria-hidden','true');node.setAttribute('data-dropdown-open','false');
- collaborators.setAttribute('aria-controls',panel.id);collaborators.setAttribute('aria-expanded','false');
- let open=false;
- const setOpen=value=>{open=value;panel.inert=!open;panel.setAttribute('aria-hidden',String(!open));collaborators.setAttribute('aria-expanded',String(open));node.setAttribute('data-dropdown-open',String(open));};
- collaborators.onclick=()=>setOpen(!open);
- const closeOnEscape=event=>{if(event.key==='Escape'){setOpen(false);collaborators.focus();}};
- collaborators.onkeydown=closeOnEscape;panel.onkeydown=closeOnEscape;
- if(row.collaborators.length){const list=E('ul');for(const person of row.collaborators)list.append(E('li',person));panel.append(list);}
- else panel.append(E('p','Nenhum colaborador vinculado.'));
- footer.append(collaborators,panel);
+ const footer=collaboratorsDropdown(row,node);
  if(row.status){const status=E('span',row.status,'collaborator-status sector-card-status');status.setAttribute('data-status',row.status);footer.append(status);}
  content.append(heading,fields,footer);
  if(row.description)content.append(E('p',row.description,'sector-card-note'));

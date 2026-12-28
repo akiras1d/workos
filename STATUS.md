@@ -2,6 +2,8 @@
 
 # Status do WorkOS
 
+- Departamentos agora compartilha o botão Colaboradores e seu dropdown vítreo com Setores, incluindo estado rebaixado, animação e fechamento por Esc. Arquivos: organization.js e sectors-card.css. Próximo passo: conferir a prévia.
+
 ### Cards de Setores na web (em prévia)
 
 - A composição editorial reservada para Setores foi aplicada: ID numérico em Anton esculpida no painel lateral, nome em destaque, responsável e departamento em campos rebaixados, status em pílula. O prefixo `SET-` não aparece no painel; o código original continua na busca e no rótulo acessível. Descrição e colaboradores continuam visíveis quando houver dados. PWA e cards de Departamentos preservados.
