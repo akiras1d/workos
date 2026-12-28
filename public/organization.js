@@ -36,8 +36,9 @@ function departmentCard(row,conf) {
  details.append(rows);
  if(row.status){const status=E('span',row.status,'collaborator-status department-card-status');status.setAttribute('data-status',row.status);details.append(status);}
  if(row.description)details.append(E('p',row.description,'department-card-description'));
- details.append(collaboratorsDropdown(row,node));
- if(row.code)details.append(E('span',row.code,'department-card-code'));
+ const footer=collaboratorsDropdown(row,node);
+ if(row.code)footer.append(E('span',row.code,'department-card-code'));
+ details.append(footer);
  node.append(name,details);
  return node;
 }
