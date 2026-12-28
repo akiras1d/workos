@@ -2,6 +2,22 @@
 
 # Status do WorkOS
 
+- O ID dos cards de Departamentos agora fica à direita do botão Colaboradores, em uma pílula elevada com texto rebaixado nos dois temas. Arquivos: organization.js e departments-card.css. Próximo passo: conferir a prévia.
+
+- Departamentos agora compartilha o botão Colaboradores e seu dropdown vítreo com Setores, incluindo estado rebaixado, animação e fechamento por Esc. Arquivos: organization.js e sectors-card.css. Próximo passo: conferir a prévia.
+
+### Cards de Setores na web (em prévia)
+
+- A composição editorial reservada para Setores foi aplicada: ID numérico em Anton esculpida no painel lateral, nome em destaque, responsável e departamento em campos rebaixados, status em pílula. O prefixo `SET-` não aparece no painel; o código original continua na busca e no rótulo acessível. Descrição e colaboradores continuam visíveis quando houver dados. PWA e cards de Departamentos preservados.
+- O painel lateral agora extrai somente os dígitos finais de códigos como `SET-1` e `ID 19`; o texto `ID` não aparece visualmente.
+- O breadcrumb `PESSOAS / SETORES` foi removido de dentro dos cards; o status fica alinhado à direita no rodapé.
+- O espaço do breadcrumb recebeu uma pílula elevada com o texto rebaixado `Colaboradores`, sem símbolo; o status permanece à direita.
+- A pílula agora é um botão: abre e fecha um dropdown com os colaboradores vinculados ou um estado vazio, anuncia `aria-expanded` e fica em baixo relevo quando aberta. O texto conserva o efeito esculpido.
+- O dropdown passou a ficar ancorado abaixo da pílula, fora do fluxo do card, preservando a posição do botão. As transições de opacidade e posição são suaves; `aria-hidden` e `inert` acompanham o estado.
+- A superfície do dropdown foi trocada por vidro claro ou fumê, com desfoque, borda luminosa e sombra flutuante. O botão continua rebaixado enquanto aberto.
+- **Arquivos:** `public/organization.js`, `public/sectors-card.css`, `public/index.html`, `test/organization.test.mjs`.
+- **Verificação:** `npm test` passou (122 testes). Próximo passo: conferir a prévia web nos temas claro e escuro.
+
 ### Setores: cabeçalho e indicadores na web (em prévia)
 
 - O cabeçalho e os três indicadores de Setores seguem o padrão visual de Departamentos na web, com relevo elevado em repouso, rebaixado no filtro ativo e números de tamanho fixo. As cores de status e a composição atual do PWA permanecem.
