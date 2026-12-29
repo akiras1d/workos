@@ -2,7 +2,7 @@
 
 # Status do WorkOS
 
-- Cards de Planos na web: os cards receberam relevo elevado e a velocidade de download um campo rebaixado, com identidade da página e cores ajustadas ao tema. Arquivo: operations-module.css. Próximo passo: conferir a prévia.
+- Card da subpágina Planos no módulo Comercial: recebeu a mesma superfície elevada dos outros cards de acesso, com texto, ícone e ação ajustados à identidade visual da página nos temas claro e escuro. Arquivo: operations-module.css. Próximo passo: conferir a prévia.
 
 - Comercial: cabeçalho e quatro indicadores passam a compartilhar o estilo elevado dos módulos anteriores na web, em ambos os temas. Arquivos: modules.js e operations-module.css. Próximo passo: conferir a prévia.
 
