@@ -2,6 +2,8 @@
 
 # Status do WorkOS
 
+- Removido o contorno branco do painel do nome dos colaboradores na web em tema escuro (`public/collaborators-card.css`), preservando dimensões e sombras. Próximo passo: conferir a prévia.
+
 - O ID dos cards de Departamentos agora fica à direita do botão Colaboradores, em uma pílula elevada com texto rebaixado nos dois temas. Arquivos: organization.js e departments-card.css. Próximo passo: conferir a prévia.
 
 - Departamentos agora compartilha o botão Colaboradores e seu dropdown vítreo com Setores, incluindo estado rebaixado, animação e fechamento por Esc. Arquivos: organization.js e sectors-card.css. Próximo passo: conferir a prévia.
