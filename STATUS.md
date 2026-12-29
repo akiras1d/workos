@@ -2,6 +2,8 @@
 
 # Status do WorkOS
 
+- Planos na web: o cabeçalho e os indicadores seguem o padrão elevado das outras subpáginas, com alto relevo nos filtros inativos, baixo relevo no ativo, números em escala fixa e grade responsiva. Arquivo: `public/operations-overview.css`. PR #84 mesclada à main. Próximo passo: estudar o visual dos cards de Planos.
+
 - Card da subpágina Planos no módulo Comercial: recebeu a mesma superfície elevada dos outros cards de acesso, com texto, ícone e ação ajustados à identidade visual da página nos temas claro e escuro. Arquivo: operations-module.css. Próximo passo: conferir a prévia.
 
 - Comercial: cabeçalho e quatro indicadores passam a compartilhar o estilo elevado dos módulos anteriores na web, em ambos os temas. Arquivos: modules.js e operations-module.css. Próximo passo: conferir a prévia.
