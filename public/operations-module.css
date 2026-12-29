@@ -51,7 +51,7 @@ html.pwa-mode[data-theme="dark"] .module-styled-header{
 :is(.operations-module,.people-module,html:not(.pwa-mode) .commercial-module) :is(.people-metric>small,.people-metrics-note){color:var(--operations-muted)}
 :is(.operations-module,.people-module,html:not(.pwa-mode) .commercial-module) .people-metric>span{color:var(--identity-text)}
 /* Cards de subpáginas de Operações e Pessoas. */
-:is(.operations-module,.people-module) .module-destination{
+:is(.operations-module,.people-module,.commercial-module) .module-destination{
   background:var(--operations-surface);
   border:1px solid var(--operations-border);
   border-radius:16px;
@@ -59,23 +59,23 @@ html.pwa-mode[data-theme="dark"] .module-styled-header{
   color:var(--operations-ink);
   transition:background-color .16s,border-color .16s,box-shadow .16s;
 }
-:is(.operations-module,.people-module) .module-destination:hover{transform:none}
-:is(.operations-module,.people-module) .module-destination .destination-copy h3{color:var(--operations-ink)}
-:is(.operations-module,.people-module) .module-destination .destination-copy p{color:var(--operations-muted)}
-:is(.operations-module,.people-module) .module-destination .destination-action{
+:is(.operations-module,.people-module,.commercial-module) .module-destination:hover{transform:none}
+:is(.operations-module,.people-module,.commercial-module) .module-destination .destination-copy h3{color:var(--operations-ink)}
+:is(.operations-module,.people-module,.commercial-module) .module-destination .destination-copy p{color:var(--operations-muted)}
+:is(.operations-module,.people-module,.commercial-module) .module-destination .destination-action{
   color:var(--operations-ink);
   border-top-color:color-mix(in srgb,var(--operations-ink) 15%,transparent);
 }
-:is(.operations-module,.people-module) .module-destination .destination-icon{
+:is(.operations-module,.people-module,.commercial-module) .module-destination .destination-icon{
   background:var(--identity-soft);
   color:var(--identity-text);
   border:1px solid var(--identity-border);
 }
-html[data-theme="light"]:not(.pwa-mode) :is(.operations-module,.people-module) .module-destination:hover{
+html[data-theme="light"]:not(.pwa-mode) :is(.operations-module,.people-module,.commercial-module) .module-destination:hover{
   background:hsl(var(--identity-hue) 20% 90%);
   border-color:hsl(var(--identity-hue) 18% 85%);
 }
-html[data-theme="dark"]:not(.pwa-mode) :is(.operations-module,.people-module) .module-destination:hover{
+html[data-theme="dark"]:not(.pwa-mode) :is(.operations-module,.people-module,.commercial-module) .module-destination:hover{
   background:hsl(var(--identity-hue) 22% 20%);
   border-color:hsl(var(--identity-hue) 20% 29%);
 }
@@ -85,17 +85,40 @@ html[data-theme="light"].pwa-mode :is(.operations-module,.people-module) .module
   border-color:rgb(255 255 255 / .9);
   box-shadow:0 14px 30px rgb(31 48 73 / .16),inset 0 1px rgb(255 255 255 / .9);
 }
+html[data-theme="light"].pwa-mode .commercial-module .module-destination{background:rgb(249 252 255 / .72);border-color:rgb(255 255 255 / .9);box-shadow:0 14px 30px rgb(31 48 73 / .16),inset 0 1px rgb(255 255 255 / .9)}
 html[data-theme="light"].pwa-mode :is(.operations-module,.people-module) .module-destination:hover{
   background:hsl(var(--identity-hue) 25% 89% / .84);
 }
+html[data-theme="light"].pwa-mode .commercial-module .module-destination:hover{background:hsl(var(--identity-hue) 25% 89% / .84)}
 html[data-theme="dark"].pwa-mode :is(.operations-module,.people-module) .module-destination:hover{
   background:hsl(var(--identity-hue) 27% 29% / .84);
 }
+html[data-theme="dark"].pwa-mode .commercial-module .module-destination:hover{background:hsl(var(--identity-hue) 27% 29% / .84)}
+/* Cards de planos na página Comercial, somente na web. */
+html:not(.pwa-mode) .commercial-page{
+  --plan-surface:hsl(var(--identity-hue) 18% 95%);
+  --plan-ink:#263447;
+  --plan-muted:#536477;
+  --plan-shadow:7px 8px 19px hsl(var(--identity-hue) 22% 62% / .2),-5px -5px 15px hsl(var(--identity-hue) 42% 96% / .8);
+  --plan-inset:inset 3px 3px 7px hsl(var(--identity-hue) 18% 68% / .2),inset -3px -3px 7px hsl(var(--identity-hue) 42% 96% / .85);
+}
+html[data-theme="dark"]:not(.pwa-mode) .commercial-page{--plan-surface:hsl(var(--identity-hue) 20% 14%);--plan-ink:#eef2fa;--plan-muted:#b4c2d4;--plan-shadow:8px 9px 20px rgb(0 0 0 / .34),-4px -4px 12px hsl(var(--identity-hue) 18% 27% / .35);--plan-inset:inset 3px 3px 7px rgb(0 0 0 / .3),inset -3px -3px 7px hsl(var(--identity-hue) 18% 25% / .34)}
+html:not(.pwa-mode) .commercial-page .plan-card{min-width:0;padding:20px;border:1px solid color-mix(in srgb,var(--identity-border) 44%,var(--surface-line));border-radius:18px;background:var(--plan-surface);color:var(--plan-ink);box-shadow:var(--plan-shadow);transform:none;transition:background-color .18s,box-shadow .18s}
+html:not(.pwa-mode) .commercial-page .plan-card:hover{border-color:color-mix(in srgb,var(--identity-border) 44%,var(--surface-line));background:color-mix(in srgb,var(--identity-solid) 5%,var(--plan-surface));color:var(--plan-ink);box-shadow:var(--plan-shadow);transform:none}
+html:not(.pwa-mode) .commercial-page .plan-card:hover h3,html:not(.pwa-mode) .commercial-page .plan-card:hover dd{color:var(--plan-ink)}
+html:not(.pwa-mode) .commercial-page .plan-card h3{color:var(--plan-ink)}
+html:not(.pwa-mode) .commercial-page .plan-card .plan-speed{padding:15px 16px;border:1px solid color-mix(in srgb,var(--identity-border) 30%,transparent);border-radius:13px;background:color-mix(in srgb,var(--identity-soft) 46%,var(--plan-surface));color:var(--identity-text);box-shadow:var(--plan-inset)}
+html:not(.pwa-mode) .commercial-page .plan-card .plan-speed strong{font-size:34px;color:var(--identity-text)}
+html:not(.pwa-mode) .commercial-page .plan-card .plan-speed small{color:var(--plan-muted)}
+html:not(.pwa-mode) .commercial-page .plan-card dl{margin-top:0}
+html:not(.pwa-mode) .commercial-page .plan-card dt{color:var(--plan-muted)}
+html:not(.pwa-mode) .commercial-page .plan-card dd{color:var(--plan-ink)}
+html:not(.pwa-mode) .commercial-page .plan-card .collaborator-status{border:1px solid color-mix(in srgb,var(--identity-border) 65%,transparent);background:var(--identity-soft);color:var(--identity-text)}
 html.pwa-mode .module-styled-header :is(.module-symbol,.module-source,.module-banner,.module-banner-art){
   -webkit-backdrop-filter:blur(22px) saturate(145%);
   backdrop-filter:blur(22px) saturate(145%);
 }
-html.pwa-mode :is(.operations-module,.people-module) :is(.module-destination,.people-metric){
+html.pwa-mode :is(.operations-module,.people-module,.commercial-module) :is(.module-destination,.people-metric){
   -webkit-backdrop-filter:blur(22px) saturate(145%);
   backdrop-filter:blur(22px) saturate(145%);
 }

@@ -2,6 +2,8 @@
 
 # Status do WorkOS
 
+- Card da subpágina Planos no módulo Comercial: recebeu a mesma superfície elevada dos outros cards de acesso, com texto, ícone e ação ajustados à identidade visual da página nos temas claro e escuro. Arquivo: operations-module.css. Próximo passo: conferir a prévia.
+
 - Comercial: cabeçalho e quatro indicadores passam a compartilhar o estilo elevado dos módulos anteriores na web, em ambos os temas. Arquivos: modules.js e operations-module.css. Próximo passo: conferir a prévia.
 
 - Removido o contorno branco do painel do nome dos colaboradores na web em tema escuro (`public/collaborators-card.css`), preservando dimensões e sombras. Próximo passo: conferir a prévia.
