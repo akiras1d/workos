@@ -2,6 +2,8 @@
 
 # Status do WorkOS
 
+- Comercial: cabeçalho e quatro indicadores passam a compartilhar o estilo elevado dos módulos anteriores na web, em ambos os temas. Arquivos: modules.js e operations-module.css. Próximo passo: conferir a prévia.
+
 - Removido o contorno branco do painel do nome dos colaboradores na web em tema escuro (`public/collaborators-card.css`), preservando dimensões e sombras. Próximo passo: conferir a prévia.
 
 - O ID dos cards de Departamentos agora fica à direita do botão Colaboradores, em uma pílula elevada com texto rebaixado nos dois temas. Arquivos: organization.js e departments-card.css. Próximo passo: conferir a prévia.
