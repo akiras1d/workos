@@ -126,8 +126,11 @@ html:not(.pwa-mode) .commercial-page .plan-gauge-arc{stroke:var(--identity-solid
 html:not(.pwa-mode) .commercial-page .plan-download-gauge strong{z-index:1;margin-top:13px;color:var(--identity-text);font-size:clamp(32px,3.4vw,43px);font-weight:800;line-height:1;letter-spacing:-1.5px;font-variant-numeric:tabular-nums}
 html:not(.pwa-mode) .commercial-page .plan-download-gauge span{z-index:1;margin-top:3px;color:var(--plan-ink);font-size:13px;font-weight:700}
 html:not(.pwa-mode) .commercial-page .plan-company-logo-space{display:flex;width:100%;min-height:40px;align-items:center;justify-content:center}
-html:not(.pwa-mode) .commercial-page .plan-company-logo-space--branded{min-height:54px;padding:4px 8px;border:1px solid color-mix(in srgb,var(--identity-border) 42%,transparent);border-radius:12px;background:#241b24;box-shadow:inset 2px 2px 5px rgb(0 0 0 / .3),inset -2px -2px 5px rgb(255 255 255 / .07)}
+html:not(.pwa-mode) .commercial-page .plan-company-logo-space--branded{min-height:54px;padding:4px 8px;border:1px solid color-mix(in srgb,var(--identity-border) 42%,transparent);border-radius:12px;background:var(--plan-surface);box-shadow:var(--plan-shadow)}
 html:not(.pwa-mode) .commercial-page .plan-company-logo{display:block;width:min(100%,100px);height:46px;object-fit:contain}
+html:not(.pwa-mode) .commercial-page .plan-company-logo-dark{display:none}
+html[data-theme="dark"]:not(.pwa-mode) .commercial-page .plan-company-logo-light{display:none}
+html[data-theme="dark"]:not(.pwa-mode) .commercial-page .plan-company-logo-dark{display:block}
 html:not(.pwa-mode) .commercial-page .plan-details{display:grid;min-width:0;gap:12px}
 html:not(.pwa-mode) .commercial-page .plan-card-heading{display:grid;grid-template-columns:minmax(0,1fr) 50px;grid-template-areas:"title symbol";align-items:center;gap:10px;min-width:0;padding:0 0 11px;border-bottom:1px solid color-mix(in srgb,var(--identity-border) 42%,transparent)}
 html:not(.pwa-mode) .commercial-page .plan-card-heading h3{grid-area:title;min-width:0;margin:0;color:var(--plan-ink);font-size:17px;line-height:1.25;overflow-wrap:anywhere}
