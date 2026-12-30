@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="46 59 276 276" role="img" aria-label="Torre de telecomunicações">
+  <title>Torre de telecomunicações</title>
+  <g fill="none" stroke="#fff" stroke-width="8.5" stroke-linecap="butt" stroke-linejoin="round">
+    <!-- Estrutura treliçada -->
+    <path d="M120 323.7 175.6 69.4H192.4L248 323.7M184 173.9V323.7"/>
+    <path d="M151.4 176.6 223 208.8M216.6 176.6 145 208.8M144 215.3 232.5 245.3M224 215.3 135.5 245.3M135.6 252.9 243 301.5M232.4 252.9 125 301.5"/>
+    <!-- Travessas dos três painéis -->
+    <path d="M144 96 157.4 100 170.7 96M197.3 96 210.6 100 224 96M144 141 157.4 147 170.7 141M197.3 141 210.6 147 224 141"/>
+    <!-- Painéis -->
+    <rect x="126.5" y="86.7" width="17.7" height="70.2" rx="1.1"/>
+    <rect x="223.8" y="86.7" width="17.7" height="70.2" rx="1.1"/>
+    <rect x="170.9" y="95.8" width="26.2" height="78.8" rx="1"/>
+    <!-- Ondas de rádio -->
+    <path d="M87.5 82.4C63.1 104.6 63.1 139.6 87.5 161.8M100 94.8C84.2 110.5 84.2 133.3 100 149.2M112.1 107.2C103 115 103 129 112.1 136.9M280.5 82.4C304.9 104.6 304.9 139.6 280.5 161.8M268 94.8C283.8 110.5 283.8 133.3 268 149.2M255.9 107.2C265 115 265 129 255.9 136.9"/>
+    <!-- Base -->
+    <path d="M52 323.7H60.6M69.3 323.7H298.7M307.4 323.7H316"/>
+  </g>
+  <g fill="#fff">
+    <path d="M179.8 73.8H188.2V82.2H179.8ZM179.8 109.1H188.2V117.5H179.8ZM179.8 152.8H188.2V161.2H179.8Z"/>
+  </g>
+</svg>

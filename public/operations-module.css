@@ -137,6 +137,10 @@ html:not(.pwa-mode) .commercial-page .plan-symbol .plan-huawei-logo{display:bloc
 html:not(.pwa-mode) .commercial-page .plan-symbol .plan-huawei-logo-dark{display:none}
 html[data-theme="dark"]:not(.pwa-mode) .commercial-page .plan-symbol .plan-huawei-logo-light{display:none}
 html[data-theme="dark"]:not(.pwa-mode) .commercial-page .plan-symbol .plan-huawei-logo-dark{display:block}
+html:not(.pwa-mode) .commercial-page .plan-symbol .plan-radio-logo{display:block;width:42px;height:42px;object-fit:contain}
+html:not(.pwa-mode) .commercial-page .plan-symbol .plan-radio-logo-dark{display:none}
+html[data-theme="dark"]:not(.pwa-mode) .commercial-page .plan-symbol .plan-radio-logo-light{display:none}
+html[data-theme="dark"]:not(.pwa-mode) .commercial-page .plan-symbol .plan-radio-logo-dark{display:block}
 html:not(.pwa-mode) .commercial-page .plan-symbol[data-kind="watch"]{color:var(--identity-text)}
 html:not(.pwa-mode) .commercial-page .plan-symbol[data-kind="huawei"]{color:#d92332}
 html:not(.pwa-mode) .commercial-page .plan-symbol-empty{visibility:hidden}
