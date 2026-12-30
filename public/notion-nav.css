@@ -55,6 +55,7 @@ body:has(.pwa-install-trigger:not([hidden])) .notion-nav-toast{bottom:84px}
 .notion-sync-source[data-state="error"]::before{background:rgb(215 108 98 / .12);opacity:1;transform:none}
 @keyframes notion-sync-card-flow{0%{transform:translateX(-105%)}100%{transform:translateX(105%)}}
 .notion-sync-panel-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+.notion-sync-panel-actions[hidden]{display:none}
 .notion-sync-action.secondary{background:transparent}
 html[data-theme="dark"] .notion-sync-panel{background:linear-gradient(145deg,hsl(var(--identity-hue) 24% 19% / .88),hsl(var(--identity-hue) 24% 10% / .82));border-color:hsl(var(--identity-hue) 28% 78% / .22);box-shadow:0 18px 48px rgb(0 0 0 / .42),inset 0 1px 0 hsl(var(--identity-hue) 20% 88% / .16);color:hsl(var(--identity-hue) 22% 93%)}
 html[data-theme="dark"] .notion-sync-navigation select,html[data-theme="dark"] .notion-sync-action{background:hsl(var(--identity-hue) 20% 38% / .3);border-color:hsl(var(--identity-hue) 22% 78% / .2);color:inherit}
