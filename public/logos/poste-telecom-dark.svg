@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="31 39 290 290" role="img" aria-label="Poste de distribuição com cabos">
+  <title>Poste de distribuição com cabos</title>
+  <g fill="none" stroke="#fff" stroke-width="8.4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Poste central, com interrupções decorativas -->
+    <path d="M165.4 240.5V58.3a10.6 10.6 0 0 1 21.2 0V68.2M186.6 84.5v235.2h-21.2v-62.6"/>
+    <!-- Cruzeta -->
+    <path d="M165.4 100.6H86.2a8.1 8.1 0 0 0 0 16.2h79.2M186.6 100.6h79.2a8.1 8.1 0 0 1 0 16.2h-79.2"/>
+    <!-- Isoladores -->
+    <path d="M94.2 100.6V86.1a6.4 6.4 0 0 1 12.8 0v14.5M123.8 100.6V86.1a6.4 6.4 0 0 1 12.8 0v14.5M215.4 100.6V86.1a6.4 6.4 0 0 1 12.8 0v14.5M245 100.6V86.1a6.4 6.4 0 0 1 12.8 0v14.5"/>
+    <!-- Reforços diagonais -->
+    <path d="m132.5 116.8 32.9 34.4m54.1-34.4-32.9 34.4"/>
+    <!-- Cabos -->
+    <path d="M100 117.5C94 134 85.7 146.5 78.1 157.4M67.1 170C57.4 180 47.7 187.3 39.2 193.4M129.8 117.5C119.3 178.6 98.1 222.4 64.8 253.9M222.2 117.5C232.7 178.6 253.9 222.4 287.2 253.9M252 117.5C266.2 155.3 292 178.6 312.8 193.4"/>
+  </g>
+</svg>
