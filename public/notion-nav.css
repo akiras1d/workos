@@ -18,7 +18,7 @@ html:not(.pwa-mode) #sidebar .notion-nav-actions button:disabled{opacity:.55;cur
 html[data-theme="dark"] .notion-nav-toast{background:hsl(var(--identity-hue) 22% 9%);color:hsl(var(--identity-hue) 22% 91%)}
 body:has(.pwa-install-trigger:not([hidden])) .notion-nav-toast{bottom:84px}
 .notion-nav-toast.is-error{border-left-color:#d76c62}
-.notion-sync-panel{position:fixed;inset:auto 20px 20px auto;margin:0;z-index:2147483647;width:min(440px,calc(100vw - 32px));max-height:min(78vh,680px);overflow:auto;padding:19px;border:1px solid var(--identity-border);border-left:4px solid var(--identity-solid);border-radius:16px;background:hsl(var(--identity-hue) 18% 97%);color:hsl(var(--identity-hue) 25% 17%);box-shadow:0 18px 48px rgb(0 0 0 / .28);font:500 13px/1.5 system-ui}
+.notion-sync-panel{position:fixed;inset:auto 20px 20px auto;margin:0;z-index:2147483647;width:min(440px,calc(100vw - 32px));max-height:min(78vh,680px);overflow:auto;padding:19px;border:1px solid hsl(var(--identity-hue) 38% 100% / .78);border-left:4px solid var(--identity-solid);border-radius:16px;background:linear-gradient(145deg,hsl(var(--identity-hue) 42% 100% / .84),hsl(var(--identity-hue) 30% 94% / .74));color:hsl(var(--identity-hue) 25% 17%);-webkit-backdrop-filter:blur(24px) saturate(1.3);backdrop-filter:blur(24px) saturate(1.3);box-shadow:0 18px 48px rgb(20 13 34 / .22),inset 0 1px 0 hsl(var(--identity-hue) 40% 100% / .7);font:500 13px/1.5 system-ui}
 .notion-sync-panel[popover]{position:fixed}
 .notion-sync-panel::backdrop{background:transparent}
 .notion-sync-panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
@@ -28,12 +28,12 @@ body:has(.pwa-install-trigger:not([hidden])) .notion-nav-toast{bottom:84px}
 .notion-sync-summary{margin:12px 0 8px}
 .notion-sync-panel progress{display:block;width:100%;height:7px;accent-color:var(--identity-solid)}
 .notion-sync-navigation{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:15px 0}
-.notion-sync-navigation select,.notion-sync-action{min-width:0;min-height:38px;padding:8px 11px;border:1px solid var(--identity-border);border-radius:9px;background:hsl(var(--identity-hue) 14% 92%);color:inherit;font:650 12px system-ui}
+.notion-sync-navigation select,.notion-sync-action{min-width:0;min-height:38px;padding:8px 11px;border:1px solid hsl(var(--identity-hue) 26% 100% / .58);border-radius:9px;background:hsl(var(--identity-hue) 30% 100% / .42);color:inherit;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font:650 12px system-ui}
 .notion-sync-navigation select{width:100%}
 .notion-sync-action{cursor:pointer}
 .notion-sync-action:hover,.notion-sync-close:hover{background:hsl(var(--identity-hue) 22% 88%)}
 .notion-sync-sources{display:grid;gap:7px;margin:0;padding:0;list-style:none}
-.notion-sync-source{display:grid;grid-template-columns:minmax(0,1fr) minmax(115px,auto);align-items:center;gap:12px;padding:9px 10px;border:1px solid hsl(var(--identity-hue) 16% 85%);border-radius:10px;background:hsl(var(--identity-hue) 13% 94%)}
+.notion-sync-source{display:grid;grid-template-columns:minmax(0,1fr) minmax(115px,auto);align-items:center;gap:12px;padding:9px 10px;border:1px solid hsl(var(--identity-hue) 25% 100% / .54);border-radius:10px;background:hsl(var(--identity-hue) 35% 100% / .36);-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px)}
 .notion-sync-source strong{min-width:0;overflow-wrap:anywhere;font-size:12px}
 .notion-sync-source span{text-align:right;color:hsl(var(--identity-hue) 13% 42%);font-size:11px}
 .notion-sync-source[data-state="running"]{border-left:3px solid var(--identity-solid)}
@@ -41,10 +41,10 @@ body:has(.pwa-install-trigger:not([hidden])) .notion-nav-toast{bottom:84px}
 .notion-sync-source[data-state="error"]{border-left:3px solid #d76c62}
 .notion-sync-panel-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
 .notion-sync-action.secondary{background:transparent}
-html[data-theme="dark"] .notion-sync-panel{background:hsl(var(--identity-hue) 22% 9%);color:hsl(var(--identity-hue) 22% 91%)}
-html[data-theme="dark"] .notion-sync-navigation select,html[data-theme="dark"] .notion-sync-action{background:hsl(var(--identity-hue) 19% 17%);border-color:hsl(var(--identity-hue) 18% 28%);color:inherit}
+html[data-theme="dark"] .notion-sync-panel{background:linear-gradient(145deg,hsl(var(--identity-hue) 24% 19% / .88),hsl(var(--identity-hue) 24% 10% / .82));border-color:hsl(var(--identity-hue) 28% 78% / .22);box-shadow:0 18px 48px rgb(0 0 0 / .42),inset 0 1px 0 hsl(var(--identity-hue) 20% 88% / .16);color:hsl(var(--identity-hue) 22% 93%)}
+html[data-theme="dark"] .notion-sync-navigation select,html[data-theme="dark"] .notion-sync-action{background:hsl(var(--identity-hue) 20% 38% / .3);border-color:hsl(var(--identity-hue) 22% 78% / .2);color:inherit}
 html[data-theme="dark"] .notion-sync-action:hover,html[data-theme="dark"] .notion-sync-close:hover{background:hsl(var(--identity-hue) 20% 23%)}
-html[data-theme="dark"] .notion-sync-source{background:hsl(var(--identity-hue) 19% 14%);border-color:hsl(var(--identity-hue) 18% 25%)}
+html[data-theme="dark"] .notion-sync-source{background:hsl(var(--identity-hue) 20% 38% / .24);border-color:hsl(var(--identity-hue) 20% 78% / .17)}
 html[data-theme="dark"] .notion-sync-source span{color:hsl(var(--identity-hue) 18% 68%)}
 body:has(.pwa-install-trigger:not([hidden])) .notion-sync-panel{bottom:84px}
 @media(max-width:520px){.notion-sync-panel{inset:auto 10px 10px;width:auto;max-height:75vh;padding:15px}.notion-sync-source{grid-template-columns:minmax(0,1fr);gap:2px}.notion-sync-source span{text-align:left}}
