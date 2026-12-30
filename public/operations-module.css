@@ -171,7 +171,7 @@ html:not(.pwa-mode) .commercial-page .plan-pricing{display:grid;width:calc(100% 
 html:not(.pwa-mode) .commercial-page .plan-pricing .plan-price{display:flex;min-width:0;flex-direction:column;justify-content:center;gap:3px;padding:5px 9px}
 html:not(.pwa-mode) .commercial-page .plan-pricing .plan-price-punctual{border-left:1px solid color-mix(in srgb,var(--identity-border) 56%,transparent);padding-left:14px}
 html:not(.pwa-mode) .commercial-page .plan-pricing .plan-price span{color:var(--plan-muted);font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
-html:not(.pwa-mode) .commercial-page .plan-pricing .plan-price strong{color:var(--identity-text);font-size:clamp(19px,2vw,25px);font-weight:800;line-height:1.15;letter-spacing:-.55px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+html:not(.pwa-mode) .commercial-page .plan-pricing .plan-price strong{color:var(--identity-text);font-family:Anton,Impact,sans-serif;font-size:clamp(19px,2vw,25px);font-weight:400;line-height:1.15;letter-spacing:-.55px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 html:not(.pwa-mode) .commercial-page .plan-notes{margin:0;padding:0 3px;color:var(--plan-muted);font-size:11px;line-height:1.45}
 html:not(.pwa-mode) .commercial-page .plan-card-visual-study:hover :is(h3,.plan-fact strong,.plan-price strong){color:var(--plan-ink)}
 html:not(.pwa-mode) .commercial-page .plan-card-visual-study:hover .plan-download-gauge strong{color:var(--identity-text)}
