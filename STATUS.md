@@ -2,6 +2,8 @@
 
 # Status do WorkOS
 
+- **Cards de Tarefas no tema escuro (PR #91, mesclada à main):** a subpágina Tarefas agora usa a mesma superfície, borda, texto, linhas e sombras escuras de Ocorrências. Isso remove o halo claro excessivo sem alterar as cores dos status ou os estilos do PWA. Arquivo: `public/operations-card.css`. Próximo passo: conferir os cards publicados em tema escuro.
+
 - **Sync manual por módulo (PRs #89 e #90, mescladas à main):** o botão Sync atualiza as bases relacionadas ao módulo ativo. Pessoas: Colaboradores, Departamentos e Setores; Operações: Ocorrências e Tarefas; Infraestrutura: Equipamentos e POPs; Comercial: Planos; Financeiro: Carteiras; Documentação: Documentação técnica. Módulos com mais de uma base exibem o painel vítreo com progresso geral e cartões individuais animados, contagem lida, ícones SVG para conexão/leitura/conclusão e nova tentativa para falhas. O painel fecha pelo “×” no topo; “Tentar novamente” aparece somente em caso de falha. Arquivos: `public/app.js`, `public/notion-nav.css`, `public/notion-sync-target.js`. Próximo passo: acompanhar a próxima sincronização real por módulo.
 
 - Planos na web: o cabeçalho e os indicadores seguem o padrão elevado das outras subpáginas, com alto relevo nos filtros inativos, baixo relevo no ativo, números em escala fixa e grade responsiva. Arquivo: `public/operations-overview.css`. PR #84 mesclada à main. Próximo passo: estudar o visual dos cards de Planos.
