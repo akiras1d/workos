@@ -123,7 +123,7 @@ html:not(.pwa-mode) .commercial-page .plan-download-gauge{position:relative;disp
 html:not(.pwa-mode) .commercial-page .plan-download-gauge svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 html:not(.pwa-mode) .commercial-page .plan-gauge-track{stroke:color-mix(in srgb,var(--identity-border) 66%,transparent)}
 html:not(.pwa-mode) .commercial-page .plan-gauge-arc{stroke:var(--identity-solid)}
-html:not(.pwa-mode) .commercial-page .plan-download-gauge strong{z-index:1;margin-top:13px;color:var(--identity-text);font-size:clamp(32px,3.4vw,43px);font-weight:800;line-height:1;letter-spacing:-1.5px;font-variant-numeric:tabular-nums}
+html:not(.pwa-mode) .commercial-page .plan-download-gauge strong{z-index:1;margin-top:13px;color:var(--identity-text);font-family:Poppins,system-ui,sans-serif;font-size:clamp(32px,3.4vw,43px);font-weight:800;line-height:1;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
 html:not(.pwa-mode) .commercial-page .plan-download-gauge strong.plan-download-value-max{font-size:clamp(28px,2.6vw,36px)}
 html:not(.pwa-mode) .commercial-page .plan-download-gauge span{z-index:1;margin-top:3px;color:var(--plan-ink);font-size:13px;font-weight:700}
 html:not(.pwa-mode) .commercial-page .plan-company-logo-space{display:flex;width:100%;min-height:40px;align-items:center;justify-content:center}
@@ -159,7 +159,7 @@ html:not(.pwa-mode) .commercial-page .plan-card-heading--watch{padding-right:78p
 html:not(.pwa-mode) .commercial-page .plan-symbol[data-kind="huawei"]{color:#d92332}
 html:not(.pwa-mode) .commercial-page .plan-symbol-empty{visibility:hidden}
 html:not(.pwa-mode) .commercial-page .plan-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(69px,1fr));gap:9px;min-width:0}
-html:not(.pwa-mode) .commercial-page .plan-fact{display:flex;min-width:0;min-height:69px;flex-direction:column;justify-content:center;gap:4px;padding:10px 11px;border:1px solid color-mix(in srgb,var(--identity-border) 34%,transparent);border-radius:13px;background:color-mix(in srgb,var(--identity-soft) 42%,var(--plan-surface));box-shadow:var(--plan-shadow)}
+html:not(.pwa-mode) .commercial-page .plan-fact{display:flex;min-width:0;min-height:69px;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px 11px;border:1px solid color-mix(in srgb,var(--identity-border) 34%,transparent);border-radius:13px;background:color-mix(in srgb,var(--identity-soft) 42%,var(--plan-surface));box-shadow:var(--plan-shadow);text-align:center}
 html:not(.pwa-mode) .commercial-page .plan-fact-label{color:var(--plan-muted);font-size:10px;font-weight:700;letter-spacing:.025em;text-transform:uppercase;white-space:nowrap}
 html:not(.pwa-mode) .commercial-page .plan-fact strong{min-width:0;color:var(--plan-ink);font-size:13px;font-weight:700;line-height:1.25;overflow-wrap:anywhere}
 html:not(.pwa-mode) .commercial-page .plan-status{display:grid;min-width:0;min-height:69px;place-items:center;padding:9px;border:1px solid color-mix(in srgb,var(--identity-border) 40%,transparent);border-radius:13px;background:color-mix(in srgb,var(--identity-soft) 42%,var(--plan-surface));box-shadow:var(--plan-shadow);color:var(--identity-text);font-family:Poppins,system-ui,sans-serif;font-size:15px;font-weight:650;text-align:center;overflow-wrap:anywhere}
@@ -168,11 +168,11 @@ html[data-theme="light"]:not(.pwa-mode) .commercial-page .plan-status:is([data-s
 html[data-theme="dark"]:not(.pwa-mode) .commercial-page .plan-status[data-status="Ativo"]{border-color:hsl(145 30% 34%);background:hsl(145 28% 22%);color:#a4e4b8;box-shadow:5px 6px 12px rgb(0 0 0 / .3),-3px -3px 8px hsl(145 32% 35% / .22)}
 html[data-theme="dark"]:not(.pwa-mode) .commercial-page .plan-status:is([data-status="Inativo"],[data-status="Inativa"]){border-color:hsl(215 12% 34%);background:hsl(215 12% 23%);color:#c8d0dc;box-shadow:5px 6px 12px rgb(0 0 0 / .3),-3px -3px 8px hsl(215 12% 36% / .2)}
 html:not(.pwa-mode) .commercial-page .plan-pricing{display:grid;width:calc(100% + 16px);grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:1px -8px 0;padding:10px 12px;border:1px solid color-mix(in srgb,var(--identity-border) 42%,transparent);border-radius:15px;background:color-mix(in srgb,var(--identity-soft) 40%,var(--plan-surface));box-shadow:var(--plan-shadow)}
-html:not(.pwa-mode) .commercial-page .plan-pricing .plan-price{display:flex;min-width:0;flex-direction:column;justify-content:center;gap:3px;padding:5px 9px}
+html:not(.pwa-mode) .commercial-page .plan-pricing .plan-price{display:flex;min-width:0;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:5px 9px;text-align:center}
 html:not(.pwa-mode) .commercial-page .plan-pricing .plan-price-punctual{border-left:1px solid color-mix(in srgb,var(--identity-border) 56%,transparent);padding-left:14px}
 html:not(.pwa-mode) .commercial-page .plan-pricing .plan-price span{color:var(--plan-muted);font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
-html:not(.pwa-mode) .commercial-page .plan-pricing .plan-price strong{color:var(--identity-text);font-size:clamp(19px,2vw,25px);font-weight:800;line-height:1.15;letter-spacing:-.55px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-html:not(.pwa-mode) .commercial-page .plan-notes{margin:0;padding:0 3px;color:var(--plan-muted);font-size:11px;line-height:1.45}
+html:not(.pwa-mode) .commercial-page .plan-pricing .plan-price strong{color:var(--identity-text);font-family:Poppins,system-ui,sans-serif;font-size:clamp(19px,2vw,25px);font-weight:600;line-height:1.15;letter-spacing:-.55px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+html:not(.pwa-mode) .commercial-page .plan-notes{margin:0;padding:0 3px;color:var(--plan-muted);font-size:11px;line-height:1.45;text-align:center}
 html:not(.pwa-mode) .commercial-page .plan-card-visual-study:hover :is(h3,.plan-fact strong,.plan-price strong){color:var(--plan-ink)}
 html:not(.pwa-mode) .commercial-page .plan-card-visual-study:hover .plan-download-gauge strong{color:var(--identity-text)}
 html:not(.pwa-mode) .commercial-page .plan-card-visual-study:hover .plan-status[data-status="Ativo"]{color:#185b37}
