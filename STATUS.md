@@ -4,7 +4,7 @@
 
 - Planos na web: o cabeçalho e os indicadores seguem o padrão elevado das outras subpáginas, com alto relevo nos filtros inativos, baixo relevo no ativo, números em escala fixa e grade responsiva. Arquivo: `public/operations-overview.css`. PR #84 mesclada à main. Próximo passo: estudar o visual dos cards de Planos.
 
-- Cards da subpágina Planos no módulo Comercial: o estudo visual da web foi mesclado à main na PR #86. Inclui medidor proporcional à velocidade, logos MXB/Fnet, símbolos Huawei/Watch/torre, título em uma linha, faixa de preços e ajustes de tema. Próximo passo: continuar refinando os símbolos e dados dos planos na preview.
+- Cards da subpágina Planos no módulo Comercial: o estudo visual da web foi mesclado à main nas PRs #86 e #87. Inclui medidor proporcional à velocidade, logos MXB/Fnet, símbolos Huawei/Watch/torre, título em uma linha ampliado e centralizado vertical e horizontalmente, faixa de preços e ajustes de tema. A grade de informações se estende até a altura da coluna do medidor, com os quatro blocos uniformes. Próximo passo: conferir os cards publicados nos dois temas e continuar refinando dados dos planos.
 
 - Comercial: cabeçalho e quatro indicadores passam a compartilhar o estilo elevado dos módulos anteriores na web, em ambos os temas. Arquivos: modules.js e operations-module.css. Próximo passo: conferir a prévia.
 
