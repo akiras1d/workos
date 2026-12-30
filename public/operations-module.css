@@ -117,7 +117,7 @@ html:not(.pwa-mode) .commercial-page .plan-card .collaborator-status{border:1px 
 /* Estudo visual dos cards de Planos: velocidade circular, ficha lateral e preços comparáveis. */
 html:not(.pwa-mode) .commercial-page .plans-gallery{grid-template-columns:repeat(auto-fit,minmax(min(100%,560px),1fr));gap:18px}
 html:not(.pwa-mode) .commercial-page .plan-card-visual-study{align-items:stretch;gap:14px;padding:16px}
-html:not(.pwa-mode) .commercial-page .plan-main{display:grid;grid-template-columns:minmax(126px,.72fr) minmax(0,1.65fr);align-items:start;gap:15px;min-width:0}
+html:not(.pwa-mode) .commercial-page .plan-main{display:grid;grid-template-columns:minmax(126px,.72fr) minmax(0,1.65fr);align-items:stretch;gap:15px;min-width:0}
 html:not(.pwa-mode) .commercial-page .plan-visual-column{display:flex;min-width:0;flex-direction:column;align-items:center;justify-content:center;gap:12px}
 html:not(.pwa-mode) .commercial-page .plan-download-gauge{position:relative;display:flex;aspect-ratio:1;width:min(100%,158px);flex-direction:column;align-items:center;justify-content:center;border:1px solid color-mix(in srgb,var(--identity-border) 55%,transparent);border-radius:50%;background:color-mix(in srgb,var(--identity-soft) 45%,var(--plan-surface));box-shadow:var(--plan-inset);color:var(--identity-text)}
 html:not(.pwa-mode) .commercial-page .plan-download-gauge svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -132,7 +132,7 @@ html:not(.pwa-mode) .commercial-page .plan-company-logo{display:block;width:auto
 html:not(.pwa-mode) .commercial-page .plan-company-logo-dark{display:none}
 html[data-theme="dark"]:not(.pwa-mode) .commercial-page .plan-company-logo-light{display:none}
 html[data-theme="dark"]:not(.pwa-mode) .commercial-page .plan-company-logo-dark{display:block}
-html:not(.pwa-mode) .commercial-page .plan-details{display:grid;min-width:0;gap:12px}
+html:not(.pwa-mode) .commercial-page .plan-details{display:grid;min-width:0;min-height:100%;gap:12px}
 html:not(.pwa-mode) .commercial-page .plan-card-heading{position:relative;display:block;min-height:50px;min-width:0;padding:0 60px 0 0}
 html:not(.pwa-mode) .commercial-page .plan-card-heading h3{min-width:0;margin:0;color:var(--plan-ink);font-size:20px;line-height:1.25;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html:not(.pwa-mode) .commercial-page .plan-symbol{position:absolute;top:0;right:0;display:grid;width:50px;height:50px;place-items:center;border:1px solid color-mix(in srgb,var(--identity-border) 38%,transparent);border-radius:15px;background:color-mix(in srgb,var(--identity-soft) 48%,var(--plan-surface));color:var(--identity-text);box-shadow:var(--plan-shadow)}
@@ -158,7 +158,7 @@ html:not(.pwa-mode) .commercial-page .plan-card-heading--watch{padding-right:78p
 
 html:not(.pwa-mode) .commercial-page .plan-symbol[data-kind="huawei"]{color:#d92332}
 html:not(.pwa-mode) .commercial-page .plan-symbol-empty{visibility:hidden}
-html:not(.pwa-mode) .commercial-page .plan-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;min-width:0}
+html:not(.pwa-mode) .commercial-page .plan-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(69px,1fr));gap:9px;min-width:0}
 html:not(.pwa-mode) .commercial-page .plan-fact{display:flex;min-width:0;min-height:69px;flex-direction:column;justify-content:center;gap:4px;padding:10px 11px;border:1px solid color-mix(in srgb,var(--identity-border) 34%,transparent);border-radius:13px;background:color-mix(in srgb,var(--identity-soft) 42%,var(--plan-surface));box-shadow:var(--plan-shadow)}
 html:not(.pwa-mode) .commercial-page .plan-fact-label{color:var(--plan-muted);font-size:10px;font-weight:700;letter-spacing:.025em;text-transform:uppercase;white-space:nowrap}
 html:not(.pwa-mode) .commercial-page .plan-fact strong{min-width:0;color:var(--plan-ink);font-size:13px;font-weight:700;line-height:1.25;overflow-wrap:anywhere}
