@@ -133,6 +133,10 @@ html:not(.pwa-mode) .commercial-page .plan-card-heading{display:grid;grid-templa
 html:not(.pwa-mode) .commercial-page .plan-card-heading h3{grid-area:title;min-width:0;margin:0;color:var(--plan-ink);font-size:17px;line-height:1.25;overflow-wrap:anywhere}
 html:not(.pwa-mode) .commercial-page .plan-symbol{grid-area:symbol;display:grid;width:50px;height:50px;place-items:center;border:1px solid color-mix(in srgb,var(--identity-border) 38%,transparent);border-radius:15px;background:color-mix(in srgb,var(--identity-soft) 48%,var(--plan-surface));color:var(--identity-text);box-shadow:var(--plan-shadow)}
 html:not(.pwa-mode) .commercial-page .plan-symbol svg{display:block;width:38px;height:38px;overflow:visible}
+html:not(.pwa-mode) .commercial-page .plan-symbol .plan-huawei-logo{display:block;width:46px;height:42px;object-fit:contain}
+html:not(.pwa-mode) .commercial-page .plan-symbol .plan-huawei-logo-dark{display:none}
+html[data-theme="dark"]:not(.pwa-mode) .commercial-page .plan-symbol .plan-huawei-logo-light{display:none}
+html[data-theme="dark"]:not(.pwa-mode) .commercial-page .plan-symbol .plan-huawei-logo-dark{display:block}
 html:not(.pwa-mode) .commercial-page .plan-symbol[data-kind="watch"]{color:var(--identity-text)}
 html:not(.pwa-mode) .commercial-page .plan-symbol[data-kind="huawei"]{color:#d92332}
 html:not(.pwa-mode) .commercial-page .plan-symbol-empty{visibility:hidden}
