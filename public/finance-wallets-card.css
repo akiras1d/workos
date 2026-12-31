@@ -1,4 +1,8 @@
 html:not(.pwa-mode) .wallets-gallery{grid-template-columns:repeat(auto-fill,minmax(290px,1fr));align-items:start;gap:18px}
+.finance-metric-groups{display:grid;gap:18px;margin-top:14px}
+.finance-metric-group{display:grid;gap:9px;min-width:0}
+.finance-metric-heading{margin:0;color:var(--occ-ink,#25283a);font-size:14px;font-weight:750;letter-spacing:.035em}
+html.pwa-mode .finance-metric-heading{color:var(--occ-ink,#25283a)}
 html:not(.pwa-mode) .wallet-card{--wallet-surface:hsl(var(--identity-hue) 31% 94%);--wallet-ink:#25283a;--wallet-muted:#596176;position:relative;display:block;min-width:0;padding:0;overflow:hidden;border:1px solid hsl(var(--identity-hue) 31% 83%);border-radius:20px;background:var(--wallet-surface);color:var(--wallet-ink);box-shadow:8px 10px 20px hsl(var(--identity-hue) 24% 42% / .2),-5px -5px 13px hsl(var(--identity-hue) 42% 100% / .78);transition:background-color .25s,border-color .25s,box-shadow .25s,transform .25s}
 html:not(.pwa-mode) .wallet-card:hover{transform:translateY(-2px);background:var(--wallet-surface);border-color:hsl(var(--identity-hue) 31% 83%);color:var(--wallet-ink);box-shadow:9px 12px 23px hsl(var(--identity-hue) 24% 42% / .25),-5px -5px 13px hsl(var(--identity-hue) 42% 100% / .78)}
 .wallet-card-header{position:relative;isolation:isolate;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:164px;padding:22px 20px 22px 28px;border-radius:inherit;overflow:hidden;background:linear-gradient(115deg,hsl(var(--identity-hue) 38% 95%),hsl(var(--identity-hue) 33% 90%));transition:background .3s ease,color .25s}
