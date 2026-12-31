@@ -311,3 +311,117 @@ html:not(.pwa-mode) .finance-page .finance-metric-group-items{
 @media(max-width:900px){
   html:not(.pwa-mode) .finance-page .finance-metric-group-items{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+
+/* Estudos aprovados: cards editoriais de Carteiras na web. */
+html:not(.pwa-mode) .finance-page{
+  --wallet-card-surface:#fbf8f1;
+  --wallet-card-edge:#d8cfbf;
+  --wallet-card-ink:#26372c;
+  --wallet-card-muted:#706e64;
+  --wallet-chip-surface:#f2ecdf;
+  --wallet-chip-edge:#d9cfbd;
+  --wallet-note-accent:#b86538;
+}
+html[data-theme="dark"]:not(.pwa-mode) .finance-page{
+  --wallet-card-surface:#111a14;
+  --wallet-card-edge:#3c4931;
+  --wallet-card-ink:#f1e9d8;
+  --wallet-card-muted:#bcb7a8;
+  --wallet-chip-surface:#18221a;
+  --wallet-chip-edge:#465238;
+  --wallet-note-accent:#d48a5d;
+}
+html:not(.pwa-mode) .finance-page .wallet-card{
+  min-width:0;
+  padding:20px;
+  border:1px solid var(--wallet-card-edge);
+  border-radius:18px;
+  background:var(--wallet-card-surface);
+  color:var(--wallet-card-ink);
+  box-shadow:0 8px 22px color-mix(in srgb,var(--wallet-card-ink) 8%,transparent);
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+}
+html:not(.pwa-mode) .finance-page .wallet-card:hover{
+  transform:translateY(-2px);
+  box-shadow:0 12px 26px color-mix(in srgb,var(--wallet-card-ink) 13%,transparent);
+}
+html:not(.pwa-mode) .finance-page .wallet-card .collaborator-card-heading{
+  align-items:center;
+  flex-wrap:nowrap;
+  gap:10px;
+  margin-bottom:16px;
+}
+html:not(.pwa-mode) .finance-page .wallet-card h3{
+  min-width:0;
+  flex:1;
+  color:var(--wallet-card-ink);
+  font-size:clamp(15px,1.1vw,18px);
+  font-weight:700;
+  line-height:1.25;
+}
+html:not(.pwa-mode) .finance-page .wallet-card .collaborator-status{
+  flex:none;
+  padding:6px 10px;
+  border:1px solid transparent;
+  border-radius:999px;
+  font-size:11px;
+  font-weight:700;
+  white-space:nowrap;
+}
+html:not(.pwa-mode) .finance-page .wallet-card .collaborator-status:before{margin-right:5px}
+html:not(.pwa-mode) .finance-page .wallet-card .collaborator-status[data-status="Ativa"]{
+  color:#245d39;
+  background:#e0edcf;
+  border-color:#c8dcb0;
+}
+html[data-theme="dark"]:not(.pwa-mode) .finance-page .wallet-card .collaborator-status[data-status="Ativa"]{
+  color:#a7dfb6;
+  background:#163b28;
+  border-color:#28543a;
+}
+html:not(.pwa-mode) .finance-page .wallet-card .collaborator-status[data-status="Inativa"]{
+  color:#8b4e31;
+  background:#f3dfd2;
+  border-color:#e7c8b6;
+}
+html[data-theme="dark"]:not(.pwa-mode) .finance-page .wallet-card .collaborator-status[data-status="Inativa"]{
+  color:#f1b18b;
+  background:#4a2b1e;
+  border-color:#70432e;
+}
+html:not(.pwa-mode) .finance-page .wallet-card .wallet-card-chips{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:flex-start;
+  gap:8px;
+}
+html:not(.pwa-mode) .finance-page .wallet-card-chip{
+  display:inline-flex;
+  align-items:center;
+  min-height:34px;
+  max-width:100%;
+  padding:7px 11px;
+  border:1px solid var(--wallet-chip-edge);
+  border-radius:999px;
+  background:var(--wallet-chip-surface);
+  color:var(--wallet-card-ink);
+  font-size:12px;
+  font-weight:600;
+  line-height:1.25;
+  overflow-wrap:anywhere;
+}
+html:not(.pwa-mode) .finance-page .wallet-card-note{
+  margin:16px 0 0;
+  padding-left:12px;
+  border-left:2px solid var(--wallet-note-accent);
+  color:var(--wallet-card-muted);
+  font-size:12px;
+  font-style:italic;
+  line-height:1.5;
+  overflow-wrap:anywhere;
+}
+@media(max-width:600px){
+  html:not(.pwa-mode) .finance-page .wallet-card{padding:18px}
+  html:not(.pwa-mode) .finance-page .wallet-card h3{font-size:15px}
+}
