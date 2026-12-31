@@ -2,6 +2,8 @@
 
 # Status do WorkOS
 
+- **Restauração da subpágina Carteiras de cobrança:** o commit de backup `1480e20` foi avançado para `main`; sua árvore coincide com a `main` anterior e mantém o estado anterior ao trabalho de UI das carteiras. A PR #93 foi fechada sem merge e os seis commits de implementação foram retirados do branch `preview`, restaurado a `1480e20`. Próximo passo: retomar Carteiras de cobrança a partir dessa base recuperada.
+
 - **Módulo Financeiro (PR #92, mesclada à main):** o header, os quatro indicadores e o card de acesso às subpáginas seguem o estilo compartilhado pelos outros módulos, com suporte ao tema vítreo do PWA. `AGENTS.md` agora registra, em arquivo próprio, o fluxo de propostas visuais, implementação em preview, PR, aprovação e merge. Arquivos: `public/modules.js`, `public/operations-module.css`, `AGENTS.md`. Validação: sintaxe de `modules.js`, `git diff --check`; os arquivos atualizados foram confirmados na URL de produção do Pages. Próximo passo: conferir visualmente o módulo Financeiro e depois iniciar a subpágina Carteiras de cobrança.
 
 - **Cards de Tarefas no tema escuro (PR #91, mesclada à main):** a subpágina Tarefas agora usa a mesma superfície, borda, texto, linhas e sombras escuras de Ocorrências. Isso remove o halo claro excessivo sem alterar as cores dos status ou os estilos do PWA. Arquivo: `public/operations-card.css`. Próximo passo: conferir os cards publicados em tema escuro.
