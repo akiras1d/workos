@@ -282,3 +282,32 @@ html:not(.pwa-mode) .finance-page .wallet-card .collaborator-status{
   html:not(.pwa-mode) .finance-page .wallet-card{padding:18px}
   html:not(.pwa-mode) .finance-page .wallet-card h3{font-size:13px}
 }
+
+
+/* Carteiras: dois grupos de indicadores somente na interface web. */
+html:not(.pwa-mode) .finance-page .finance-metrics{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:18px;
+}
+html:not(.pwa-mode) .finance-page .finance-metric-group{
+  min-width:0;
+  padding:16px;
+  border:1px solid var(--occ-border);
+  border-radius:16px;
+  background:color-mix(in srgb,var(--occ-surface) 52%,transparent);
+}
+html:not(.pwa-mode) .finance-page .finance-metric-group h3{
+  margin:0 0 12px;
+  color:var(--occ-ink);
+  font-size:13px;
+  font-weight:700;
+}
+html:not(.pwa-mode) .finance-page .finance-metric-group-items{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:12px;
+}
+@media(max-width:900px){
+  html:not(.pwa-mode) .finance-page .finance-metric-group-items{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
