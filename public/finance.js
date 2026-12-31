@@ -10,7 +10,7 @@ function walletCard(row){
  const controls=E('div',null,'wallet-card-controls');
  if(row.status){const status=E('span',row.status,'wallet-card-status');status.dataset.status=row.status;controls.append(status);}
  const info=E('button',null,'wallet-card-info');info.type='button';info.setAttribute('aria-expanded','false');info.setAttribute('aria-label','Mais informações sobre carteira '+rawNumber);info.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>';controls.append(info);
- header.append(number,visual,controls);card.append(header);
+ const side=E('div',null,'wallet-card-side');side.append(number,controls);header.append(side,visual);card.append(header);
  const panel=E('div',null,'wallet-card-details');panel.setAttribute('aria-hidden','true');panel.inert=true;const content=E('div',null,'wallet-card-details-content'),fields=E('dl'),lines=[['Responsável',row.responsibles.join(' · ')],['Tipo',row.chargeType],['Filial',row.branches.join(' · ')],['Impressão',row.printed?'Sim':'Não'],['Observação',row.notes]];
  for(const [label,value]of lines)if(value){const line=E('div');line.append(E('dt',label),E('dd',value));fields.append(line);}
  content.append(fields);panel.append(content);card.append(panel);
