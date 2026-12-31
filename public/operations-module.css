@@ -39,7 +39,7 @@ html.pwa-mode[data-theme="dark"] .module-styled-header{
 :is(.module-styled-header,html:not(.pwa-mode) .people-module,html:not(.pwa-mode) .commercial-module) :is(.module-identity h1,.module-banner h2){color:var(--operations-ink)}
 :is(.module-styled-header,html:not(.pwa-mode) .people-module,html:not(.pwa-mode) .commercial-module) .module-banner p{color:var(--operations-muted)}
 :is(.module-styled-header,html:not(.pwa-mode) .people-module,html:not(.pwa-mode) .commercial-module) .module-banner .eyebrow{color:var(--identity-text)}
-:is(.operations-module,.people-module,html:not(.pwa-mode) .commercial-module) .people-metric{
+:is(.operations-module,.people-module,html:not(.pwa-mode) .commercial-module,.finance-module) .people-metric{
   background:var(--operations-surface);
   border:1px solid var(--operations-border);
   border-radius:16px;
@@ -47,11 +47,11 @@ html.pwa-mode[data-theme="dark"] .module-styled-header{
   color:var(--operations-ink);
   min-height:136px;
 }
-:is(.operations-module,.people-module,html:not(.pwa-mode) .commercial-module) .people-metric>strong{color:var(--operations-ink)}
-:is(.operations-module,.people-module,html:not(.pwa-mode) .commercial-module) :is(.people-metric>small,.people-metrics-note){color:var(--operations-muted)}
-:is(.operations-module,.people-module,html:not(.pwa-mode) .commercial-module) .people-metric>span{color:var(--identity-text)}
+:is(.operations-module,.people-module,html:not(.pwa-mode) .commercial-module,.finance-module) .people-metric>strong{color:var(--operations-ink)}
+:is(.operations-module,.people-module,html:not(.pwa-mode) .commercial-module,.finance-module) :is(.people-metric>small,.people-metrics-note){color:var(--operations-muted)}
+:is(.operations-module,.people-module,html:not(.pwa-mode) .commercial-module,.finance-module) .people-metric>span{color:var(--identity-text)}
 /* Cards de subpáginas de Operações e Pessoas. */
-:is(.operations-module,.people-module,.commercial-module) .module-destination{
+:is(.operations-module,.people-module,.commercial-module,.finance-module) .module-destination{
   background:var(--operations-surface);
   border:1px solid var(--operations-border);
   border-radius:16px;
@@ -59,38 +59,38 @@ html.pwa-mode[data-theme="dark"] .module-styled-header{
   color:var(--operations-ink);
   transition:background-color .16s,border-color .16s,box-shadow .16s;
 }
-:is(.operations-module,.people-module,.commercial-module) .module-destination:hover{transform:none}
-:is(.operations-module,.people-module,.commercial-module) .module-destination .destination-copy h3{color:var(--operations-ink)}
-:is(.operations-module,.people-module,.commercial-module) .module-destination .destination-copy p{color:var(--operations-muted)}
-:is(.operations-module,.people-module,.commercial-module) .module-destination .destination-action{
+:is(.operations-module,.people-module,.commercial-module,.finance-module) .module-destination:hover{transform:none}
+:is(.operations-module,.people-module,.commercial-module,.finance-module) .module-destination .destination-copy h3{color:var(--operations-ink)}
+:is(.operations-module,.people-module,.commercial-module,.finance-module) .module-destination .destination-copy p{color:var(--operations-muted)}
+:is(.operations-module,.people-module,.commercial-module,.finance-module) .module-destination .destination-action{
   color:var(--operations-ink);
   border-top-color:color-mix(in srgb,var(--operations-ink) 15%,transparent);
 }
-:is(.operations-module,.people-module,.commercial-module) .module-destination .destination-icon{
+:is(.operations-module,.people-module,.commercial-module,.finance-module) .module-destination .destination-icon{
   background:var(--identity-soft);
   color:var(--identity-text);
   border:1px solid var(--identity-border);
 }
-html[data-theme="light"]:not(.pwa-mode) :is(.operations-module,.people-module,.commercial-module) .module-destination:hover{
+html[data-theme="light"]:not(.pwa-mode) :is(.operations-module,.people-module,.commercial-module,.finance-module) .module-destination:hover{
   background:hsl(var(--identity-hue) 20% 90%);
   border-color:hsl(var(--identity-hue) 18% 85%);
 }
-html[data-theme="dark"]:not(.pwa-mode) :is(.operations-module,.people-module,.commercial-module) .module-destination:hover{
+html[data-theme="dark"]:not(.pwa-mode) :is(.operations-module,.people-module,.commercial-module,.finance-module) .module-destination:hover{
   background:hsl(var(--identity-hue) 22% 20%);
   border-color:hsl(var(--identity-hue) 20% 29%);
 }
 /* Destination cards keep their neutral glass until hover reveals the module hue. */
-html[data-theme="light"].pwa-mode :is(.operations-module,.people-module) .module-destination{
+html[data-theme="light"].pwa-mode :is(.operations-module,.people-module,.finance-module) .module-destination{
   background:rgb(249 252 255 / .72);
   border-color:rgb(255 255 255 / .9);
   box-shadow:0 14px 30px rgb(31 48 73 / .16),inset 0 1px rgb(255 255 255 / .9);
 }
 html[data-theme="light"].pwa-mode .commercial-module .module-destination{background:rgb(249 252 255 / .72);border-color:rgb(255 255 255 / .9);box-shadow:0 14px 30px rgb(31 48 73 / .16),inset 0 1px rgb(255 255 255 / .9)}
-html[data-theme="light"].pwa-mode :is(.operations-module,.people-module) .module-destination:hover{
+html[data-theme="light"].pwa-mode :is(.operations-module,.people-module,.finance-module) .module-destination:hover{
   background:hsl(var(--identity-hue) 25% 89% / .84);
 }
 html[data-theme="light"].pwa-mode .commercial-module .module-destination:hover{background:hsl(var(--identity-hue) 25% 89% / .84)}
-html[data-theme="dark"].pwa-mode :is(.operations-module,.people-module) .module-destination:hover{
+html[data-theme="dark"].pwa-mode :is(.operations-module,.people-module,.finance-module) .module-destination:hover{
   background:hsl(var(--identity-hue) 27% 29% / .84);
 }
 html[data-theme="dark"].pwa-mode .commercial-module .module-destination:hover{background:hsl(var(--identity-hue) 27% 29% / .84)}
@@ -184,8 +184,8 @@ html.pwa-mode .module-styled-header :is(.module-symbol,.module-source,.module-ba
   -webkit-backdrop-filter:blur(22px) saturate(145%);
   backdrop-filter:blur(22px) saturate(145%);
 }
-html.pwa-mode :is(.operations-module,.people-module,.commercial-module) :is(.module-destination,.people-metric){
+html.pwa-mode :is(.operations-module,.people-module,.commercial-module) :is(.module-destination,.people-metric),html.pwa-mode .finance-module .people-metric{
   -webkit-backdrop-filter:blur(22px) saturate(145%);
   backdrop-filter:blur(22px) saturate(145%);
 }
-@media(max-width:600px){:is(.operations-module,.people-module,html:not(.pwa-mode) .commercial-module) .people-metric{min-height:0}}
+@media(max-width:600px){:is(.operations-module,.people-module,html:not(.pwa-mode) .commercial-module,.finance-module) .people-metric{min-height:0}}
