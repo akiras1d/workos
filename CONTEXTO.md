@@ -23,6 +23,7 @@ Este arquivo é a referência compartilhada para agentes e ferramentas de desenv
 - `sync/src/`: sincronizador Node de páginas e lógica de lotes; `sync/.env.example` documenta variáveis necessárias.
 - `test/` e `sync/test/`: testes automatizados do portal e da sincronização.
 - `scripts/`: geração de ícones PWA; `docs/` e arquivos `ATIVAR*.md`: instruções de configuração e operação.
+- `AGENTS.md`: regras compartilhadas para agentes, incluindo estudos de UI, branches, PRs, preview e produção.
 
 ## Padrões e convenções de código
 
@@ -50,5 +51,8 @@ Este arquivo é a referência compartilhada para agentes e ferramentas de desenv
 
 ## Fluxo de trabalho entre agentes
 
-- Leia este arquivo e `STATUS.md` no início da tarefa. Ao concluí-la, atualize `STATUS.md` com o que foi feito, arquivos alterados e o próximo passo imediato.
+- Leia `AGENTS.md`, este arquivo e `STATUS.md` no início da tarefa. Estudos de UI são propostas visuais; não altere código durante essa etapa.
+- Use somente `main` e `preview` como branches locais. Implemente propostas escolhidas em `preview`, publique a branch para atualizar o Cloudflare Pages e mantenha uma PR aberta de `preview` para `main` para cada linha de trabalho. Não mescle antes da aprovação do usuário.
+- Depois de mesclar uma PR, alinhe `preview` ao `main` mais recente antes de começar a próxima implementação, para que a próxima PR compare somente o trabalho novo.
+- Atualize `CONTEXTO.md` e `STATUS.md` somente depois do merge em `main`; depois do merge, registre o estado publicado e o próximo passo.
 - Antes de publicar, confira a branch, `git status`, os testes relevantes e o destino do deploy. Registre limitações de validação de forma explícita.

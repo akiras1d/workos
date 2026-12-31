@@ -11,3 +11,4 @@ Leia `CONTEXTO.md` para arquitetura, padrões, regras do produto e comandos do r
 - Não faça merge nem publique em produção até o usuário aprovar a prévia. Depois da aprovação, mescle em `main` e confirme o deploy de produção.
 - Atualize `CONTEXTO.md` e `STATUS.md` somente depois do merge em `main`; não registre propostas ou mudanças ainda em preview nesses arquivos.
 - Mantenha somente `main` e `preview` como branches locais do ambiente. Não apague branches remotas históricas sem um pedido explícito.
+- Antes de iniciar uma nova implementação depois de um merge, alinhe a branch `preview` com o `main` atual para que a próxima PR apresente somente as novas alterações.
