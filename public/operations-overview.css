@@ -425,3 +425,59 @@ html:not(.pwa-mode) .finance-page .wallet-card-note{
   html:not(.pwa-mode) .finance-page .wallet-card{padding:18px}
   html:not(.pwa-mode) .finance-page .wallet-card h3{font-size:15px}
 }
+
+
+/* Carteiras: identidade cromática do módulo e hover com contraste alto na web. */
+html[data-theme="light"]:not(.pwa-mode) .finance-page{
+  --wallet-card-surface:hsl(var(--identity-hue) 18% 95%);
+  --wallet-card-edge:hsl(var(--identity-hue) 16% 87%);
+  --wallet-card-ink:#203044;
+  --wallet-card-muted:#52647a;
+  --wallet-chip-surface:hsl(var(--identity-hue) 20% 91%);
+  --wallet-chip-edge:hsl(var(--identity-hue) 17% 84%);
+  --wallet-card-hover:hsl(var(--identity-hue) 66% 38%);
+}
+html[data-theme="dark"]:not(.pwa-mode) .finance-page{
+  --wallet-card-surface:hsl(var(--identity-hue) 20% 14%);
+  --wallet-card-edge:hsl(var(--identity-hue) 18% 24%);
+  --wallet-card-ink:#eef2fa;
+  --wallet-card-muted:#c2ccda;
+  --wallet-chip-surface:hsl(var(--identity-hue) 22% 19%);
+  --wallet-chip-edge:hsl(var(--identity-hue) 18% 28%);
+  --wallet-card-hover:hsl(var(--identity-hue) 58% 34%);
+}
+html:not(.pwa-mode) .finance-page .wallet-card{
+  border-color:var(--wallet-card-edge);
+  background:var(--wallet-card-surface);
+  color:var(--wallet-card-ink);
+  box-shadow:7px 8px 19px hsl(var(--identity-hue) 22% 42% / .16),-4px -4px 12px hsl(var(--identity-hue) 42% 96% / .55);
+}
+html:not(.pwa-mode) .finance-page .wallet-card-chip{
+  border-color:var(--wallet-chip-edge);
+  background:var(--wallet-chip-surface);
+  color:var(--wallet-card-ink);
+}
+html:not(.pwa-mode) .finance-page .wallet-card-note{color:var(--wallet-card-muted)}
+html:not(.pwa-mode) .finance-page .wallet-card:is(:hover,:focus-within){
+  border-color:var(--wallet-card-hover);
+  background:var(--wallet-card-hover);
+  color:#fff;
+  box-shadow:0 14px 30px hsl(var(--identity-hue) 58% 28% / .3);
+}
+html:not(.pwa-mode) .finance-page .wallet-card:is(:hover,:focus-within) :is(h3,.collaborator-status,.wallet-card-chip,.wallet-card-note){
+  color:#fff;
+}
+html:not(.pwa-mode) .finance-page .wallet-card:is(:hover,:focus-within) .wallet-card-chip{
+  border-color:rgb(255 255 255 / .4);
+  background:rgb(255 255 255 / .12);
+}
+html:not(.pwa-mode) .finance-page .wallet-card:is(:hover,:focus-within) .wallet-card-note{
+  border-left-color:rgb(255 255 255 / .72);
+}
+html:not(.pwa-mode) .finance-page .wallet-card:is(:hover,:focus-within) .collaborator-status{
+  border-color:rgb(255 255 255 / .42);
+  background:rgb(255 255 255 / .16);
+}
+@media(min-width:1101px){
+  html:not(.pwa-mode) .finance-page .wallets-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
