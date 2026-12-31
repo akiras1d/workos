@@ -481,3 +481,46 @@ html:not(.pwa-mode) .finance-page .wallet-card:is(:hover,:focus-within) .collabo
 @media(min-width:1101px){
   html:not(.pwa-mode) .finance-page .wallets-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
+
+
+/* Carteiras: sombras contidas, chips em baixo-relevo e observação elevada. */
+html[data-theme="light"]:not(.pwa-mode) .finance-page .wallet-card{
+  box-shadow:5px 6px 15px hsl(var(--identity-hue) 22% 45% / .14);
+}
+html[data-theme="dark"]:not(.pwa-mode) .finance-page .wallet-card{
+  box-shadow:6px 8px 18px rgb(0 0 0 / .3),inset 0 1px rgb(255 255 255 / .035);
+}
+html:not(.pwa-mode) .finance-page .wallet-card:hover{
+  box-shadow:0 12px 26px hsl(var(--identity-hue) 58% 25% / .28);
+}
+html[data-theme="light"]:not(.pwa-mode) .finance-page .wallet-card-chip{
+  box-shadow:inset 2px 2px 4px hsl(var(--identity-hue) 28% 50% / .18),inset -2px -2px 4px rgb(255 255 255 / .52);
+}
+html[data-theme="dark"]:not(.pwa-mode) .finance-page .wallet-card-chip{
+  box-shadow:inset 2px 2px 5px rgb(0 0 0 / .32),inset -1px -1px 4px hsl(var(--identity-hue) 24% 38% / .2);
+}
+html:not(.pwa-mode) .finance-page .wallet-card:is(:hover,:focus-within) .wallet-card-chip{
+  box-shadow:inset 2px 2px 5px rgb(0 0 0 / .2),inset -1px -1px 4px rgb(255 255 255 / .16);
+}
+html:not(.pwa-mode) .finance-page .wallet-card-note{
+  display:block;
+  min-height:48px;
+  margin:16px 0 0;
+  padding:12px 14px;
+  border:1px solid var(--wallet-card-edge);
+  border-left:3px solid var(--wallet-note-accent);
+  border-radius:12px;
+  background:color-mix(in srgb,var(--wallet-card-surface) 70%,var(--identity-soft));
+  box-shadow:4px 5px 10px hsl(var(--identity-hue) 20% 45% / .14),inset 0 1px rgb(255 255 255 / .32);
+  color:var(--wallet-card-muted);
+}
+html[data-theme="dark"]:not(.pwa-mode) .finance-page .wallet-card-note{
+  box-shadow:4px 5px 11px rgb(0 0 0 / .28),inset 0 1px rgb(255 255 255 / .045);
+}
+html:not(.pwa-mode) .finance-page .wallet-card:is(:hover,:focus-within) .wallet-card-note{
+  border-color:rgb(255 255 255 / .34);
+  border-left-color:rgb(255 255 255 / .78);
+  background:rgb(255 255 255 / .12);
+  box-shadow:4px 5px 11px hsl(var(--identity-hue) 65% 20% / .24),inset 0 1px rgb(255 255 255 / .12);
+  color:#fff;
+}
