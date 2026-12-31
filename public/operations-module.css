@@ -39,7 +39,7 @@ html.pwa-mode[data-theme="dark"] .module-styled-header{
 :is(.module-styled-header,html:not(.pwa-mode) .people-module,html:not(.pwa-mode) .commercial-module) :is(.module-identity h1,.module-banner h2){color:var(--operations-ink)}
 :is(.module-styled-header,html:not(.pwa-mode) .people-module,html:not(.pwa-mode) .commercial-module) .module-banner p{color:var(--operations-muted)}
 :is(.module-styled-header,html:not(.pwa-mode) .people-module,html:not(.pwa-mode) .commercial-module) .module-banner .eyebrow{color:var(--identity-text)}
-:is(.operations-module,.people-module,html:not(.pwa-mode) .commercial-module) .people-metric{
+:is(.operations-module,.people-module,html:not(.pwa-mode) .commercial-module,.finance-module) .people-metric{
   background:var(--operations-surface);
   border:1px solid var(--operations-border);
   border-radius:16px;
@@ -47,9 +47,9 @@ html.pwa-mode[data-theme="dark"] .module-styled-header{
   color:var(--operations-ink);
   min-height:136px;
 }
-:is(.operations-module,.people-module,html:not(.pwa-mode) .commercial-module) .people-metric>strong{color:var(--operations-ink)}
-:is(.operations-module,.people-module,html:not(.pwa-mode) .commercial-module) :is(.people-metric>small,.people-metrics-note){color:var(--operations-muted)}
-:is(.operations-module,.people-module,html:not(.pwa-mode) .commercial-module) .people-metric>span{color:var(--identity-text)}
+:is(.operations-module,.people-module,html:not(.pwa-mode) .commercial-module,.finance-module) .people-metric>strong{color:var(--operations-ink)}
+:is(.operations-module,.people-module,html:not(.pwa-mode) .commercial-module,.finance-module) :is(.people-metric>small,.people-metrics-note){color:var(--operations-muted)}
+:is(.operations-module,.people-module,html:not(.pwa-mode) .commercial-module,.finance-module) .people-metric>span{color:var(--identity-text)}
 /* Cards de subpáginas de Operações e Pessoas. */
 :is(.operations-module,.people-module,.commercial-module) .module-destination{
   background:var(--operations-surface);
@@ -184,8 +184,8 @@ html.pwa-mode .module-styled-header :is(.module-symbol,.module-source,.module-ba
   -webkit-backdrop-filter:blur(22px) saturate(145%);
   backdrop-filter:blur(22px) saturate(145%);
 }
-html.pwa-mode :is(.operations-module,.people-module,.commercial-module) :is(.module-destination,.people-metric){
+html.pwa-mode :is(.operations-module,.people-module,.commercial-module) :is(.module-destination,.people-metric),html.pwa-mode .finance-module .people-metric{
   -webkit-backdrop-filter:blur(22px) saturate(145%);
   backdrop-filter:blur(22px) saturate(145%);
 }
-@media(max-width:600px){:is(.operations-module,.people-module,html:not(.pwa-mode) .commercial-module) .people-metric{min-height:0}}
+@media(max-width:600px){:is(.operations-module,.people-module,html:not(.pwa-mode) .commercial-module,.finance-module) .people-metric{min-height:0}}
