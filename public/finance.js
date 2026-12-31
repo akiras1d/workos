@@ -1,20 +1,23 @@
 import {walletRows,walletCriteria,filterWallets} from './finance-model.js';
 const E=(tag,text,cls)=>{const node=document.createElement(tag);if(text!=null)node.textContent=text;if(cls)node.className=cls;return node;};
+function walletIcon(name){
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 48 48');svg.setAttribute('aria-hidden','true');svg.setAttribute('focusable','false');
+ const shapes={wallet:[['path','M8 14.5 32 8a4 4 0 0 1 5 3.9v3.6'],['rect','8 15 32 25 6'],['path','M30 24h10v10H30a5 5 0 0 1 0-10Z'],['circle','34 29 1.2']],person:[['circle','24 15 8'],['path','M8 41c1.2-8.2 7.6-13 16-13s14.8 4.8 16 13']],card:[['rect','6 12 36 25 4'],['path','M7 20h34M12 30h11']],branch:[['path','M10 42V12a3 3 0 0 1 3-3h22a3 3 0 0 1 3 3v30M6 42h36'],['path','M17 17h2m10 0h2m-14 8h2m10 0h2m-14 8h2m10 0h2']],note:[['path','M9 10h30a4 4 0 0 1 4 4v17a4 4 0 0 1-4 4H23L12 43v-8h-3a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4Z'],['circle','16 23 1'],['circle','24 23 1'],['circle','32 23 1']]};
+ for(const [tag,data]of shapes[name]||[]){const node=document.createElementNS('http://www.w3.org/2000/svg',tag);if(tag==='path')node.setAttribute('d',data);else if(tag==='rect'){const [x,y,width,height,radius]=data.split(' ').map(Number);for(const [key,value]of [['x',x],['y',y],['width',width],['height',height],['rx',radius]])node.setAttribute(key,String(value));}else{const [cx,cy,r]=data.split(' ').map(Number);for(const [key,value]of [['cx',cx],['cy',cy],['r',r]])node.setAttribute(key,String(value));}svg.append(node);}
+ return svg;
+}
+function walletIconTile(name){const tile=E('span',null,'wallet-card-icon');tile.append(walletIcon(name));return tile;}
 function walletCard(row){
- const card=E('article',null,'collaborator-card wallet-card'),header=E('div',null,'wallet-card-header');
- const rawNumber=String(row.name).match(/\d+/g)?.join('')||row.name,number=E('div',null,'wallet-card-number'),numberBox=E('span',null,'wallet-card-box');
- number.append(E('span','CARTEIRA','wallet-card-label'),numberBox);numberBox.append(E('strong',rawNumber));
- const chargeType=String(row.chargeType||'Carteira'),folded=chargeType.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR');
- const typeName=folded.includes('boleto')?'Boleto':folded.includes('carne')?'Carnê':folded.includes('cartao')?'Cartão':chargeType;
- const visual=E('div',null,'wallet-card-hover-visual');visual.setAttribute('aria-hidden','true');visual.append(E('span',typeName,'wallet-card-hover-outline'),E('span',typeName,'wallet-card-hover-script'));
- const controls=E('div',null,'wallet-card-controls');
- if(row.status){const status=E('span',row.status,'wallet-card-status');status.dataset.status=row.status;controls.append(status);}
- const info=E('button',null,'wallet-card-info');info.type='button';info.setAttribute('aria-expanded','false');info.setAttribute('aria-label','Mais informações sobre carteira '+rawNumber);info.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>';controls.append(info);
- const side=E('div',null,'wallet-card-side');side.append(number,controls);header.append(side,visual);card.append(header);
- const panel=E('div',null,'wallet-card-details');panel.setAttribute('aria-hidden','true');panel.inert=true;const content=E('div',null,'wallet-card-details-content'),fields=E('dl'),lines=[['Responsável',row.responsibles.join(' · ')],['Tipo',row.chargeType],['Filial',row.branches.join(' · ')],['Impressão',row.printed?'Sim':'Não'],['Observação',row.notes]];
- for(const [label,value]of lines)if(value){const line=E('div');line.append(E('dt',label),E('dd',value));fields.append(line);}
- content.append(fields);panel.append(content);card.append(panel);
- info.onclick=()=>{const open=info.getAttribute('aria-expanded')!=='true';info.setAttribute('aria-expanded',String(open));panel.setAttribute('aria-hidden',String(!open));panel.inert=!open;card.dataset.expanded=String(open);};return card;
+ const card=E('article',null,'collaborator-card wallet-card'),header=E('header',null,'wallet-card-header'),rawNumber=String(row.name).match(/\d+/g)?.join('')||row.name;
+ header.append(walletIconTile('wallet'),E('h3','Carteira '+rawNumber));
+ if(row.status){const status=E('span',row.status,'wallet-card-status');status.dataset.status=row.status;header.append(status);}
+ card.append(header);
+ const sections=E('div',null,'wallet-card-sections');
+ const addSection=(title,entries)=>{if(!entries.length)return;const section=E('section',null,'wallet-card-section');section.append(E('h4',title));for(const [icon,label,value]of entries){const line=E('div',null,'wallet-card-row'),copy=E('div',null,'wallet-card-row-copy');line.append(walletIconTile(icon));if(label){copy.append(E('span',label,'wallet-card-row-label'),E('span','•','wallet-card-row-dot'));}copy.append(E('strong',value));line.append(copy);section.append(line);}sections.append(section);};
+ addSection('Responsável',row.responsibles.length?[['person','',row.responsibles.join(' · ')]]:[]);
+ addSection('Cobrança',[...(row.chargeType?[['card','Tipo',row.chargeType]]:[]),...(row.branches.length?[['branch','Filial',row.branches.join(' · ')]]:[])]);
+ addSection('Observação',row.notes?[['note','',row.notes]]:[]);
+ card.append(sections);return card;
 }
 const filters=[['name','Carteira'],['chargeType','Tipo de cobrança'],['branches','Filial'],['status','Status'],['responsibles','Responsável']];
 function attachFilter(form,input,onChange){let selected='';const wrap=E('div',null,'search-filters'),trigger=E('button','Filtro','filter-trigger'),panel=E('div',null,'search-filter-popup'),fieldset=E('fieldset'),legend=E('legend','Filtrar carteiras por'),options=[];trigger.type='button';fieldset.setAttribute('role','radiogroup');fieldset.append(legend);const open=value=>{wrap.dataset.open=String(value);panel.hidden=!value;trigger.setAttribute('aria-expanded',String(value));};for(const [key,label]of filters){const option=E('button',label,'search-filter-option');option.type='button';option.setAttribute('role','radio');option.setAttribute('aria-checked','false');option.onclick=()=>{selected=key;trigger.textContent=label;options.forEach(item=>item.setAttribute('aria-checked',String(item===option)));clear.hidden=false;input.placeholder='Buscar por '+label.toLocaleLowerCase('pt-BR')+'…';open(false);onChange();};options.push(option);fieldset.append(option);}const clear=E('button','Limpar filtro','clear-search-filter');clear.type='button';clear.hidden=true;clear.onclick=()=>{selected='';trigger.textContent='Filtro';options.forEach(item=>item.setAttribute('aria-checked','false'));clear.hidden=true;input.placeholder='Buscar por carteira, filial, tipo, responsável ou status…';open(false);onChange();};panel.append(fieldset,clear);panel.hidden=true;wrap.append(trigger,panel);trigger.onclick=()=>open(panel.hidden);form.append(wrap);form.setAttribute('data-filter-search','true');return()=>selected;}
