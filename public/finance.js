@@ -2,8 +2,8 @@ import {walletRows,walletCriteria,filterWallets} from './finance-model.js';
 const E=(tag,text,cls)=>{const node=document.createElement(tag);if(text!=null)node.textContent=text;if(cls)node.className=cls;return node;};
 function walletCard(row){
  const card=E('article',null,'collaborator-card wallet-card'),header=E('div',null,'wallet-card-header');
- const rawNumber=String(row.name).match(/\d+/g)?.join('')||row.name,number=E('div',null,'wallet-card-number');
- number.append(E('span','CARTEIRA'),E('strong',rawNumber));
+ const rawNumber=String(row.name).match(/\d+/g)?.join('')||row.name,number=E('div',null,'wallet-card-number'),numberBox=E('span',null,'wallet-card-box');
+ number.append(E('span','CARTEIRA','wallet-card-label'),numberBox);numberBox.append(E('strong',rawNumber));
  const chargeType=String(row.chargeType||'Carteira'),folded=chargeType.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR');
  const typeName=folded.includes('boleto')?'Boleto':folded.includes('carne')?'Carnê':folded.includes('cartao')?'Cartão':chargeType;
  const visual=E('div',null,'wallet-card-hover-visual');visual.setAttribute('aria-hidden','true');visual.append(E('span',typeName,'wallet-card-hover-outline'),E('span',typeName,'wallet-card-hover-script'));
